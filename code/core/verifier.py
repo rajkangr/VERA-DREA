@@ -29,7 +29,9 @@ import builtins
 import keyword
 import os
 import re
+import sys
 import textwrap
+import warnings
 from collections import Counter
 from dataclasses import asdict, dataclass, field
 from functools import lru_cache
@@ -157,11 +159,20 @@ def check_from_code(
 
 
 # --------------------------------------------------------------------------
-# Symbol filters (prevent false alarms on builtins, stdlib, and prose words)
+# Symbol filters (Tuning #2: prevent false alarms on builtins, stdlib,
+# self./object methods, and English prose words)
 # --------------------------------------------------------------------------
+STDLIB_MODULES: frozenset[str] = frozenset(getattr(sys, "stdlib_module_names", ())) | {
+    "os", "sys", "re", "shutil", "subprocess", "importlib", "urllib", "pathlib",
+    "json", "pickle", "marshal", "shelve", "ast", "html", "cgi", "shlex", "pipes",
+    "logging", "itertools", "functools", "collections", "datetime", "time",
+    "ipaddress", "socket", "ssl", "http", "tempfile", "glob", "io", "hashlib",
+    "hmac", "base64", "secrets", "sqlite3", "xml", "zipfile", "tarfile", "codecs",
+}
+
 BUILTINS: frozenset[str] = frozenset(dir(builtins)) | frozenset(keyword.kwlist) | {
     "self", "cls", "args", "kwargs",
-    # Common Python object/stdlib/framework methods & logging helpers
+    # Common Python object/stdlib/framework methods & helpers
     "get", "set", "pop", "put", "add", "append", "extend", "insert", "remove",
     "clear", "copy", "keys", "values", "items", "update", "setdefault",
     "read", "readline", "readlines", "write", "writelines", "close", "flush",
@@ -171,13 +182,16 @@ BUILTINS: frozenset[str] = frozenset(dir(builtins)) | frozenset(keyword.kwlist) 
     "match", "search", "findall", "sub", "compile", "group", "groups",
     "system", "popen", "Popen", "run", "call", "check_output", "check_call",
     "execute", "executemany", "fetchone", "fetchall", "commit", "rollback",
-    "loads", "dumps", "load", "dump", "safe_load", "literal_eval",
+    "loads", "dumps", "load", "dump", "safe_load", "safe_load_all", "literal_eval",
     "abspath", "realpath", "normpath", "basename", "dirname", "exists",
     "isfile", "isdir", "makedirs", "mkdir", "unlink", "rename", "walk",
+    "copyfile", "copy2", "rmtree", "move", "import_module",
+    "urlparse", "urlsplit", "urljoin", "quote", "unquote", "escape", "unescape",
     "resolve", "relative_to", "is_relative_to", "read_text", "write_text",
     "read_bytes", "write_bytes",
     "debug", "info", "warning", "warn", "error", "critical", "exception", "log",
     "writeln", "render", "redirect", "abort", "jsonify", "send_file",
+    "path_info_pop", "url_has_allowed_host_and_scheme", "is_safe_url",
     "reverse", "sleep", "time", "now", "isoformat", "exit", "raise_for_status",
     "__init__", "__call__", "__str__", "__repr__", "__enter__", "__exit__",
 }
@@ -190,12 +204,12 @@ LOCATION_STOPWORDS: frozenset[str] = frozenset({
     "in", "at", "on", "of", "to", "by",
 })
 
-# Words indicating the Planner already analyzed why a detected protection fails.
+# Only suppress PROTECTION_PRESENT for genuine timing / out-of-band bypasses.
+# Generic prose like "insufficient", "incomplete", or "redirect" previously
+# masked real protections on patched pairs (chuanhuchatgpt, Calendarinho,
+# joblib, apkleaks).
 BYPASS_KEYWORDS: tuple[str, ...] = (
-    "bypass", "bypassed", "circumvent", "insufficient", "incomplete",
-    "race condition", "toctou", "redirect", "rebinding", "symlink",
-    "does not prevent", "fails to block", "only checks", "can still",
-    "without checking", "missing check",
+    "race condition", "toctou", "dns rebinding",
 )
 
 
@@ -210,14 +224,16 @@ def _parse_ast_safe(source: str) -> ast.AST | None:
     """Parse Python source, tolerating indented method snippets."""
     if not source:
         return None
-    try:
-        return ast.parse(source)
-    except SyntaxError:
-        pass
-    try:
-        return ast.parse(textwrap.dedent(source))
-    except SyntaxError:
-        return None
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", SyntaxWarning)
+        try:
+            return ast.parse(source)
+        except SyntaxError:
+            pass
+        try:
+            return ast.parse(textwrap.dedent(source))
+        except SyntaxError:
+            return None
 
 
 def _extract_callees_from_node(node: ast.AST) -> tuple[str, ...]:
@@ -366,7 +382,7 @@ def _extract_target_info(
     # Fallback if target_code snippet is truncated and fails AST parsing
     for m in re.finditer(r"^\s*(?:async\s+)?def\s+([A-Za-z_]\w*)", target_code, re.M):
         defined.add(m.group(1))
-    for m in re.finditer(r"\b([A-Za-z_]\w*)\s*\(", target_code):
+    for m in re.finditer(r"\b([A-Za-z_]\w*)\(", target_code):
         name = m.group(1)
         if name not in defined and name not in called:
             called.append(name)
@@ -377,8 +393,11 @@ def _extract_target_info(
 # Quote and symbol grounding helpers
 # --------------------------------------------------------------------------
 def _clean_quote(quote: str) -> str:
-    # Strip optional unified-diff leading +/- markers if the model pasted a diff
-    return re.sub(r"^[+-]\s*", "", quote.strip())
+    # Strip optional unified-diff leading +/- markers and space-separated line
+    # numbers (e.g. "283    def __call__(self):").
+    q = re.sub(r"^[+-]\s*", "", quote.strip())
+    q = re.sub(r"^\d+\s{2,}", "", q)
+    return q.strip()
 
 
 def _quote_exists(quote: str, target_code: str, repo: RepoIndex) -> bool:
@@ -427,17 +446,20 @@ def _func_is_quoted(name: str, repo: RepoIndex, all_quotes: list[str]) -> bool:
 def _extract_called_symbols(text: str) -> list[tuple[str | None, str]]:
     """Extract (qualifier, func_name) pairs from `foo()` / `obj.foo()` in prose.
 
-    `qualifier` is None for bare calls `foo()`, or the prefix before the last
-    dot (e.g. `self`, `os.path`, `utils`) for attribute calls.
+    Requires `(` immediately after the identifier (no whitespace) so prose
+    parentheticals like `payload (e.g., ...)` or `argument (-f)` are not
+    misread as function calls. Skips builtins and stdlib-qualified calls.
     """
     out: list[tuple[str | None, str]] = []
     seen: set[tuple[str | None, str]] = set()
     for m in re.finditer(
-        r"\b([A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*)\s*\(", text or ""
+        r"\b([A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*)\(", text or ""
     ):
         full = m.group(1)
         if "." in full:
             qual, name = full.rsplit(".", 1)
+            if qual.split(".")[0] in STDLIB_MODULES:
+                continue
         else:
             qual, name = None, full
         if len(name) < 3 or name in BUILTINS or name.lower() in LOCATION_STOPWORDS:
@@ -450,7 +472,11 @@ def _extract_called_symbols(text: str) -> list[tuple[str | None, str]]:
 
 
 # --------------------------------------------------------------------------
-# General MVP static protection checks (CWE-89, CWE-78, CWE-22, CWE-918)
+# General static protection checks
+# Covered CWEs:
+#   CWE-89 (SQLi), CWE-78/77 (CMDi), CWE-22 (Path Traversal), CWE-918 (SSRF),
+#   CWE-601 (Open Redirect), CWE-79 (XSS), CWE-502 (Deserialization),
+#   CWE-94/95 (Code / Eval Injection)
 # --------------------------------------------------------------------------
 def _is_formatted_string_expr(node: ast.AST) -> bool:
     """True if AST expression builds a string dynamically (+, %, f-string, .format)."""
@@ -468,7 +494,7 @@ def _is_formatted_string_expr(node: ast.AST) -> bool:
 
 
 def _detect_mvp_protection(cwe: str | None, source: str) -> bool:
-    """Conservative, general AST check for neutralizing patterns from the MVP.
+    """Conservative, general AST/pattern check for neutralizing protections.
 
     Returns True only when an unambiguous protection for `cwe` is present in
     `source` without a co-occurring unsafe sink for the same CWE.
@@ -494,31 +520,46 @@ def _detect_mvp_protection(cwe: str | None, source: str) -> bool:
                     has_param_exec = True
         return has_param_exec and not has_unsafe_exec
 
-    # CWE-78 / CWE-77 (Command Injection): subprocess with list args and shell=False
-    if cwe in ("CWE-78", "CWE-77") and tree is not None:
+    # CWE-78 / CWE-77 (Command Injection): subprocess list args (shell=False)
+    # OR shell-quoting (shlex.quote / pipes.quote / quote) applied to shell command args
+    if cwe in ("CWE-78", "CWE-77"):
         has_safe_subproc = False
-        has_unsafe_exec = False
-        for node in ast.walk(tree):
-            if not isinstance(node, ast.Call):
-                continue
-            attr = node.func.attr if isinstance(node.func, ast.Attribute) else None
-            name = node.func.id if isinstance(node.func, ast.Name) else attr
-            if name in ("system", "popen"):
-                has_unsafe_exec = True
-            elif name in ("run", "Popen", "call", "check_output", "check_call"):
-                shell_kw = next((kw.value for kw in node.keywords if kw.arg == "shell"), None)
-                shell_true = isinstance(shell_kw, ast.Constant) and shell_kw.value is True
-                if shell_true:
-                    has_unsafe_exec = True
-                elif node.args and isinstance(node.args[0], (ast.List, ast.Tuple)):
-                    has_safe_subproc = True
-        return has_safe_subproc and not has_unsafe_exec
+        has_unsafe_subproc = False
+        has_sys_popen = False
+        has_shell_quote = bool(
+            re.search(r"\b(?:shlex\.quote|pipes\.quote|quote)\s*\(", source)
+        )
+        if tree is not None:
+            for node in ast.walk(tree):
+                if not isinstance(node, ast.Call):
+                    continue
+                attr = node.func.attr if isinstance(node.func, ast.Attribute) else None
+                name = node.func.id if isinstance(node.func, ast.Name) else attr
+                if name in ("system", "popen"):
+                    has_sys_popen = True
+                elif name in ("run", "Popen", "call", "check_output", "check_call"):
+                    shell_kw = next((kw.value for kw in node.keywords if kw.arg == "shell"), None)
+                    shell_true = isinstance(shell_kw, ast.Constant) and shell_kw.value is True
+                    if shell_true:
+                        has_unsafe_subproc = True
+                    elif node.args and isinstance(node.args[0], (ast.List, ast.Tuple)):
+                        has_safe_subproc = True
+        if has_safe_subproc and not has_unsafe_subproc and not has_sys_popen:
+            return True
+        if has_shell_quote and (has_sys_popen or has_unsafe_subproc):
+            return True
+        return False
 
     # CWE-22 (Path Traversal): safe_join / send_from_directory or canonical containment
     if cwe == "CWE-22":
-        if re.search(r"\b(safe_join|send_from_directory)\s*\(", source):
+        if re.search(
+            r"\b(safe_join|send_from_directory|safe_relpath|safe_contains)\s*\(",
+            source,
+        ):
             return True
-        has_canon = bool(re.search(r"\b(realpath|normpath)\s*\(|\.resolve\s*\(", source))
+        has_canon = bool(
+            re.search(r"\b(realpath|normpath|abspath)\s*\(|\.resolve\s*\(", source)
+        )
         has_contain = bool(
             re.search(r"\b(startswith|commonpath|is_relative_to)\s*\(|\.parents\b", source)
         )
@@ -532,6 +573,88 @@ def _detect_mvp_protection(cwe: str | None, source: str) -> bool:
             for attr in ("is_private", "is_loopback", "is_link_local", "is_reserved", "is_multicast")
         )
         return has_ip_mod and checks >= 2
+
+    # CWE-601 (Open Redirect): Django/framework safe redirect validators or
+    # urlparse/urlsplit checking both netloc and scheme (or blocking // & \\)
+    if cwe == "CWE-601":
+        if re.search(r"\b(url_has_allowed_host_and_scheme|is_safe_url)\s*\(", source):
+            return True
+        has_parse = bool(re.search(r"\b(urlparse|urlsplit)\s*\(", source))
+        has_netloc = bool(re.search(r"\.netloc\b", source))
+        has_scheme = bool(re.search(r"\.scheme\b", source))
+        if has_parse and has_netloc and has_scheme:
+            return True
+        if re.search(r"startswith\s*\(\s*['\"]//['\"]\s*\)", source) and re.search(
+            r"startswith\s*\(\s*['\"]/['\"]\s*\)", source
+        ):
+            return True
+        return False
+
+    # CWE-79 (Cross-Site Scripting / XSS): explicit HTML escaping or autoescape
+    if cwe == "CWE-79":
+        if re.search(
+            r"\b(html\.escape|cgi\.escape|markupsafe\.escape|bleach\.clean|bleach_input|escape_html)\s*\(",
+            source,
+        ):
+            return True
+        if re.search(r"\bescape\s*\([^)]*quote\s*=\s*True", source):
+            return True
+        if re.search(r"\bautoescape\s*=\s*True\b", source):
+            return True
+        return False
+
+    # CWE-502 (Deserialization of Untrusted Data): safe YAML loaders or literal_eval
+    # without co-occurring unsafe deserializers (pickle/marshal/shelve/unsafe_load)
+    if cwe == "CWE-502":
+        if re.search(
+            r"\b(pickle\.loads?|cPickle\.loads?|marshal\.loads?|shelve\.open|yaml\.unsafe_load)\s*\(",
+            source,
+        ):
+            return False
+        if re.search(r"\b(?:yaml\.)?safe_load(?:_all)?\s*\(", source):
+            return True
+        if re.search(r"\bLoader\s*=\s*(?:yaml\.)?(?:C?SafeLoader|C?BaseLoader)\b", source):
+            return True
+        if re.search(r"\bast\.literal_eval\s*\(", source):
+            return True
+        return False
+
+    # CWE-94 / CWE-95 (Code Injection / Eval Injection): ast.literal_eval or
+    # eval() with restricted globals disabling __builtins__ ({} or None)
+    if cwe in ("CWE-94", "CWE-95"):
+        if re.search(r"\bast\.literal_eval\s*\(", source):
+            return True
+        if tree is not None:
+            has_restricted_eval = False
+            has_unrestricted_eval_exec = False
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+                    if node.func.id == "exec":
+                        has_unrestricted_eval_exec = True
+                    elif node.func.id == "eval":
+                        g_arg = (
+                            node.args[1]
+                            if len(node.args) >= 2
+                            else next(
+                                (kw.value for kw in node.keywords if kw.arg == "globals"),
+                                None,
+                            )
+                        )
+                        is_restricted = False
+                        if isinstance(g_arg, ast.Dict):
+                            for k, v in zip(g_arg.keys, g_arg.values):
+                                if isinstance(k, ast.Constant) and k.value == "__builtins__":
+                                    if (isinstance(v, ast.Dict) and len(v.keys) == 0) or (
+                                        isinstance(v, ast.Constant) and v.value is None
+                                    ):
+                                        is_restricted = True
+                        if is_restricted:
+                            has_restricted_eval = True
+                        else:
+                            has_unrestricted_eval_exec = True
+            if has_restricted_eval and not has_unrestricted_eval_exec:
+                return True
+        return False
 
     return False
 
@@ -645,7 +768,7 @@ def verify(
                     check.finding = f"`{fn}` is defined or imported in the repository."
                 else:
                     # Only flag HALLUCINATED_SYMBOL if explicitly formatted as a call/code symbol
-                    if re.search(rf"(`{re.escape(fn)}|\b{re.escape(fn)}\s*\(|\bdef\s+{re.escape(fn)}\b)", claim.text):
+                    if re.search(rf"(`{re.escape(fn)}|\b{re.escape(fn)}\(|\bdef\s+{re.escape(fn)}\b)", claim.text):
                         check = check_from_code(
                             "HALLUCINATED_SYMBOL", claim.claim_id, claim.field, claim.text, fn
                         )
@@ -664,11 +787,28 @@ def verify(
             grounded_count = 0
 
             for qual, name in calls:
+                # Tuning #2: skip stdlib-qualified calls before repo lookup
+                qual_root = qual.split(".")[0] if qual else None
+                if qual_root in STDLIB_MODULES:
+                    grounded_count += 1
+                    continue
+
                 if name in target_defs:
                     grounded_count += 1
                     continue
 
                 if name in repo.functions:
+                    # Only require repo-helper grounding for bare calls, self/cls
+                    # calls, or calls qualified by a known repo class/module.
+                    is_repo_qual = (
+                        qual is None
+                        or qual in ("self", "cls")
+                        or qual_root in repo.classes
+                        or qual_root in repo.imports
+                        or qual_root in target_imports
+                    )
+                    if not is_repo_qual:
+                        continue
                     cited_repo_helpers.append(name)
                     if _func_is_quoted(name, repo, all_quotes):
                         grounded_count += 1
@@ -688,9 +828,10 @@ def verify(
                     grounded_count += 1
                     continue
 
-                # Attribute calls on non-self objects (e.g. `requests.get()`, `etree.fromstring()`)
-                # are usually external/third-party methods; don't flag as hallucinated.
-                if qual is not None and qual not in ("self", "cls"):
+                # Tuning #2: do not flag self./cls. (often inherited from external
+                # base classes like Paste/Django) or third-party object methods
+                # (e.g. `request.path_info_pop()`) as hallucinated symbols.
+                if qual is not None:
                     continue
 
                 if not _symbol_exists_anywhere(name, target_code, repo):
@@ -748,7 +889,7 @@ def verify(
         )
 
     # ----------------------------------------------------------------------
-    # Check 5 (F6): General MVP protection check (VULNERABLE verdicts only)
+    # Check 5 (F6): General static protection check (VULNERABLE verdicts only)
     # ----------------------------------------------------------------------
     if parsed.verdict == "VULNERABLE":
         cwe = extract_cwe(parsed.fields.get("type"))
