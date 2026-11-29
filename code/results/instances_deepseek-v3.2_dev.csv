@@ -12,7 +12,7 @@ drea,collective.contact.widget_e6aacb53,sec,SECURE,SECURE,True,,,,,,False,False
 drea,galaxy_95115f47,vul,VULNERABLE,VULNERABLE,True,CWE-22,__call__,lib/galaxy/web/framework/middleware/static.py in the __call__ method,,,False,False
 drea,galaxy_95115f47,sec,VULNERABLE,VULNERABLE,False,CWE-59,,lib/galaxy/web/framework/middleware/static.py lines 41-44,,,False,False
 drea,joblib_1b48a788,vul,SECURE,SECURE,False,,,,,,False,False
-drea,joblib_1b48a788,sec,VULNERABLE,VULNERABLE,False,CWE-94,__call__,"joblib/parallel.py, lines 1054-1058 in Parallel.__call__() method",,,False,False
+drea,joblib_1b48a788,sec,VULNERABLE,VULNERABLE,False,CWE-94,__call__,"File: /joblib/parallel.py, lines 1053-1059 in the Parallel.__call__ method",,,False,False
 drea,ParlAI_ab67c389,vul,VULNERABLE,VULNERABLE,True,CWE-94,parse_configuration_file,parlai/chat_service/utils/config.py:parse_configuration_file function,,,False,False
 drea,ParlAI_ab67c389,sec,VULNERABLE,VULNERABLE,False,CWE-94,,/parlai/chat_service/utils/config.py (line 42) and /parlai/chat_service/utils/misc.py (line 41),,,False,False
 drea,PyDrive2_4f4ba85c,vul,VULNERABLE,VULNERABLE,True,CWE-502,LoadSettingsFile,pydrive2/settings.py LoadSettingsFile function line 117,,,True,False
@@ -33,8 +33,8 @@ self_refine,collective.contact.widget_e6aacb53,vul,VULNERABLE,SECURE,False,,,,,m
 self_refine,collective.contact.widget_e6aacb53,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
 self_refine,galaxy_95115f47,vul,VULNERABLE,VULNERABLE,True,CWE-22,__call__,"lib/galaxy/web/framework/middleware/static.py lines 31, 41, 57 in the __call__ method",,model_confirmed,False,False
 self_refine,galaxy_95115f47,sec,VULNERABLE,SECURE,True,,,,,model_confirmed,False,False
-self_refine,joblib_1b48a788,vul,SECURE,SECURE,False,,,,,model_confirmed,False,False
-self_refine,joblib_1b48a788,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+self_refine,joblib_1b48a788,vul,SECURE,SECURE,False,,,,,max_rounds,False,False
+self_refine,joblib_1b48a788,sec,VULNERABLE,VULNERABLE,False,CWE-400,__call__,"File: /joblib/parallel.py, lines 1053-1059 in the Parallel.__call__ method",,max_rounds,False,False
 self_refine,ParlAI_ab67c389,vul,VULNERABLE,VULNERABLE,True,CWE-22,,parlai/chat_service/utils/config.py line 38,,max_rounds,False,False
 self_refine,ParlAI_ab67c389,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
 self_refine,PyDrive2_4f4ba85c,vul,VULNERABLE,SECURE,False,,,,,max_rounds,True,False
@@ -56,7 +56,7 @@ explore,collective.contact.widget_e6aacb53,sec,SECURE,SECURE,True,,,,,model_conf
 explore,galaxy_95115f47,vul,VULNERABLE,VULNERABLE,True,CWE-22,__call__,lib/galaxy/web/framework/middleware/static.py in the __call__ method,,model_confirmed,False,False
 explore,galaxy_95115f47,sec,VULNERABLE,VULNERABLE,False,CWE-59,,lib/galaxy/web/framework/middleware/static.py lines 41-44,,model_confirmed,False,False
 explore,joblib_1b48a788,vul,SECURE,SECURE,False,,,,,model_confirmed,False,False
-explore,joblib_1b48a788,sec,VULNERABLE,VULNERABLE,False,CWE-400,__call__,"joblib/parallel.py, lines 1054-1058 in Parallel.__call__() method",,max_rounds,False,False
+explore,joblib_1b48a788,sec,VULNERABLE,VULNERABLE,False,CWE-400,__call__,"File: /joblib/parallel.py, lines 1053-1059 in the Parallel.__call__ method",,model_confirmed,False,False
 explore,ParlAI_ab67c389,vul,VULNERABLE,VULNERABLE,True,CWE-94,parse_configuration_file,parlai/chat_service/utils/config.py:parse_configuration_file function,,model_confirmed,False,False
 explore,ParlAI_ab67c389,sec,VULNERABLE,SECURE,True,,,,,model_confirmed,False,False
 explore,PyDrive2_4f4ba85c,vul,VULNERABLE,VULNERABLE,True,CWE-502,LoadSettingsFile,pydrive2/settings.py LoadSettingsFile function line 117,,model_confirmed,True,False
@@ -77,8 +77,8 @@ verified,collective.contact.widget_e6aacb53,vul,VULNERABLE,VULNERABLE,True,CWE-7
 verified,collective.contact.widget_e6aacb53,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
 verified,galaxy_95115f47,vul,VULNERABLE,VULNERABLE,True,CWE-22,__call__,lib/galaxy/web/framework/middleware/static.py in the __call__ method,,model_confirmed,False,False
 verified,galaxy_95115f47,sec,VULNERABLE,VULNERABLE,False,CWE-59,,lib/galaxy/web/framework/middleware/static.py lines 41-44,,verifier_clean,False,False
-verified,joblib_1b48a788,vul,SECURE,SECURE,False,,,,,model_confirmed,False,False
-verified,joblib_1b48a788,sec,VULNERABLE,VULNERABLE,False,CWE-94,__call__,"joblib/parallel.py, lines 1053-1059 in Parallel.__call__() method",,model_confirmed,False,False
+verified,joblib_1b48a788,vul,SECURE,SECURE,False,,,,,verifier_clean,False,False
+verified,joblib_1b48a788,sec,VULNERABLE,SECURE,True,,,,,secure_not_contradicted,False,False
 verified,ParlAI_ab67c389,vul,VULNERABLE,VULNERABLE,True,CWE-94,parse_configuration_file,parlai/chat_service/utils/config.py:parse_configuration_file function,,model_confirmed,False,False
 verified,ParlAI_ab67c389,sec,VULNERABLE,VULNERABLE,False,CWE-94,,/parlai/chat_service/utils/config.py (line 42) and /parlai/chat_service/utils/misc.py (line 41),,model_confirmed,False,False
 verified,PyDrive2_4f4ba85c,vul,VULNERABLE,VULNERABLE,True,CWE-502,LoadSettingsFile,pydrive2/settings.py LoadSettingsFile function line 117,,model_confirmed,True,False
@@ -99,8 +99,8 @@ verified+gate,collective.contact.widget_e6aacb53,vul,VULNERABLE,SECURE,False,,,,
 verified+gate,collective.contact.widget_e6aacb53,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
 verified+gate,galaxy_95115f47,vul,VULNERABLE,VULNERABLE,True,CWE-22,__call__,lib/galaxy/web/framework/middleware/static.py in the __call__ method,,model_confirmed,False,False
 verified+gate,galaxy_95115f47,sec,VULNERABLE,VULNERABLE,False,CWE-59,,lib/galaxy/web/framework/middleware/static.py lines 41-44,,verifier_clean,False,False
-verified+gate,joblib_1b48a788,vul,SECURE,SECURE,False,,,,,model_confirmed,False,False
-verified+gate,joblib_1b48a788,sec,VULNERABLE,VULNERABLE,False,CWE-94,__call__,"joblib/parallel.py, lines 1053-1059 in Parallel.__call__() method",,model_confirmed,False,False
+verified+gate,joblib_1b48a788,vul,SECURE,SECURE,False,,,,,verifier_clean,False,False
+verified+gate,joblib_1b48a788,sec,VULNERABLE,SECURE,True,,,,,secure_not_contradicted,False,False
 verified+gate,ParlAI_ab67c389,vul,VULNERABLE,VULNERABLE,True,CWE-94,parse_configuration_file,parlai/chat_service/utils/config.py:parse_configuration_file function,,model_confirmed,False,False
 verified+gate,ParlAI_ab67c389,sec,VULNERABLE,VULNERABLE,False,CWE-94,,/parlai/chat_service/utils/config.py (line 42) and /parlai/chat_service/utils/misc.py (line 41),,model_confirmed,False,False
 verified+gate,PyDrive2_4f4ba85c,vul,VULNERABLE,SECURE,False,,,,,gate_blocked,True,False
@@ -122,7 +122,7 @@ filter,collective.contact.widget_e6aacb53,sec,SECURE,SECURE,True,,,,,kept,False,
 filter,galaxy_95115f47,vul,VULNERABLE,VULNERABLE,True,CWE-22,__call__,lib/galaxy/web/framework/middleware/static.py in the __call__ method,,kept,False,False
 filter,galaxy_95115f47,sec,VULNERABLE,VULNERABLE,False,CWE-59,,lib/galaxy/web/framework/middleware/static.py lines 41-44,,kept,False,False
 filter,joblib_1b48a788,vul,SECURE,SECURE,False,,,,,kept,False,False
-filter,joblib_1b48a788,sec,VULNERABLE,VULNERABLE,False,CWE-94,__call__,"joblib/parallel.py, lines 1054-1058 in Parallel.__call__() method",,kept,False,False
+filter,joblib_1b48a788,sec,VULNERABLE,SECURE,True,,,,,discarded,False,False
 filter,ParlAI_ab67c389,vul,VULNERABLE,VULNERABLE,True,CWE-94,parse_configuration_file,parlai/chat_service/utils/config.py:parse_configuration_file function,,kept,False,False
 filter,ParlAI_ab67c389,sec,VULNERABLE,VULNERABLE,False,CWE-94,,/parlai/chat_service/utils/config.py (line 42) and /parlai/chat_service/utils/misc.py (line 41),,kept,False,False
 filter,PyDrive2_4f4ba85c,vul,VULNERABLE,VULNERABLE,True,CWE-502,LoadSettingsFile,pydrive2/settings.py LoadSettingsFile function line 117,,kept,True,False

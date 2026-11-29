@@ -11,8 +11,8 @@ collective.contact.widget_e6aacb53,vul,VULNERABLE,VULNERABLE,SECURE,VULNERABLE,S
 collective.contact.widget_e6aacb53,sec,SECURE,SECURE,SECURE,SECURE,SECURE,SECURE,True,False,0,0,
 galaxy_95115f47,vul,VULNERABLE,VULNERABLE,VULNERABLE,VULNERABLE,VULNERABLE,VULNERABLE,True,True,0,0,"[UNRESOLVED] evidence: This claim quotes no code, so it cannot be checked."
 galaxy_95115f47,sec,VULNERABLE,VULNERABLE,VULNERABLE,VULNERABLE,VULNERABLE,VULNERABLE,False,False,0,0,
-joblib_1b48a788,vul,SECURE,SECURE,SECURE,SECURE,SECURE,SECURE,True,False,0,0,
-joblib_1b48a788,sec,VULNERABLE,VULNERABLE,VULNERABLE,SECURE,VULNERABLE,SECURE,True,True,1,1,"[UNRESOLVED] evidence: This claim quotes no code, so it cannot be checked.; [UNRESOLVED] trigger_path/callee: Code on the trigger path calls `_print`, which was not inspected.; [UNRESOLVED] trigger_path/callee: Code on the trigger path calls `_initialize_backend`, which was not inspected.; [UNRESOLVED] trigger_path/callee: Code on the trigger path calls `_effective_n_jobs`, which was not inspected.; [CONTRADICTED] vulnerability/root_cause: `__call__` applies a protection on this path that the claim does not account for."
+joblib_1b48a788,vul,SECURE,SECURE,SECURE,SECURE,SECURE,SECURE,False,False,0,0,
+joblib_1b48a788,sec,VULNERABLE,SECURE,SECURE,SECURE,SECURE,SECURE,True,True,1,0,"[UNRESOLVED] trigger_path/callee: Code on the trigger path calls `_print`, which was not inspected.; [UNRESOLVED] trigger_path/callee: Code on the trigger path calls `_initialize_backend`, which was not inspected.; [UNRESOLVED] trigger_path/callee: Code on the trigger path calls `_effective_n_jobs`, which was not inspected."
 ParlAI_ab67c389,vul,VULNERABLE,VULNERABLE,VULNERABLE,VULNERABLE,VULNERABLE,VULNERABLE,True,True,0,0,"[UNRESOLVED] trigger_path/propagation: The analysis assumes how `_parse_config` behaves without reading it.; [UNRESOLVED] evidence: This claim quotes no code, so it cannot be checked."
 ParlAI_ab67c389,sec,VULNERABLE,VULNERABLE,VULNERABLE,VULNERABLE,VULNERABLE,VULNERABLE,True,False,0,0,
 PyDrive2_4f4ba85c,vul,VULNERABLE,VULNERABLE,VULNERABLE,VULNERABLE,SECURE,VULNERABLE,True,True,0,0,
