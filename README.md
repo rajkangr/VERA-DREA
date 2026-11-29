@@ -84,7 +84,7 @@ Free options we checked (Nov 24, from Shayan's suggestions):
   would no longer match DREA's setup. We keep the same model for every condition,
   as Shayan asked.
 
-## Status (Sat Nov 28)
+## Status (Sun Nov 29)
 - Pipeline runs end to end on real RepoPairBench pairs (`saksham-pipeline`).
 - Dev runs done: **11 dev pairs** (dev pairs 1-10 + PyDrive2), all jobs OK.
 - Fixed: verdict parsing (the answer is the message with the XML report, not
@@ -92,13 +92,23 @@ Free options we checked (Nov 24, from Shayan's suggestions):
   retry, Windows dataset build (symlinks), first evidence gate, the Explorer
   budget, (Nov 24) the function extractor, (Nov 25) tuning fixes #1, #3 and #4, and
   (Nov 28) Raj's tuning fixes #2 and #5. Smoke test: 20 checks, ALL PASS.
-- **Tuning is done** (Nov 25-28, dev pairs only). On the saved dev answers
-  (`reverify.py`, Raj's copy of the logs, Nov 28): filter 16/22 correct (P-C 5/11, 2
-  broken vs DREA) and verified+gate 15/22 (P-C 5/11, 2 broken), against DREA's 14/22
-  (P-C 4/11), with no false protection hits on the vulnerable versions. After rerunning
-  galaxy, apkleaks and bot with fixes #1, #3 and #4 (Nov 25), `verified` reached P-C
-  4/11 against DREA's 3/11 with 0 broken (those reruns also redrew DREA's round 0 for
-  the three pairs, which is why DREA's P-C differs).
+- **Tuning is done** (Nov 25-28, dev pairs only). Final dev numbers (Nov 29, after all
+  six fixes and the reruns of galaxy, apkleaks, bot and joblib), from `reverify.py` on
+  the saved answers:
+
+  | answer | correct | P-C | broken vs DREA |
+  |---|---|---|---|
+  | drea (round 0) | 13/22 | 3/11 | 0 |
+  | verified (no gate) | 15/22 | 4/11 | 0 |
+  | verified+gate | 17/22 | 6/11 | 0 |
+  | filter | 17/22 | 6/11 | 0 |
+
+  `verified` alone: recall 0.909 (same as DREA), FPR 0.545 (DREA 0.727), 2 fixed and 0
+  broken, for $3.47 extra on the 11 pairs (explore: $14.47). No SECURE round-0 answer gets
+  a feedback round without a CONTRADICTED claim. Caveat: we tuned on these same 11 pairs,
+  so these numbers are optimistic; the 80 test pairs are the real result. The reruns
+  also redrew DREA's round 0 for four pairs, which is why DREA's P-C moved from 4/11 to
+  3/11.
 - Dev results before tuning (Nov 23, 11 pairs): P-C (both versions of a pair right)
   was drea 4/11, self_refine 5/11, explore 4/11, verified 3/11, verified+gate 1/11,
   filter 0/11, so the verifier conditions broke more than they fixed. Extra cost over
@@ -118,14 +128,16 @@ Free options we checked (Nov 24, from Shayan's suggestions):
   blank or wrong for about a third of answers; the extractor is fixed and the instances
   CSV now also has the raw `pred_location`.
 - Shares: Raj (Nov 23) and Tamanna (Nov 24) paid and have their keys. Renan paid on
-  Thu Nov 26 (a day late); Saksham sends his key on Sat Nov 28.
+  Thu Nov 26 (a day late) and got his key on Sat Nov 28.
 - The dev logs are on the shared Drive (`logs_dev_saksham.zip`, Nov 24), so Raj can tune on
   the same answers.
 - No course funding for API credit (Shayan, Nov 24): we run all 80 test pairs and
   split the cost (see the budget table). Shayan asked us to keep documenting individual
   contributions and to tell him about missed deadlines.
 - No TA meeting this week (short Thanksgiving week); the next check-in is after the break.
-- **Code freeze: Sun Nov 29** (`git tag v1-frozen`). Test runs start the same day.
+- **Code freeze: Sun Nov 29** (`git tag v1-frozen` on `saksham-pipeline`). Test runs start
+  the same day. Renan posted "ready" on Sun Nov 29. Tamanna is away until Tue Dec 1, as
+  planned, and starts her pairs then.
 - Tamanna is away from Wed Nov 25 until Tue Dec 1; her tasks are scheduled around that. Her
   OpenRouter key stays valid over the break (keys don't expire; only the $25 limit applies).
 
@@ -151,7 +163,8 @@ row per patched pair with the pattern and the fix that targets it.
 Full reruns (move each pair's old logs out of `code/logs` first; about $1-2 per pair):
 - **Wed Nov 25, after #1, #3 and #4:** galaxy (`95115f47`, fixes 1 and 3), apkleaks
   (`193c77fa`, fix 4) and bot (`0dc2e99d`, fix 4).
-- **Sat Nov 28 night, after Raj's #2 and #5 are merged:** joblib (`1b48a788`, fix 5).
+- **Sat Nov 28 night, after Raj's #2 and #5 are merged:** joblib (`1b48a788`, fix 5);
+  ran Sun Nov 29 (2 jobs, 0 failed).
 
 ## Who does what (with deadlines)
 Everyone owns one part of the code, runs **a quarter of the test pairs** (20 in
@@ -189,8 +202,8 @@ OpenRouter account, and writes one report section.
 ### Renan: setup, budget, TA check-in and report assembly
 - [x] **Sun Nov 22:** shared Google Drive folder for the logs.
 - [x] **Thu Nov 26:** sent Saksham his share (due Wed Nov 25).
-- [ ] **Sun Nov 29, before your test pairs** (was due Fri Nov 27; moved because your key
-      comes on Sat Nov 28): set up the repo on your laptop (pull `saksham-pipeline`, `uv sync`,
+- [x] **Sun Nov 29, before your test pairs** (was due Fri Nov 27; moved because your key
+      came on Sat Nov 28): set up the repo on your laptop (pull `saksham-pipeline`, `uv sync`,
       smoke test ALL PASS), put the key Saksham DMs you in `code/.env`, run
       `uv run check_model.py deepseek-v3.2`, then one cheap real run (about $0.15):
       `uv run run_batch.py --model deepseek-v3.2 --ids 193c77fa --types vul --conditions none --build --workers 1`;
@@ -245,11 +258,11 @@ OpenRouter account, and writes one report section.
       bot in full (6 jobs, $3.08); dev results committed.
 - [x] **Wed Nov 25 (night):** Renan's share hadn't arrived; logged as missed. It came on
       Thu Nov 26.
-- [ ] **Sat Nov 28 (night):** add Renan's share as credit and DM his key (limit $25).
-- [ ] **Sat Nov 28 (night):** merge Raj's new checks; add `<code_lines>` to the quote
-      tags (Raj's review); smoke test ALL PASS; push; rerun joblib.
-- [ ] **Sat Nov 28 (night) or Sun Nov 29, before the freeze:** first GPT-4.1 judge run on
-      the dev logs (`--model gpt-4.1-judge`), moved from Fri Nov 27 (sick).
+- [x] **Sat Nov 28 (night):** added Renan's share as credit and sent his key (limit $25).
+- [x] **Sat Nov 28 (night):** merged Raj's new checks; added `<code_lines>` to the quote
+      tags (Raj's review); smoke test ALL PASS; pushed. **Sun Nov 29:** reran joblib.
+- [ ] **Sun Nov 29, before the freeze:** first GPT-4.1 judge run on the dev logs
+      (`--model gpt-4.1-judge`), moved from Fri Nov 27 (sick).
 - [ ] **Mon Dec 7 (Limitations):** the `assert` and `ALLOWED_HOSTS` label
       disagreements (tuning #6).
 - [ ] **Sun Nov 29:** freeze the code (`git tag v1-frozen`, `git push --tags`); add about
@@ -260,15 +273,6 @@ OpenRouter account, and writes one report section.
 - [ ] **Next TA check-in (after the break):** present the pipeline and the dev results.
 - [ ] **Mon Dec 7:** report section "Method" (pipeline, prompts, evidence gate,
       Explorer budget, conditions).
-
-### Renan: catching up
-Renan's share arrived on Thu Nov 26, so the fallback plan (splitting his test pairs or
-running 60 pairs) is not needed. The Wed Nov 25 deadline stays in the contribution log
-as missed. Before he starts his 20 test pairs (`--start 20`) on Sun Nov 29, he sets up
-the repo with the key Saksham DMs him and posts "ready" in Discord. If he hasn't posted
-"ready" by Mon Nov 30, 9 PM, the team splits his pairs as `--start 20 --limit 7`
-(Saksham), `--start 27 --limit 7` (Raj) and `--start 34 --limit 6` (Tamanna), using his
-$31 for the cost.
 
 ### Everyone
 - [ ] Hand-check about 8 of the 30 sampled cases (Sat Dec 5): right reasoning or lucky hit?
