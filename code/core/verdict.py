@@ -194,7 +194,10 @@ def parse_assessment(text: str) -> ParsedAssessment:
 
 # Tags the Planner wraps quoted code in (galaxy, Nov 22: a quote inside
 # <code_excerpt> was missed, so the verifier said "quotes no code").
-_CODE_TAGS = ("code_excerpt", "code_snippet", "code", "snippet", "excerpt", "source_code")
+# Nov 28 (Raj): Calendarinho (vul) used <code_lines>, so code_lines,
+# code_block and code_quote are read too.
+_CODE_TAGS = ("code_excerpt", "code_snippet", "code_lines", "code_block", "code_quote",
+              "code", "snippet", "excerpt", "source_code")
 # "Line 83:", "L83:", "lines 10-12:", "83:", "83 |", "503<tab>", "83." in front of a quote
 _LINE_PREFIX = re.compile(
     r"^(?:(?:lines?|ln|l)\s*\d+(?:\s*[-–]\s*\d+)?\s*[:.)|-]\s*|\d+\s*(?:[:|.)]\s*|\t\s*))",

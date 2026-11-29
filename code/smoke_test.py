@@ -275,6 +275,8 @@ def main() -> None:
             ["return os.path.join(BASE, name)"],
         "~~~python\n42 | return f.read()\n~~~": ["return f.read()"],
         "`if a &lt; b:`": ["if a < b:"],
+        "<code_lines>\nreturn os.path.join(BASE, name)\n</code_lines>":
+            ["return os.path.join(BASE, name)"],
     }
     got_q = {k: extract_code_quotes(k) for k in quote_cases}
     q_ok = got_q == quote_cases
