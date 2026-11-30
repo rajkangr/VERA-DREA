@@ -77,6 +77,13 @@ def checkout_tree(repo: Path, commit: str, destination: Path) -> int:
                         shutil.copyfileobj(source, out)
             except OSError:
                 skipped.append(member.name)
+    # tarfile stops reading at the end-of-archive marker, but git archive still
+    # writes zero padding up to the next 10 KB record. On Windows the pipe holds
+    # only about 4 KB, so when a full record is left (pytorch-lightning, Nov 29)
+    # git cannot finish writing and exits with an error. Read the pipe to the end.
+    # The files written are the same either way; only the build stops failing.
+    while proc.stdout.read(65536):
+        pass
     proc.stdout.close()
     if proc.wait() != 0:
         raise RuntimeError(f"git archive failed for {commit}")

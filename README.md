@@ -136,7 +136,11 @@ Free options we checked (Nov 24, from Shayan's suggestions):
   contributions and to tell him about missed deadlines.
 - No TA meeting this week (short Thanksgiving week); the next check-in is after the break.
 - **Code freeze: Sun Nov 29** (`git tag v1-frozen` on `saksham-pipeline`). Test runs start
-  the same day. Renan posted "ready" on Sun Nov 29. Tamanna is away until Tue Dec 1, as
+  the same day. **Build fix, Sun Nov 29 (`v1.1-frozen`):** on Windows some test pairs
+  failed to build with `BUILD FAILED ...: git archive failed` (the dataset builder closed
+  the pipe before git had finished writing), so those runs showed 38 jobs instead of 40.
+  Only `data/scripts/build_paired_dataset.py` changed; the experiment code is the same and
+  pairs that already built are byte-identical, so finished jobs stay valid. Renan posted "ready" on Sun Nov 29. Tamanna is away until Tue Dec 1, as
   planned, and starts her pairs then.
 - Tamanna is away from Wed Nov 25 until Tue Dec 1; her tasks are scheduled around that. Her
   OpenRouter key stays valid over the break (keys don't expire; only the $25 limit applies).
@@ -279,10 +283,11 @@ OpenRouter account, and writes one report section.
 - [ ] Read the full draft by Sat Dec 12 and leave comments on Overleaf.
 
 ## Shared test runs (after the freeze, Sun Nov 29)
-Everyone runs the same frozen code on their own 20 test pairs:
+Everyone runs the same frozen code on their own 20 test pairs, from the tag
+`v1.1-frozen` (`v1-frozen` plus the Windows build fix):
 ```bash
 git fetch --tags
-git checkout v1-frozen
+git checkout v1.1-frozen
 cd code
 uv sync
 uv run smoke_test.py   # must print ALL PASS
@@ -307,6 +312,11 @@ Expected: `40 job(s) to run` (Plan A) or `20 job(s) to run` (Plan B), about 11
 or 5-6 hours (16-47 minutes per job, 2 at a time), and about $20 or $10. If it stops, run the same
 command again: it only redoes unfinished or failed jobs. Keep the laptop plugged in
 and awake, and don't close the terminal until you see `done:`.
+
+**Already started on `v1-frozen` and saw `BUILD FAILED ...: git archive failed`
+(38 jobs instead of 40)?** Let your run finish. Then `git fetch --tags`,
+`git checkout v1.1-frozen`, and run the same command again: it skips every finished job,
+builds the missing pair and runs only its 2 jobs.
 
 When it finishes, zip your `code/logs` folder as `logs_<yourname>.zip` and upload
 it to the shared Drive folder. Tamanna unzips all four into her `code/logs` and
