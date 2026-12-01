@@ -269,9 +269,11 @@ OpenRouter account, and writes one report section.
       (`--model gpt-4.1-judge`), moved from Fri Nov 27 (sick).
 - [ ] **Mon Dec 7 (Limitations):** the `assert` and `ALLOWED_HOSTS` label
       disagreements (tuning #6).
-- [ ] **Sun Nov 29:** freeze the code (`git tag v1-frozen`, `git push --tags`); add about
-      $15-20 of your own credit (about $8.50 of your $35 is left) and raise your key's
-      limit by the same amount; start your test pairs.
+- [x] **Sun Nov 29:** froze the code (`v1-frozen`), fixed the Windows build bug
+      (`v1.1-frozen`), added $20 of his own credit and started his test pairs.
+- [ ] **Mon Nov 30:** finish his 20 test pairs (rerun the 2 jobs that hit an API error;
+      `--dry-run` must show `0 job(s) to run`); added $10 more of his own credit ($65 in
+      total); TA check-in talking points.
 - [ ] **Sat Dec 5:** judge run on all test logs (from the shared Drive); upload the
       judge outputs for Tamanna's results tables.
 - [ ] **Next TA check-in (after the break):** present the pipeline and the dev results.
@@ -308,10 +310,22 @@ Tamanna starts hers on Tue Dec 1 (she is away until then); everyone else starts 
 
 Add `--repos <folder> --dataset-dir <folder>` if you keep the data outside the repo
 (recommended on Windows, e.g. `C:\vera-data\repos` and `C:\vera-data\dataset`).
-Expected: `40 job(s) to run` (Plan A) or `20 job(s) to run` (Plan B), about 11
-or 5-6 hours (16-47 minutes per job, 2 at a time), and about $20 or $10. If it stops, run the same
+Expected: `40 job(s) to run` (Plan A) or `20 job(s) to run` (Plan B), about 11-12
+or 6 hours (10-47 minutes per job, 2 at a time), and **about $25-27** or $13 (measured on
+Saksham's 20 pairs, Nov 29-30: about $0.67 per job). Your key's limit is your $31 share
+(raised from $27 on Nov 30), so tell Saksham if a job fails with `403 Key limit exceeded`. If it stops, run the same
 command again: it only redoes unfinished or failed jobs. Keep the laptop plugged in
 and awake, and don't close the terminal until you see `done:`.
+
+**Lessons from the first test run (Nov 29-30):**
+- **Don't press Ctrl+C.** On Windows it only stops the progress output; the jobs keep
+  running in the background and keep spending. To really stop, close the terminal tab.
+- **`OK` is not always done.** A job can print `OK` but still have one condition that hit
+  an API error (for example `BadRequestError: Error code: 400 - Provider returned error`
+  in `code/logs/_batch/<pair>_<type>.out`). When your run ends, run the same command with
+  `--dry-run`: it must show `0 job(s) to run`. If it lists jobs, run the command again
+  without `--dry-run`; it redoes only those, from round 0. If the same job fails twice,
+  post the error in Discord instead of retrying again.
 
 **Already started on `v1-frozen` and saw `BUILD FAILED ...: git archive failed`
 (38 jobs instead of 40)?** Let your run finish. Then `git fetch --tags`,
