@@ -107,8 +107,15 @@ Free options we checked (Nov 24, from Shayan's suggestions):
   13/60; the last 20 added 10 vs 6.
 - **Lucky hits, strict check (Dec 5, `lucky_hits.py --split test`):** DREA is lucky on 38 of
   its 58 true positives (0.66), `verified` on 35 of 51 (0.69). So our gain comes from fixing
-  false alarms on patched code, not from naming the right bug more often. The GPT-4.1 judge's
-  rate comes after step 6 of "Final analysis".
+  false alarms on patched code, not from naming the right bug more often.
+- **Lucky hits, GPT-4.1 judge (Dec 5, 400 vulnerable-version traces, $3.93 estimate):** DREA
+  13 of 58 (0.224), `filter` 9 of 50 (0.18), `verified` 3 of 51 (0.059), `explore` 2 of 54,
+  `self_refine` 0 of 38. Use the judge only for DREA's rate (and `filter`, which keeps DREA's
+  text). For the follow-up setups it reads the last round, and it goes easier on it:
+  `self_refine` gets no new evidence yet scores 0 lucky, and in all 7 pairs where it rated
+  DREA Inaccurate and `verified` Accurate, `verified` kept the same CWE and function.
+  Saksham's 8 hand-checked cases agree with the strict check on 6 of 7 and with the judge on
+  4 of 7 (the judge called 3 clearly lucky `verified` answers Accurate).
 - **Final TA check-in (graded): Mon Dec 7, 12:20-12:40.** All four of us attend. Shayan asked
   for the working system, concrete results and a plan to wrap up; there is no demo. Saksham
   presents from a script that he shares in Discord by Sun Dec 6.
@@ -413,13 +420,15 @@ CSVs.
 7. **Add the judge outputs to the tables:** download `judge_test.zip`, then
    `uv run merge_logs.py C:\vera-data\zips\judge_test.zip` (expected: `400 files copied`)
    and run steps 3 and 5 again: the `LHR` column is now filled. `uv run lucky_examples.py`
-   lists report examples: pairs where DREA was lucky and ours was right, and the 22 false
-   alarms that ours fixed.
-8. **Hand-check (everyone):** `uv run sample_handcheck.py` picks the same 30 cases on every
-   laptop (Saksham 8, Raj 8, Renan 7, Tamanna 7). Read your cases in
-   `results/handcheck_test/case_NN.md` and put `right`, `lucky` or `unsure` plus one line
-   in the shared Drive copy of `results/handcheck_test.csv`.
-9. **Commit (results person only):** `git add code/results`, then
+   lists report examples: pairs where DREA was lucky and ours named the right bug (none on
+   the test pairs; judge-only flips on an unchanged answer are listed as noise), and the 22
+   false alarms that ours fixed. The report example is flask-multipass_6cd43b15.
+8. **Hand-check (everyone):** the 30 cases are already committed (Saksham 8, Raj 8, Renan 7,
+   Tamanna 7). Read your cases on GitHub in `code/results/handcheck_test/case_NN.md` and put
+   `right` (the real bug, for the right reason), `lucky` (right verdict, wrong bug or reason)
+   or `unsure`, plus one line, in the shared Google Sheet of `handcheck_test.csv`.
+9. **Commit (results person only):** `git add code/results` (the hand-check files are
+   already in), then
    `git commit -m "Test results: 80 pairs, all setups"` and `git push`.
 
 ## Setup (everyone)
