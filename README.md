@@ -84,7 +84,34 @@ Free options we checked (Nov 24, from Shayan's suggestions):
   would no longer match DREA's setup. We keep the same model for every condition,
   as Shayan asked.
 
-## Status (Sun Nov 29)
+## Status (Thu Dec 3)
+- **Test runs (Plan A): all 80 pairs done.** Saksham (`--start 0`, Dec 1), Renan
+  (`--start 20`, Dec 1), Raj (`--start 40`, Dec 2) and Tamanna (`--start 60`, Dec 3) each
+  have 40/40 jobs complete, checked job by job, with their logs on the shared Drive.
+- **Test results (80 pairs, Dec 3)**, from `analyze.py --split test` on all four zips (160
+  pair versions, 0 errors). Tamanna's official merge on Fri Dec 4 should give the same table.
+
+  | answer | P-C | recall | FPR | fixed | broken | new FP | McNemar p | extra $ (80 pairs) |
+  |---|---|---|---|---|---|---|---|---|
+  | drea (round 0) | 19/80 | 0.725 | 0.637 | - | - | - | - | $0 |
+  | self_refine | 19/80 | 0.475 | 0.375 | 22 | 21 | 1 | 1.0 | $1.24 |
+  | explore | 28/80 | 0.675 | 0.425 | 22 | 9 | 2 | 0.029 | $58.47 |
+  | verified | 28/80 | 0.637 | 0.375 | 22 | 8 | 1 | 0.016 | $17.08 |
+  | verified+gate | 26/80 | 0.575 | 0.338 | 25 | 13 | 1 | 0.073 | $17.08 |
+  | filter | 24/80 | 0.625 | 0.500 | 11 | 8 | 0 | 0.648 | $0 |
+
+  `fixed` and `broken` count pair versions (out of 160) against DREA's round 0. `verified`
+  fixes 22 false alarms on patched versions and adds 1, but drops 7 real bugs (recall 0.725
+  to 0.637). `explore` gets the same 28 pairs for 3.4 times the extra cost ($6.50 vs $1.90
+  per extra correct pair). On the first 60 pairs (Dec 2) `verified` was 18/60 vs DREA's
+  13/60; the last 20 added 10 vs 6.
+- **Lucky hits, strict check (Dec 5, `lucky_hits.py --split test`):** DREA is lucky on 38 of
+  its 58 true positives (0.66), `verified` on 35 of 51 (0.69). So our gain comes from fixing
+  false alarms on patched code, not from naming the right bug more often. The GPT-4.1 judge's
+  rate comes after step 6 of "Final analysis".
+- **Final TA check-in (graded): Mon Dec 7, 12:20-12:40.** All four of us attend. Shayan asked
+  for the working system, concrete results and a plan to wrap up; there is no demo. Saksham
+  presents from a script that he shares in Discord by Sun Dec 6.
 - Pipeline runs end to end on real RepoPairBench pairs (`saksham-pipeline`).
 - Dev runs done: **11 dev pairs** (dev pairs 1-10 + PyDrive2), all jobs OK.
 - Fixed: verdict parsing (the answer is the message with the XML report, not
@@ -134,7 +161,6 @@ Free options we checked (Nov 24, from Shayan's suggestions):
 - No course funding for API credit (Shayan, Nov 24): we run all 80 test pairs and
   split the cost (see the budget table). Shayan asked us to keep documenting individual
   contributions and to tell him about missed deadlines.
-- No TA meeting this week (short Thanksgiving week); the next check-in is after the break.
 - **Code freeze: Sun Nov 29** (`git tag v1-frozen` on `saksham-pipeline`). Test runs start
   the same day. **Build fix, Sun Nov 29 (`v1.1-frozen`):** on Windows some test pairs
   failed to build with `BUILD FAILED ...: git archive failed` (the dataset builder closed
@@ -198,7 +224,8 @@ OpenRouter account, and writes one report section.
 - [x] **Sat Nov 28 (3:09 PM, on time):** protection checks for XSS (CWE-79), unsafe
       deserialization (CWE-502), code injection (CWE-94/95) and open redirect (CWE-601),
       plus fix #2; pushed to `raj-verifier`. Smoke test ALL PASS.
-- [ ] **Sun Nov 29 - Wed Dec 2:** your test pairs (see "Shared test runs").
+- [x] **Sun Nov 29 - Wed Dec 2:** your test pairs: 40/40 jobs, logs on the Drive (Dec 2,
+      on time).
 - [ ] **Sat Dec 5:** draw Figure 1 (the pipeline overview: DREA round 0, verifier,
       targeted Explorer requests, evidence gate) to replace the text box in the proposal.
 - [ ] **Mon Dec 7:** report section "Verifier design" (checks, failure codes, examples).
@@ -214,10 +241,10 @@ OpenRouter account, and writes one report section.
       post "ready" in Discord.
 - [ ] **Mon Nov 30:** post each person's spending in Discord (from the Activity page
       Saksham shares).
-- [ ] **Mon Nov 30:** TA check-in talking points (1 page): the dev results table, one
-      fixed lucky hit, one regression, the test-set size. Email Shayan to set the
-      check-in day (Dec 1-4).
-- [ ] **Sun Nov 29 - Wed Dec 2:** your test pairs (see "Shared test runs").
+- [x] **Mon Nov 30 (moved to Saksham):** TA check-in talking points and setting the
+      check-in day. Renan offered to schedule it and shared his availability; from Dec 1
+      Saksham handles the emails with Shayan. The final check-in is Mon Dec 7, 12:20-12:40.
+- [x] **Sun Nov 29 - Wed Dec 2:** your test pairs: 40/40 jobs, logs on the Drive (Dec 1).
 - [ ] **Mon Dec 7:** report sections "Introduction" and "Related work"
       (DREA, VERA, RepoAudit, Self-Refine, JITVul).
 - [ ] **Wed Dec 9:** assemble the full report in the ACM template on Overleaf
@@ -233,12 +260,16 @@ OpenRouter account, and writes one report section.
       (`data/repopairbench_100.jsonl`: `cwe_ids`, `vuln_data`). Wrong CWE or wrong
       root-cause function = lucky hit. Push it on a branch `tamanna-eval`.
 - [x] **Tue Nov 24:** got her OpenRouter key by DM (it stays valid over the break).
-- [ ] **Tue Dec 1:** pull `saksham-pipeline`, put your key in `code/.env`; run the smoke
-      test (ALL PASS) and `uv run check_model.py deepseek-v3.2`.
+- [x] **Tue Dec 1:** pull `saksham-pipeline`, put your key in `code/.env`; run the smoke
+      test (ALL PASS) and `uv run check_model.py deepseek-v3.2` (done before her test run).
 - [ ] **Tue Dec 1:** re-run `uv run lucky_hits.py --split dev` on the fixed instances CSV
       (Saksham re-ran it on Nov 24; check the numbers).
-- [ ] **Tue Dec 1 - Thu Dec 3:** your test pairs (see "Shared test runs").
-- [ ] **Fri Dec 4:** merge everyone's logs, run `analyze.py --split test`, commit the CSVs.
+- [x] **Tue Dec 1 - Thu Dec 3:** your test pairs: 40/40 jobs, logs on the Drive (Dec 3, on
+      time).
+- [ ] **Fri Dec 4 (moved to Sun Dec 6, 12 PM):** the results tables, steps 1-5 and 7 of
+      "Final analysis" below: merge everyone's logs, `analyze.py`, `lucky_hits.py`, the
+      figures, then the judge outputs, and commit `code/results`. Post the table in
+      Discord. If this isn't pushed by Sun Dec 6, 12 PM, Saksham does it that afternoon.
 - [ ] **Mon Dec 7:** report section "Results": main table, fixed/broken/new FP,
       McNemar tests, cost table, figures.
 
@@ -265,23 +296,31 @@ OpenRouter account, and writes one report section.
 - [x] **Sat Nov 28 (night):** added Renan's share as credit and sent his key (limit $25).
 - [x] **Sat Nov 28 (night):** merged Raj's new checks; added `<code_lines>` to the quote
       tags (Raj's review); smoke test ALL PASS; pushed. **Sun Nov 29:** reran joblib.
-- [ ] **Sun Nov 29, before the freeze:** first GPT-4.1 judge run on the dev logs
-      (`--model gpt-4.1-judge`), moved from Fri Nov 27 (sick).
+- [x] **Sun Nov 29, before the freeze:** first GPT-4.1 judge run on the dev logs
+      (`--model gpt-4.1-judge`), moved from Fri Nov 27 (sick): 125 logs, no errors.
 - [ ] **Mon Dec 7 (Limitations):** the `assert` and `ALLOWED_HOSTS` label
       disagreements (tuning #6).
 - [x] **Sun Nov 29:** froze the code (`v1-frozen`), fixed the Windows build bug
       (`v1.1-frozen`), added $20 of his own credit and started his test pairs.
-- [ ] **Mon Nov 30:** finish his 20 test pairs (rerun the 2 jobs that hit an API error;
-      `--dry-run` must show `0 job(s) to run`); added $10 more of his own credit ($65 in
-      total); TA check-in talking points.
-- [ ] **Sat Dec 5:** judge run on all test logs (from the shared Drive); upload the
-      judge outputs for Tamanna's results tables.
-- [ ] **Next TA check-in (after the break):** present the pipeline and the dev results.
+- [x] **Mon Nov 30 - Tue Dec 1:** finished his 20 test pairs (reran the 2 jobs that hit an
+      API error; 40/40 jobs, logs on the Drive Dec 1); added $10 more of his own credit ($65
+      in total).
+- [x] **Wed Dec 2:** set the final TA check-in for Mon Dec 7, 12:20-12:40; preliminary results
+      on the 60 finished test pairs (see Status); check-in script.
+- [x] **Thu Dec 3:** checked Tamanna's logs (40/40) and ran the full 80-pair analysis as a
+      check (see Status); check-in script updated.
+- [ ] **Sat Dec 5:** judge run on the test logs (step 6 of "Final analysis": vulnerable
+      versions, about $4 on his key), then upload `judge_test.zip` to the Drive.
+- [ ] **Mon Dec 7, 12:20-12:40:** present the system, the results and the wrap-up plan at
+      the final TA check-in.
 - [ ] **Mon Dec 7:** report section "Method" (pipeline, prompts, evidence gate,
       Explorer budget, conditions).
 
 ### Everyone
-- [ ] Hand-check about 8 of the 30 sampled cases (Sat Dec 5): right reasoning or lucky hit?
+- [ ] **Mon Dec 7, 12:20-12:40:** final TA check-in with Shayan (graded). All four attend;
+      read the script Saksham shares in Discord by Sun Dec 6.
+- [ ] **Sun Dec 6:** hand-check your cases of the 30 sampled ones (step 8 of "Final
+      analysis"): right reasoning or lucky hit?
 - [ ] Read the full draft by Sat Dec 12 and leave comments on Overleaf.
 
 ## Shared test runs (after the freeze, Sun Nov 29)
@@ -306,7 +345,7 @@ uv run smoke_test.py   # must print ALL PASS
 **Plan B (40 pairs, 10 each):** the same commands with `--limit 10` and
 `--start 0` (Saksham), `--start 10` (Renan), `--start 20` (Raj), `--start 30` (Tamanna).
 
-Tamanna starts hers on Tue Dec 1 (she is away until then); everyone else starts Sun Nov 29.
+**Status (Thu Dec 3):** all four have finished (40/40 jobs each, logs on the Drive).
 
 Add `--repos <folder> --dataset-dir <folder>` if you keep the data outside the repo
 (recommended on Windows, e.g. `C:\vera-data\repos` and `C:\vera-data\dataset`).
@@ -335,6 +374,53 @@ builds the missing pair and runs only its 2 jobs.
 When it finishes, zip your `code/logs` folder as `logs_<yourname>.zip` and upload
 it to the shared Drive folder. Tamanna unzips all four into her `code/logs` and
 runs `uv run analyze.py --model deepseek-v3.2 --split test`.
+
+**Zip layouts differ:** some zips have the pair folders at the top, others inside a `logs`
+folder. Either way, each pair folder (for example `Calendarinho_5b0e19c8`) must end up
+directly inside `code/logs`, not in `code/logs/logs`. Saksham's zip also holds the dev pairs;
+`--split test` ignores them.
+
+## Final analysis (Dec 5-6)
+
+All of this is free except step 6 (the judge, about $4). Run every command from `code/`,
+after `git pull` on `saksham-pipeline`. Only the person building the results (Tamanna,
+or Saksham if she can't) commits `code/results`, so two people never commit the same
+CSVs.
+
+1. **Merge the four zips.** Download `logs_saksham.zip`, `logs_renan.zip`, `logs_raj.zip`
+   and `logs_tamanna.zip` from the Drive (for example to `C:\vera-data\zips`), then:
+   `uv run merge_logs.py C:\vera-data\zips\logs_saksham.zip C:\vera-data\zips\logs_renan.zip C:\vera-data\zips\logs_raj.zip C:\vera-data\zips\logs_tamanna.zip`
+   It finds the pair folders whatever the zip layout. Expected: four lines like
+   `logs_raj.zip: 20 pair folders (20 test), 400 files copied, 0 already there`, then
+   `test pairs in ...\code\logs: 80/80`. About 1 minute.
+2. **Check nothing is missing:**
+   `uv run run_batch.py --model deepseek-v3.2 --split test --dry-run`.
+   Expected last line: `0 job(s) to run with 2 worker(s)`.
+3. **Results table:** `uv run analyze.py --model deepseek-v3.2 --split test`. It must match
+   the table under Status (Verified 28/80, DREA 19/80, 0 errors). Writes
+   `results/summary_deepseek-v3.2_test.csv` and `results/instances_deepseek-v3.2_test.csv`.
+4. **Lucky hits (strict check):** `uv run lucky_hits.py --split test`. Expected: DREA 58 true
+   positives, 38 lucky (LHR 0.66); verified 51, 35 lucky (0.69).
+5. **Figures:** `uv run --with matplotlib make_figures.py`. Writes
+   `results/fig_pairs_right_test.png` and `results/fig_cost_test.png` (one ACM column wide).
+6. **Judge (Saksham, about $4, 15-30 minutes):**
+   `uv run judge_test.py --types vul --dry-run` (expected: `to judge: 400`, about $3.93),
+   then `uv run judge_test.py --types vul` (expected: `done: {'ok': 400}`; if some fail,
+   run it again, since judged traces are skipped). Then
+   `uv run judge_test.py --types vul --export C:\vera-data\judge_test.zip` and upload the
+   zip to the Drive. Only vulnerable versions are judged, because the lucky-hit rate only
+   uses them.
+7. **Add the judge outputs to the tables:** download `judge_test.zip`, then
+   `uv run merge_logs.py C:\vera-data\zips\judge_test.zip` (expected: `400 files copied`)
+   and run steps 3 and 5 again: the `LHR` column is now filled. `uv run lucky_examples.py`
+   lists report examples: pairs where DREA was lucky and ours was right, and the 22 false
+   alarms that ours fixed.
+8. **Hand-check (everyone):** `uv run sample_handcheck.py` picks the same 30 cases on every
+   laptop (Saksham 8, Raj 8, Renan 7, Tamanna 7). Read your cases in
+   `results/handcheck_test/case_NN.md` and put `right`, `lucky` or `unsure` plus one line
+   in the shared Drive copy of `results/handcheck_test.csv`.
+9. **Commit (results person only):** `git add code/results`, then
+   `git commit -m "Test results: 80 pairs, all setups"` and `git push`.
 
 ## Setup (everyone)
 Needs Git and uv. uv installs Python 3.13 by itself.
