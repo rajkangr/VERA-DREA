@@ -222,7 +222,7 @@ def main():
 
         tag = os.path.basename(path)[len("instances_"):-len(".csv")]
         res = os.path.join(os.path.dirname(path))
-        with open(os.path.join(res, f"lucky_hits_{tag}.csv"), "w", newline="") as f:
+        with open(os.path.join(res, f"lucky_hits_{tag}.csv"), "w", newline="", encoding="utf-8") as f:
             if out_rows:
                 w = csv.DictWriter(f, fieldnames=list(out_rows[0])); w.writeheader(); w.writerows(out_rows)
 
@@ -230,7 +230,7 @@ def main():
                "lhr_cwe_only", "wrong_cwe", "wrong_function", "no_pred_function", "no_function_label"]
         short = ["condition", "TP", "lucky", "LHR", "LHR_cwe", "badCWE", "badFn", "noPredFn", "noFnLbl"]
         print("  " + f"{short[0]:<15}" + "".join(f"{h:>9}" for h in short[1:]))
-        with open(os.path.join(res, f"lucky_hits_summary_{tag}.csv"), "w", newline="") as f:
+        with open(os.path.join(res, f"lucky_hits_summary_{tag}.csv"), "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
             w.writerow(hdr)
             for cond, s in sorted(summary.items()):

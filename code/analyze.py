@@ -230,11 +230,11 @@ def main() -> None:
     print("|" + "---|" * len(cols))
     for row in table:
         print("| " + " | ".join(str(row[c]) for c in cols) + " |")
-    with (args.out / f"summary_{args.model}_{args.split}.csv").open("w", newline="") as f:
+    with (args.out / f"summary_{args.model}_{args.split}.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
         w.writerows(table)
-    with (args.out / f"instances_{args.model}_{args.split}.csv").open("w", newline="") as f:
+    with (args.out / f"instances_{args.model}_{args.split}.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(per_instance[0].keys()))
         w.writeheader()
         w.writerows(per_instance)
