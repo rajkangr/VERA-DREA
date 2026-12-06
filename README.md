@@ -278,8 +278,8 @@ OpenRouter account, and writes one report section.
       (steps 1-7 and 9 of "Final analysis"), committed in `code/results`, and her 7
       hand-check cases drafted.
 - [ ] **Report section "Results"** (main table, fixed/broken/new FP, McNemar tests, cost
-      table, figures): Saksham put a first draft in Overleaf on Sun Dec 6; Tamanna
-      takes it over when she's back.
+      table, figures): Saksham put a first draft in TeXlyre on Sun Dec 6 (link in
+      Discord); Tamanna takes it over from there.
 
 ### Saksham: pipeline and method
 - [x] Feedback loop, prompts, batch runner, analysis script, smoke test, Windows fixes,
@@ -331,7 +331,8 @@ OpenRouter account, and writes one report section.
 - [ ] **Mon Dec 7, 12:20-12:40:** final TA check-in with Shayan (graded). All four attend;
       read the script Saksham shares in Discord by Sun Dec 6.
 - [ ] **Sun Dec 6:** hand-check your cases of the 30 sampled ones (step 8 of "Final
-      analysis"): right reasoning or lucky hit?
+      analysis"): right reasoning or lucky hit? Saksham's and Tamanna's 15 are done
+      (`36abbab`); Raj and Renan fill in theirs in the shared Google Sheet (link in Discord).
 - [ ] Read the full draft by Sat Dec 12 and leave comments on Overleaf.
 
 ## Shared test runs (after the freeze, Sun Nov 29)
