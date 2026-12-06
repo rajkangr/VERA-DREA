@@ -1,0 +1,7 @@
+condition,true_positives,lucky_hits,lucky_hit_rate,lhr_cwe_only,wrong_cwe,wrong_function,no_pred_function,no_function_label
+drea,58,38,0.66,0.57,33,15,11,0
+explore,54,34,0.63,0.52,28,17,7,0
+filter,50,34,0.68,0.58,29,12,9,0
+self_refine,38,22,0.58,0.42,16,11,2,0
+verified,51,35,0.69,0.59,30,15,9,0
+verified+gate,46,31,0.67,0.57,26,13,8,0

@@ -114,8 +114,9 @@ Free options we checked (Nov 24, from Shayan's suggestions):
   text). For the follow-up setups it reads the last round, and it goes easier on it:
   `self_refine` gets no new evidence yet scores 0 lucky, and in all 7 pairs where it rated
   DREA Inaccurate and `verified` Accurate, `verified` kept the same CWE and function.
-  Saksham's 8 hand-checked cases agree with the strict check on 6 of 7 and with the judge on
-  4 of 7 (the judge called 3 clearly lucky `verified` answers Accurate).
+  Hand-check so far (Saksham's and Tamanna's 15 of the 30 cases): 4 right, 10 lucky,
+  1 unsure. The strict check agrees on 13 of the 14 decided cases, the judge on only 7 (it
+  called 7 of the 10 lucky answers Accurate). Raj's and Renan's 15 are still to come.
 - **Final TA check-in (graded): Mon Dec 7, 12:20-12:40.** All four of us attend. Shayan asked
   for the working system, concrete results and a plan to wrap up; there is no demo. Saksham
   presents from a script that he shares in Discord by Sun Dec 6.
@@ -269,16 +270,16 @@ OpenRouter account, and writes one report section.
 - [x] **Tue Nov 24:** got her OpenRouter key by DM (it stays valid over the break).
 - [x] **Tue Dec 1:** pull `saksham-pipeline`, put your key in `code/.env`; run the smoke
       test (ALL PASS) and `uv run check_model.py deepseek-v3.2` (done before her test run).
-- [ ] **Tue Dec 1:** re-run `uv run lucky_hits.py --split dev` on the fixed instances CSV
-      (Saksham re-ran it on Nov 24; check the numbers).
+- [x] **Tue Dec 1:** re-run `uv run lucky_hits.py --split dev` on the fixed instances CSV
+      (covered by Saksham on Sun Dec 6: DREA 3/10, verified 3/10, filter 2/6).
 - [x] **Tue Dec 1 - Thu Dec 3:** your test pairs: 40/40 jobs, logs on the Drive (Dec 3, on
       time).
-- [ ] **Fri Dec 4 (moved to Sun Dec 6, 12 PM):** the results tables, steps 1-5 and 7 of
-      "Final analysis" below: merge everyone's logs, `analyze.py`, `lucky_hits.py`, the
-      figures, then the judge outputs, and commit `code/results`. Post the table in
-      Discord. If this isn't pushed by Sun Dec 6, 12 PM, Saksham does it that afternoon.
-- [ ] **Mon Dec 7:** report section "Results": main table, fixed/broken/new FP,
-      McNemar tests, cost table, figures.
+- [x] **Fri Dec 4 (covered by Saksham on Sun Dec 6):** the results tables and figures
+      (steps 1-7 and 9 of "Final analysis"), committed in `code/results`, and her 7
+      hand-check cases drafted.
+- [ ] **Report section "Results"** (main table, fixed/broken/new FP, McNemar tests, cost
+      table, figures): Saksham put a first draft in Overleaf on Sun Dec 6; Tamanna
+      takes it over when she's back.
 
 ### Saksham: pipeline and method
 - [x] Feedback loop, prompts, batch runner, analysis script, smoke test, Windows fixes,
@@ -316,8 +317,11 @@ OpenRouter account, and writes one report section.
       on the 60 finished test pairs (see Status); check-in script.
 - [x] **Thu Dec 3:** checked Tamanna's logs (40/40) and ran the full 80-pair analysis as a
       check (see Status); check-in script updated.
-- [ ] **Sat Dec 5:** judge run on the test logs (step 6 of "Final analysis": vulnerable
-      versions, about $4 on his key), then upload `judge_test.zip` to the Drive.
+- [x] **Sat Dec 5:** judge run on the test logs (400/400 vulnerable-version traces on his
+      key); `judge_test.zip` on the Drive; hand-check cases committed (`d3d6e6d`).
+- [x] **Sun Dec 6:** did Tamanna's results build so it was ready before the check-in
+      (short on time): test tables and figures, dev lucky-hit re-run, her hand-check cases, and a
+      first draft of the Results section.
 - [ ] **Mon Dec 7, 12:20-12:40:** present the system, the results and the wrap-up plan at
       the final TA check-in.
 - [ ] **Mon Dec 7:** report section "Method" (pipeline, prompts, evidence gate,

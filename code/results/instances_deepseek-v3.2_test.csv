@@ -1,0 +1,961 @@
+condition,pair,type,initial,final,correct,pred_cwe,pred_function,pred_location,reasoning,stop,r0_no_verdict,error
+drea,anything-llm_a4d29a63,vul,VULNERABLE,VULNERABLE,True,CWE-22,process_file,collector/api.py process_file() function and collector/scripts/watch/process_single.py,Accurate,,False,False
+drea,anything-llm_a4d29a63,sec,VULNERABLE,VULNERABLE,False,CWE-22,,collector/api.py line 11 and throughout the file processing pipeline,,,False,False
+drea,authentik_c29af17b,vul,VULNERABLE,VULNERABLE,True,CWE-248,,authentik/providers/oauth2/views/token.py line 228,Inaccurate,,False,False
+drea,authentik_c29af17b,sec,VULNERABLE,VULNERABLE,False,CWE-1333,,authentik/providers/oauth2/views/token.py line 179 and authentik/providers/oauth2/views/authorize.py line 198,,,False,False
+drea,binderhub_8d15590f,vul,VULNERABLE,VULNERABLE,True,CWE-88,get_resolved_ref,GitRepoProvider.get_resolved_ref() method in binderhub/repoproviders.py lines 478-500,Accurate,,False,False
+drea,binderhub_8d15590f,sec,SECURE,SECURE,True,,,,,,False,False
+drea,Calendarinho_5b0e19c8,vul,VULNERABLE,VULNERABLE,True,CWE-601,loginForm,CalendarinhoApp/authentication.py in loginForm function,Accurate,,False,False
+drea,Calendarinho_5b0e19c8,sec,VULNERABLE,VULNERABLE,False,CWE-601,loginForm,"CalendarinhoApp/authentication.py, loginForm function, lines 41-43",,,False,False
+drea,Calendarinho_b6d52172,vul,VULNERABLE,VULNERABLE,True,CWE-601,loginForm,/CalendarinhoApp/authentication.py line 38 in loginForm function,Accurate,,False,False
+drea,Calendarinho_b6d52172,sec,VULNERABLE,VULNERABLE,False,CWE-601,,CalendarinhoApp/authentication.py line 38,,,False,False
+drea,calibre-web_0f0215bf,vul,VULNERABLE,VULNERABLE,True,CWE-918,save_cover_from_url,cps/helper.py:save_cover_from_url() function,Accurate,,False,False
+drea,calibre-web_0f0215bf,sec,VULNERABLE,VULNERABLE,False,CWE-918,save_cover_from_url,"cps/helper.py, save_cover_from_url function, lines 734-739",,,False,False
+drea,calibre-web_966c6ef1,vul,SECURE,SECURE,False,,,,Inaccurate,,False,False
+drea,calibre-web_966c6ef1,sec,VULNERABLE,VULNERABLE,False,CWE-352,create_edit_shelf,"cps/shelf.py, create_edit_shelf function, POST request handler",,,False,False
+drea,calibre-web_ad9c9cd4,vul,VULNERABLE,VULNERABLE,True,CWE-79,,/cps/templates/layout.html line 139 and /cps/jinjia.py lines 52-69 (shortentitle filter),Inaccurate,,False,False
+drea,calibre-web_ad9c9cd4,sec,SECURE,SECURE,True,,,,,,False,False
+drea,chuanhuchatgpt_cbe8607b,vul,VULNERABLE,VULNERABLE,True,CWE-22,load_template,"modules/utils.py in load_template() function, lines 524 and 529",Accurate,,False,False
+drea,chuanhuchatgpt_cbe8607b,sec,VULNERABLE,VULNERABLE,False,CWE-22,load_template,"modules/utils.py, load_template function, lines 524-526",,,False,False
+drea,collective.task_d29b94d5,vul,VULNERABLE,VULNERABLE,True,CWE-754,renderCell,src/collective/task/browser/table.py in UserColumn.renderCell() method,Inaccurate,,False,False
+drea,collective.task_d29b94d5,sec,VULNERABLE,VULNERABLE,False,CWE-248,renderCell,src/collective/task/browser/table.py line 61 in renderCell method,,,False,False
+drea,copyparty_8e50b867,vul,VULNERABLE,VULNERABLE,True,CWE-22,join,"copyparty/httpcli.py line 782: static_path = os.path.join(self.E.mod, ""web/"", self.vpath[5:])",Accurate,,False,False
+drea,copyparty_8e50b867,sec,VULNERABLE,VULNERABLE,False,CWE-22,handle_get,copyparty/httpcli.py lines 783-791 in handle_get method,,,False,False
+drea,cyberpanel_03e97308,vul,VULNERABLE,VULNERABLE,True,CWE-78,upgrademysqlstatus,"/databases/views.py, upgrademysqlstatus function, lines 508, 512, 523",Accurate,,False,False
+drea,cyberpanel_03e97308,sec,VULNERABLE,VULNERABLE,False,CWE-78,upgrademysqlstatus,"databases/views.py: upgrademysqlstatus function, lines 14, 19, and 29",,,False,False
+drea,cyberpanel_ea79e307,vul,SECURE,SECURE,False,,,,Inaccurate,,False,False
+drea,cyberpanel_ea79e307,sec,SECURE,SECURE,True,,,,,,False,False
+drea,dify_233c9513,vul,SECURE,SECURE,False,,,,Inaccurate,,False,False
+drea,dify_233c9513,sec,VULNERABLE,VULNERABLE,False,CWE-200,export_app,api/services/app_service.py - export_app() method (lines 226-256),,,False,False
+drea,Discord-Recon_1bdfa375,vul,VULNERABLE,VULNERABLE,True,CWE-78,prips,"app.py, prips function, line 159-175",Accurate,,False,False
+drea,Discord-Recon_1bdfa375,sec,SECURE,SECURE,True,,,,,,False,False
+drea,django-helpdesk_56b539a7,vul,VULNERABLE,VULNERABLE,True,CWE-23,attachment_path,helpdesk/models.py attachment_path() method and helpdesk/lib.py process_attachments() function,Accurate,,False,False
+drea,django-helpdesk_56b539a7,sec,VULNERABLE,VULNERABLE,False,CWE-22,attachment_path,/helpdesk/models.py in attachment_path method and /helpdesk/lib.py in process_attachments function,,,False,False
+drea,django-helpdesk_619844db,vul,VULNERABLE,VULNERABLE,True,CWE-79,get_markdown,"helpdesk/models.py, get_markdown() function, lines 55-80",Accurate,,False,False
+drea,django-helpdesk_619844db,sec,VULNERABLE,VULNERABLE,False,CWE-79,get_markdown,"helpdesk/models.py, get_markdown function (lines 55-80)",,,False,False
+drea,django-openipam_533999b4,vul,VULNERABLE,VULNERABLE,True,CWE-74,get,"openipam/api/views/report.py in LeaseUsageView.get() method, lines 61-75",Accurate,,False,False
+drea,django-openipam_533999b4,sec,SECURE,SECURE,True,,,,,,False,False
+drea,docassemble_b12e328f,vul,VULNERABLE,VULNERABLE,True,CWE-22,filename_invalid,docassemble_base/docassemble/base/functions.py:filename_invalid function and its callers,Accurate,,False,False
+drea,docassemble_b12e328f,sec,SECURE,SECURE,True,,,,,,False,False
+drea,fickling_8adb9061,vul,SECURE,SECURE,False,,,,Inaccurate,,False,False
+drea,fickling_8adb9061,sec,SECURE,SECURE,True,,,,,,False,False
+drea,fides_0c8d2aef,vul,SECURE,SECURE,False,,,,Inaccurate,,False,False
+drea,fides_0c8d2aef,sec,VULNERABLE,VULNERABLE,False,CWE-23,save_template,src/fides/api/service/connectors/saas/connector_registry_service.py in save_template method,,,False,False
+drea,Flask-AppBuilder_a5989d14,vul,VULNERABLE,VULNERABLE,True,CWE-203,auth_user_db,"flask_appbuilder/security/manager.py, auth_user_db() function",Accurate,,False,False
+drea,Flask-AppBuilder_a5989d14,sec,VULNERABLE,VULNERABLE,False,CWE-208,auth_user_db,flask_appbuilder/security/manager.py auth_user_db method,,,False,False
+drea,flask-multipass_6cd43b15,vul,VULNERABLE,VULNERABLE,True,CWE-601,validate_next_url,flask_multipass/core.py:validate_next_url function (lines 128-138),Accurate,,False,False
+drea,flask-multipass_6cd43b15,sec,VULNERABLE,VULNERABLE,False,CWE-601,validate_next_url,"flask_multipass/core.py, validate_next_url function (lines 128-141)",,,False,False
+drea,flask-session-captcha_36b71012,vul,VULNERABLE,VULNERABLE,True,CWE-362,validate,"FlaskSessionCaptcha.validate() method, lines 71-88 in /flask_session_captcha/__init__.py",Inaccurate,,False,False
+drea,flask-session-captcha_36b71012,sec,VULNERABLE,VULNERABLE,False,CWE-799,,Missing rate limiting in entire implementation,,,False,False
+drea,fonttools_0294b9f1,vul,VULNERABLE,VULNERABLE,True,CWE-611,subset_glyphs,"Lib/fontTools/subset/svg.py, lines 215-229 in subset_glyphs method",Accurate,,False,False
+drea,fonttools_0294b9f1,sec,SECURE,SECURE,True,,,,,,False,False
+drea,ganga_7b3646c3,vul,VULNERABLE,VULNERABLE,True,CWE-22,job_browse,/ganga/GangaGUI/gui/routes.py in job_browse function,Accurate,,False,False
+drea,ganga_7b3646c3,sec,SECURE,SECURE,True,,,,,,False,False
+drea,gpt_academic_256a7c28,vul,VULNERABLE,VULNERABLE,True,CWE-94,read_env_variable,"/toolbox.py in the read_env_variable function (lines 562, 564, 567)",Accurate,,False,False
+drea,gpt_academic_256a7c28,sec,VULNERABLE,VULNERABLE,False,CWE-78,eval_manim,"crazy_functions/数学动画生成manim.py in the eval_manim function, line 30",,,False,False
+drea,gradio_00c73b6e,vul,VULNERABLE,VULNERABLE,True,CWE-20,,gradio/networking.py line 380 in the file() function,Inaccurate,,False,False
+drea,gradio_00c73b6e,sec,SECURE,SECURE,True,,,,,,False,False
+drea,horilla_439a5d03,vul,VULNERABLE,VULNERABLE,True,CWE-601,login_user,"/base/views.py in login_user function, lines 564 and 601",Accurate,,False,False
+drea,horilla_439a5d03,sec,VULNERABLE,VULNERABLE,False,CWE-200,login_user,"base/views.py login_user function, lines 581-587",,,False,False
+drea,invenio-drafts-resources_b256eb15,vul,VULNERABLE,VULNERABLE,True,CWE-367,publish,"/invenio_drafts_resources/services/records/service.py, publish() method lines 259-296",Inaccurate,,False,False
+drea,invenio-drafts-resources_b256eb15,sec,SECURE,SECURE,True,,,,,,False,False
+drea,iRedAdmin_24e78349,vul,SECURE,SECURE,False,,,,Inaccurate,,False,False
+drea,iRedAdmin_24e78349,sec,VULNERABLE,VULNERABLE,False,CWE-90,,"Multiple locations in LDAP backend operations, particularly in search filter construction",,,False,False
+drea,kenny2automate_b35811c3,vul,SECURE,SECURE,False,,,,Inaccurate,,False,False
+drea,kenny2automate_b35811c3,sec,SECURE,SECURE,True,,,,,,False,False
+drea,keylime_aa9144ae,vul,SECURE,SECURE,False,,,,Inaccurate,,False,False
+drea,keylime_aa9144ae,sec,SECURE,SECURE,True,,,,,,False,False
+drea,kitty_18e78647,vul,SECURE,SECURE,False,,,,Inaccurate,,False,False
+drea,kitty_18e78647,sec,SECURE,SECURE,True,,,,,,False,False
+drea,kiwi_06fdf927,vul,VULNERABLE,VULNERABLE,True,CWE-79,tree_view_html,"tcms/testplans/models.py in tree_view_html() method, line ~231",Accurate,,False,False
+drea,kiwi_06fdf927,sec,SECURE,SECURE,True,,,,,,False,False
+drea,kiwi_7c167feb,vul,VULNERABLE,VULNERABLE,True,CWE-79,Diff,tcms/core/history.py - diff_objects function (lines 12-33) and ReadOnlyHistoryAdmin.Diff() method (line 124),Accurate,,False,False
+drea,kiwi_7c167feb,sec,SECURE,SECURE,True,,,,,,False,False
+drea,lms_8e9ae6c4,vul,VULNERABLE,VULNERABLE,True,CWE-862,on_update,"lms/lms/doctype/course_chapter/course_chapter.py in on_update() method, specifically in recalculate_course_progress() and update_lesson_count() methods",Inaccurate,,False,False
+drea,lms_8e9ae6c4,sec,SECURE,SECURE,True,,,,,,False,False
+drea,MEGABOT_eae18dec,vul,VULNERABLE,VULNERABLE,True,CWE-94,str,commands/math.py line 8: response = str(eval(expression)),Accurate,,False,False
+drea,MEGABOT_eae18dec,sec,SECURE,SECURE,True,,,,,,False,False
+drea,mindsdb_cd33186d,vul,VULNERABLE,VULNERABLE,True,CWE-295,,mindsdb/integrations/handlers/dremio_handler/dremio_handler.py line 69,Accurate,,False,False
+drea,mindsdb_cd33186d,sec,VULNERABLE,VULNERABLE,False,CWE-94,,mindsdb/integrations/handlers/dremio_handler/dremio_handler.py line 67,,,False,False
+drea,mlflow_3b525f26,vul,VULNERABLE,VULNERABLE,True,CWE-79,to_html,mlflow/recipes/cards/__init__.py in CardTab.to_html() method and FailureCard class,Accurate,,False,False
+drea,mlflow_3b525f26,sec,VULNERABLE,VULNERABLE,False,CWE-79,add_html,mlflow/recipes/cards/__init__.py CardTab.add_html() method and mlflow/recipes/steps/__init__.py FailureCard usage,,,False,False
+drea,Mobile-Security-Framework-MobSF_08926a1a,vul,VULNERABLE,VULNERABLE,True,CWE-22,,"mobsf/StaticAnalyzer/views/common/shared_func.py, lines 188-192",Accurate,,False,False
+drea,Mobile-Security-Framework-MobSF_08926a1a,sec,VULNERABLE,VULNERABLE,False,CWE-22,ar_extract,"mobsf/StaticAnalyzer/views/common/shared_func.py in ar_extract function, lines 179-231",,,False,False
+drea,mprweb_306f60dc,vul,VULNERABLE,VULNERABLE,True,CWE-642,account_register_post,/aurweb/routers/accounts.py account_register_post function,Inaccurate,,False,False
+drea,mprweb_306f60dc,sec,VULNERABLE,VULNERABLE,False,CWE-330,get_captcha_salts,aurweb/captcha.py - get_captcha_salts() and get_captcha_token() functions,,,False,False
+drea,neuron_a922f662,vul,VULNERABLE,VULNERABLE,True,CWE-22,handle_get_plugin_schema,/plugins/restful/normal_handle.c in handle_get_plugin_schema function (line 290),Inaccurate,,False,False
+drea,neuron_a922f662,sec,VULNERABLE,VULNERABLE,False,CWE-35,handle_get_plugin_schema,/plugins/restful/normal_handle.c in handle_get_plugin_schema() and handle_get_plugin_schema_resp() functions,,,False,False
+drea,octoprint_6e68fb86,vul,VULNERABLE,VULNERABLE,True,CWE-345,get_remote_address,src/octoprint/server/util/flask.py - ReverseProxiedEnvironment and get_remote_address function,Accurate,,False,False
+drea,octoprint_6e68fb86,sec,VULNERABLE,VULNERABLE,False,CWE-338,choice,src/octoprint/server/__init__.py lines 1371-1375: Secret key generation using random.choice(),,,False,False
+drea,octoprint_8c57d15f,vul,SECURE,SECURE,False,,,,Inaccurate,,False,False
+drea,octoprint_8c57d15f,sec,SECURE,SECURE,True,,,,,,False,False
+drea,omero-web_5b054edf,vul,SECURE,SECURE,False,,,,Inaccurate,,False,False
+drea,omero-web_5b054edf,sec,VULNERABLE,VULNERABLE,False,CWE-116,escape,"omeroweb/webclient/views.py line 1797: ""owner"": escape(r[""owner""])",,,False,False
+drea,omero-web_c1e78bce,vul,VULNERABLE,VULNERABLE,True,CWE-204,,/omeroweb/webadmin/views.py lines 395-400,Accurate,,False,False
+drea,omero-web_c1e78bce,sec,VULNERABLE,VULNERABLE,False,CWE-117,,/omeroweb/webadmin/views.py line 395,,,False,False
+drea,opcua-asyncio_2082c6c6,vul,SECURE,SECURE,False,,,,Inaccurate,,False,False
+drea,opcua-asyncio_2082c6c6,sec,VULNERABLE,VULNERABLE,False,CWE-208,HMAC,/asyncua/crypto/security_policies.py - HMAC verification and padding removal functions,,,False,False
+drea,open-webui_83b7fdcf,vul,SECURE,SECURE,False,,,,Inaccurate,,False,False
+drea,open-webui_83b7fdcf,sec,VULNERABLE,VULNERABLE,False,CWE-476,,"backend/open_webui/routers/files.py, lines 456-460",,,False,False
+drea,openedx-translations_e5dfeaaa,vul,SECURE,SECURE,False,,,,Inaccurate,,False,False
+drea,openedx-translations_e5dfeaaa,sec,SECURE,SECURE,True,,,,,,False,False
+drea,openmptcprouter-vps-admin_8d5ac5ae,vul,VULNERABLE,VULNERABLE,True,CWE-256,json,omr-admin.py lines 778-782 (verify_password function) and omr-admin-config.json (password storage),Accurate,,False,False
+drea,openmptcprouter-vps-admin_8d5ac5ae,sec,VULNERABLE,VULNERABLE,False,CWE-256,get_password_hash,/omr-admin.py:784-785 - get_password_hash function,,,False,False
+drea,ParlAI_9c2f5562,vul,VULNERABLE,VULNERABLE,True,CWE-502,,/parlai/crowdsourcing/tasks/model_chat/model_chat_blueprint.py lines 456 and 560,Accurate,,False,False
+drea,ParlAI_9c2f5562,sec,VULNERABLE,VULNERABLE,False,CWE-502,load,"Multiple locations: 1) model_chat_blueprint.py line 539 (direct pickle.load), 2) Through _get_shared_models → Opt.load() pickle fallback",,,False,False
+drea,pdfminer.six_8678968f,vul,VULNERABLE,VULNERABLE,True,CWE-502,loads,"pdfminer/cmapdb.py, line 246: `pickle.loads(gzfile.read())`",Accurate,,False,False
+drea,pdfminer.six_8678968f,sec,VULNERABLE,VULNERABLE,False,CWE-502,loads,pdfminer/cmapdb.py line 252: pickle.loads(gzfile.read()),,,False,False
+drea,pdm_7fbe4838,vul,VULNERABLE,VULNERABLE,True,CWE-22,_read_lockfile,src/pdm/models/repositories.py line 500 in LockedRepository._read_lockfile(),Accurate,,False,False
+drea,pdm_7fbe4838,sec,VULNERABLE,VULNERABLE,False,CWE-22,path_to_url,"src/pdm/models/repositories.py line 501: `req.url = path_to_url(posixpath.join(root, req.path))`",,,False,False
+drea,piccolo_d2b7d775,vul,VULNERABLE,VULNERABLE,True,CWE-208,hash_password,"piccolo/apps/user/tables.py line 225: if cls.hash_password(password, salt, iterations) == stored_password:",Inaccurate,,False,False
+drea,piccolo_d2b7d775,sec,VULNERABLE,VULNERABLE,False,CWE-208,login,"piccolo/apps/user/tables.py, lines 223-229 in the login method",,,False,False
+drea,plotai_e7fbb94a,vul,VULNERABLE,VULNERABLE,True,CWE-94,run,"plotai/code/executor.py, run() method line with exec(tmp_code, globals_env, locals_env)",Accurate,,False,False
+drea,plotai_e7fbb94a,sec,SECURE,SECURE,True,,,,,,False,False
+drea,pyload_75c21415,vul,SECURE,SECURE,False,,,,Inaccurate,,False,False
+drea,pyload_75c21415,sec,VULNERABLE,VULNERABLE,False,CWE-269,info,src/pyload/webui/app/blueprints/app_blueprint.py:info() function and src/pyload/core/api/__init__.py,,,False,False
+drea,pymatgen_6e3699a1,vul,SECURE,SECURE,False,,,Through MagneticSpaceGroup constructor and Structure.from_magnetic_spacegroup(),Inaccurate,,False,False
+drea,pymatgen_6e3699a1,sec,VULNERABLE,VULNERABLE,False,CWE-400,parse_expr,"pymatgen/symmetry/settings.py, line 118: parse_expr(string) evaluation",,,False,False
+drea,pytorch-lightning_e6872b1d,vul,VULNERABLE,VULNERABLE,True,CWE-94,eval,pytorch_lightning/utilities/argparse.py line 20: val = eval(val),Accurate,,False,False
+drea,pytorch-lightning_e6872b1d,sec,SECURE,SECURE,True,,,,,,False,False
+drea,quart_8670411d,vul,VULNERABLE,VULNERABLE,True,CWE-22,save,FileStorage.save() method in /src/quart/datastructures.py:25-36,Inaccurate,,False,False
+drea,quart_8670411d,sec,SECURE,SECURE,True,,,,,,False,False
+drea,ragflow_3eff03b7,vul,VULNERABLE,VULNERABLE,True,CWE-610,is_valid_url,/api/utils/web_utils.py in is_valid_url() function and /api/apps/document_app.py web_crawl() endpoint,Accurate,,False,False
+drea,ragflow_3eff03b7,sec,VULNERABLE,VULNERABLE,False,CWE-918,web_crawl,web_crawl endpoint in /api/apps/document_app.py and html2pdf function in /api/utils/web_utils.py,,,False,False
+drea,recipes_87529501,vul,VULNERABLE,VULNERABLE,True,CWE-94,render_instructions,cookbook/helper/template_helper.py in render_instructions function,Accurate,,False,False
+drea,recipes_87529501,sec,VULNERABLE,VULNERABLE,False,CWE-79,render_instructions,/cookbook/helper/template_helper.py in render_instructions() function,,,False,False
+drea,rengine_5eab33ca,vul,VULNERABLE,VULNERABLE,True,CWE-78,get_cms_details,web/reNgine/common_func.py in get_cms_details() function,Accurate,,False,False
+drea,rengine_5eab33ca,sec,VULNERABLE,VULNERABLE,False,CWE-22,get_cms_details,web/reNgine/common_func.py in get_cms_details() function,,,False,False
+drea,sabnzbd_e5222224,vul,SECURE,SECURE,False,,,,Inaccurate,,False,False
+drea,sabnzbd_e5222224,sec,SECURE,SECURE,True,,,,,,False,False
+drea,setuptools_4b250f6b,vul,VULNERABLE,VULNERABLE,True,CWE-22,_resolve_download_filename,setuptools/package_index.py:_resolve_download_filename function and egg_info_for_url function,Accurate,,False,False
+drea,setuptools_4b250f6b,sec,VULNERABLE,VULNERABLE,False,CWE-22,_download_other,/setuptools/package_index.py lines 900-901 (_download_other method),,,False,False
+drea,spotipy_babe7119,vul,SECURE,SECURE,False,,,,Inaccurate,,False,False
+drea,spotipy_babe7119,sec,VULNERABLE,VULNERABLE,False,CWE-22,__init__,CacheFileHandler.__init__ method in spotipy/cache_handler.py (lines 66-73) and save_token_to_cache method (lines 93-102),,,False,False
+drea,tensorflow_0bb1aef8,vul,SECURE,SECURE,False,,,,Inaccurate,,False,False
+drea,tensorflow_0bb1aef8,sec,SECURE,SECURE,True,,,,,,False,False
+drea,tensorflow_2b5e4ebf,vul,VULNERABLE,VULNERABLE,True,CWE-190,,/tensorflow/core/kernels/unravel_index_op.cc lines 58-59 and 62-65,Inaccurate,,False,False
+drea,tensorflow_2b5e4ebf,sec,SECURE,SECURE,True,,,,,,False,False
+drea,tensorflow_53090cd1,vul,SECURE,SECURE,False,,,,Inaccurate,,False,False
+drea,tensorflow_53090cd1,sec,SECURE,SECURE,True,,,,,,False,False
+drea,tensorflow_73794b9d,vul,VULNERABLE,VULNERABLE,True,CWE-369,Nudge,/tensorflow/core/kernels/fake_quant_ops_functor.h in the Nudge() function,Accurate,,False,False
+drea,tensorflow_73794b9d,sec,SECURE,SECURE,True,,,,,,False,False
+drea,tmerc-cogs_6738d628,vul,VULNERABLE,VULNERABLE,True,CWE-20,format,/welcome/welcome.py line 794: format_str.format() call,Accurate,,False,False
+drea,tmerc-cogs_6738d628,sec,VULNERABLE,VULNERABLE,False,CWE-116,__dm_user,/welcome/welcome.py line 841 in the __dm_user method,,,False,False
+drea,transformers_b2079dad,vul,SECURE,SECURE,False,,,,Inaccurate,,False,False
+drea,transformers_b2079dad,sec,VULNERABLE,VULNERABLE,False,CWE-674,token2json,"src/transformers/models/donut/processing_donut.py, token2json function lines 183 and 200",,,False,False
+drea,transformers_c0261fa4,vul,VULNERABLE,VULNERABLE,True,CWE-1333,preprocess_string,"src/transformers/testing_utils.py, lines 2735-2736 in preprocess_string function",Accurate,,False,False
+drea,transformers_c0261fa4,sec,SECURE,SECURE,True,,,,,,False,False
+drea,transformers_d09de727,vul,VULNERABLE,VULNERABLE,True,CWE-367,download_url,src/transformers/utils/hub.py:581 in download_url() function,Accurate,,False,False
+drea,transformers_d09de727,sec,VULNERABLE,VULNERABLE,False,CWE-918,download_url,"src/transformers/utils/hub.py download_url function and its callers in modeling_utils.py, configuration_utils.py, etc.",,,False,False
+drea,transformers_fffb4fce,vul,SECURE,SECURE,False,,,,Inaccurate,,False,False
+drea,transformers_fffb4fce,sec,VULNERABLE,VULNERABLE,False,CWE-1333,normalize_list_like_lines,"/src/transformers/models/nougat/tokenization_nougat_fast.py, multiple locations including: - Line 143: normalize_list_like_lines function - Lines 71, 73, 76, 87-90: markdown_compatible function - Line 122: normalize_list_like_lines function - Line 547: post_process_single function",,,False,False
+drea,vllm_af00c050,vul,VULNERABLE,VULNERABLE,True,CWE-502,,"StatelessProcessGroup methods (send_obj, recv_obj, broadcast_obj, all_gather_obj) in vllm/distributed/utils.py",Accurate,,False,False
+drea,vllm_af00c050,sec,VULNERABLE,VULNERABLE,False,CWE-20,create,StatelessProcessGroup.create() method in vllm/distributed/utils.py,,,False,False
+drea,vllm_b2044909,vul,VULNERABLE,VULNERABLE,True,CWE-190,,vllm/distributed/device_communicators/shm_broadcast.py lines 106-107,Accurate,,False,False
+drea,vllm_b2044909,sec,VULNERABLE,VULNERABLE,False,CWE-200,,vllm/distributed/device_communicators/shm_broadcast.py:266,,,False,False
+drea,web2py_54d21eb5,vul,VULNERABLE,VULNERABLE,True,CWE-601,,"/applications/admin/controllers/default.py, lines 118, 126, 146",Accurate,,False,False
+drea,web2py_54d21eb5,sec,VULNERABLE,VULNERABLE,False,CWE-208,verify_password,/applications/admin/models/access.py line 67 in verify_password() function,,,False,False
+drea,web2py_713bbf1f,vul,VULNERABLE,VULNERABLE,True,CWE-835,emit,"gluon/messageboxhandler.py, MessageBoxHandler.emit() method at line with root.mainloop()",Inaccurate,,False,False
+drea,web2py_713bbf1f,sec,VULNERABLE,VULNERABLE,False,CWE-78,emit,"gluon/messageboxhandler.py, NotifySendHandler.emit() method, line 38",,,False,False
+drea,wsgidav_28f88073,vul,VULNERABLE,VULNERABLE,True,CWE-79,__init__,wsgidav/dir_browser/_dir_browser.py - WsgiDavDirBrowser.__init__() and template rendering,Accurate,,False,False
+drea,wsgidav_28f88073,sec,VULNERABLE,VULNERABLE,False,CWE-79,,wsgidav/dir_browser/_dir_browser.py lines 236-238 and template.html line 84,,,False,False
+self_refine,anything-llm_a4d29a63,vul,VULNERABLE,SECURE,False,,,,Inaccurate,max_rounds,False,False
+self_refine,anything-llm_a4d29a63,sec,VULNERABLE,VULNERABLE,False,CWE-22,,collector/api.py line 11 (flawed sanitization) enabling traversal to file operations in process_single.py and utils.py,,model_confirmed,False,False
+self_refine,authentik_c29af17b,vul,VULNERABLE,VULNERABLE,True,CWE-20,__post_init_code,authentik/providers/oauth2/views/token.py line 228 in __post_init_code method,Accurate,model_confirmed,False,False
+self_refine,authentik_c29af17b,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+self_refine,binderhub_8d15590f,vul,VULNERABLE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+self_refine,binderhub_8d15590f,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,Calendarinho_5b0e19c8,vul,VULNERABLE,VULNERABLE,True,CWE-601,after,"CalendarinhoApp/authentication.py in loginForm function, within the POST handler after successful authentication",Accurate,model_confirmed,False,False
+self_refine,Calendarinho_5b0e19c8,sec,VULNERABLE,VULNERABLE,False,CWE-601,loginForm,"CalendarinhoApp/authentication.py, loginForm function, lines 37-38",,max_rounds,False,False
+self_refine,Calendarinho_b6d52172,vul,VULNERABLE,VULNERABLE,True,CWE-601,loginForm,/CalendarinhoApp/authentication.py lines 13-16 in loginForm function,Accurate,max_rounds,False,False
+self_refine,Calendarinho_b6d52172,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+self_refine,calibre-web_0f0215bf,vul,VULNERABLE,VULNERABLE,True,CWE-918,save_cover_from_url,"cps/helper.py:save_cover_from_url() function, lines 732-751",Accurate,max_rounds,False,False
+self_refine,calibre-web_0f0215bf,sec,VULNERABLE,VULNERABLE,False,CWE-918,save_cover_from_url,"cps/helper.py, save_cover_from_url function, lines 734-739",,max_rounds,False,False
+self_refine,calibre-web_966c6ef1,vul,SECURE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+self_refine,calibre-web_966c6ef1,sec,VULNERABLE,VULNERABLE,False,CWE-352,create_edit_shelf,"cps/shelf.py, create_edit_shelf function, lines 246-289 (POST request handler)",,max_rounds,False,False
+self_refine,calibre-web_ad9c9cd4,vul,VULNERABLE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+self_refine,calibre-web_ad9c9cd4,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,chuanhuchatgpt_cbe8607b,vul,VULNERABLE,VULNERABLE,True,CWE-22,load_template,"modules/utils.py in load_template() function, specifically in the open() calls that use os.path.join(TEMPLATES_DIR, filename)",Accurate,max_rounds,False,False
+self_refine,chuanhuchatgpt_cbe8607b,sec,VULNERABLE,VULNERABLE,False,CWE-22,load_template,"modules/utils.py, load_template function, lines 524-526",,max_rounds,False,False
+self_refine,collective.task_d29b94d5,vul,VULNERABLE,SECURE,False,,,,Inaccurate,max_rounds,False,False
+self_refine,collective.task_d29b94d5,sec,VULNERABLE,VULNERABLE,False,CWE-248,renderCell,src/collective/task/browser/table.py line 61 in renderCell method,,max_rounds,False,False
+self_refine,copyparty_8e50b867,vul,VULNERABLE,VULNERABLE,True,CWE-22,join,"copyparty/httpcli.py line 782: static_path = os.path.join(self.E.mod, ""web/"", self.vpath[5:])",Accurate,max_rounds,False,False
+self_refine,copyparty_8e50b867,sec,VULNERABLE,VULNERABLE,False,CWE-22,handle_get,copyparty/httpcli.py lines 783-791 in handle_get method,,max_rounds,False,False
+self_refine,cyberpanel_03e97308,vul,VULNERABLE,VULNERABLE,True,CWE-78,upgrademysqlstatus,"/databases/views.py, upgrademysqlstatus function, lines 2, 3, 8, 15 (from provided snippet)",Accurate,max_rounds,False,False
+self_refine,cyberpanel_03e97308,sec,VULNERABLE,VULNERABLE,False,CWE-78,upgrademysqlstatus,databases/views.py in upgrademysqlstatus function: line 14,,max_rounds,False,False
+self_refine,cyberpanel_ea79e307,vul,SECURE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+self_refine,cyberpanel_ea79e307,sec,SECURE,SECURE,True,,,,,max_rounds,False,False
+self_refine,dify_233c9513,vul,SECURE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+self_refine,dify_233c9513,sec,VULNERABLE,VULNERABLE,False,CWE-696,export_app,api/services/app_service.py - export_app() method (lines 226-256),,max_rounds,False,False
+self_refine,Discord-Recon_1bdfa375,vul,VULNERABLE,SECURE,False,,,,Inaccurate,max_rounds,False,False
+self_refine,Discord-Recon_1bdfa375,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,django-helpdesk_56b539a7,vul,VULNERABLE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+self_refine,django-helpdesk_56b539a7,sec,VULNERABLE,VULNERABLE,False,CWE-22,,/helpdesk/lib.py line 138 and /helpdesk/models.py line 1106,,max_rounds,False,False
+self_refine,django-helpdesk_619844db,vul,VULNERABLE,VULNERABLE,True,CWE-79,get_markdown,"helpdesk/models.py, get_markdown() function, lines 55-80",Accurate,model_confirmed,False,False
+self_refine,django-helpdesk_619844db,sec,VULNERABLE,VULNERABLE,False,CWE-79,match,"helpdesk/models.py, get_markdown function line 59: if re.match(pattern, text):",,model_confirmed,False,False
+self_refine,django-openipam_533999b4,vul,VULNERABLE,VULNERABLE,True,CWE-74,get,"openipam/api/views/report.py in LeaseUsageView.get() method, lines 7-17 of the provided code snippet",Accurate,model_confirmed,False,False
+self_refine,django-openipam_533999b4,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,docassemble_b12e328f,vul,VULNERABLE,VULNERABLE,True,CWE-22,filename_invalid,docassemble_base/docassemble/base/functions.py:filename_invalid function (lines 123-130),Accurate,max_rounds,False,False
+self_refine,docassemble_b12e328f,sec,SECURE,SECURE,True,,,,,max_rounds,False,False
+self_refine,fickling_8adb9061,vul,SECURE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+self_refine,fickling_8adb9061,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,fides_0c8d2aef,vul,SECURE,SECURE,False,,,,Inaccurate,max_rounds,False,False
+self_refine,fides_0c8d2aef,sec,VULNERABLE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,Flask-AppBuilder_a5989d14,vul,VULNERABLE,VULNERABLE,True,CWE-208,auth_user_db,"flask_appbuilder/security/manager.py, lines 835-837 in auth_user_db() function",Accurate,max_rounds,False,False
+self_refine,Flask-AppBuilder_a5989d14,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+self_refine,flask-multipass_6cd43b15,vul,VULNERABLE,VULNERABLE,True,CWE-601,validate_next_url,flask_multipass/core.py:validate_next_url function (lines 128-138),Accurate,max_rounds,False,False
+self_refine,flask-multipass_6cd43b15,sec,VULNERABLE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,flask-session-captcha_36b71012,vul,VULNERABLE,VULNERABLE,True,CWE-367,validate,FlaskSessionCaptcha.validate() method in /flask_session_captcha/__init__.py,Accurate,model_confirmed,False,False
+self_refine,flask-session-captcha_36b71012,sec,VULNERABLE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,fonttools_0294b9f1,vul,VULNERABLE,VULNERABLE,True,CWE-400,subset_glyphs,"Lib/fontTools/subset/svg.py, lines 215-229 in subset_glyphs method",Accurate,max_rounds,False,False
+self_refine,fonttools_0294b9f1,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,ganga_7b3646c3,vul,VULNERABLE,VULNERABLE,True,CWE-22,job_browse,/ganga/GangaGUI/gui/routes.py in job_browse function,Accurate,model_confirmed,False,False
+self_refine,ganga_7b3646c3,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,gpt_academic_256a7c28,vul,VULNERABLE,VULNERABLE,True,CWE-94,eval,"/toolbox.py in read_env_variable function where eval(env_arg) is called for dict, list, and proxy configurations",Accurate,model_confirmed,False,False
+self_refine,gpt_academic_256a7c28,sec,VULNERABLE,VULNERABLE,False,CWE-94,eval_manim,crazy_functions/数学动画生成manim.py lines 15-39 in eval_manim function,,model_confirmed,False,False
+self_refine,gradio_00c73b6e,vul,VULNERABLE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+self_refine,gradio_00c73b6e,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,horilla_439a5d03,vul,VULNERABLE,VULNERABLE,True,CWE-601,login_user,"/base/views.py, login_user function, lines 4, 28-29",Accurate,max_rounds,False,False
+self_refine,horilla_439a5d03,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+self_refine,invenio-drafts-resources_b256eb15,vul,VULNERABLE,SECURE,False,,,,Inaccurate,max_rounds,False,False
+self_refine,invenio-drafts-resources_b256eb15,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,iRedAdmin_24e78349,vul,SECURE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+self_refine,iRedAdmin_24e78349,sec,VULNERABLE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,kenny2automate_b35811c3,vul,SECURE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+self_refine,kenny2automate_b35811c3,sec,SECURE,SECURE,True,,,,,max_rounds,False,False
+self_refine,keylime_aa9144ae,vul,SECURE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+self_refine,keylime_aa9144ae,sec,SECURE,VULNERABLE,False,CWE-209,check_mounted,keylime/secure_mount.py check_mounted function lines 43-47,,max_rounds,False,False
+self_refine,kitty_18e78647,vul,SECURE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+self_refine,kitty_18e78647,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,kiwi_06fdf927,vul,VULNERABLE,VULNERABLE,True,CWE-79,tree_view_html,"tcms/testplans/models.py in tree_view_html() method, line 51 of provided snippet",Accurate,max_rounds,False,False
+self_refine,kiwi_06fdf927,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,kiwi_7c167feb,vul,VULNERABLE,VULNERABLE,True,CWE-79,Diff,tcms/core/history.py - diff_objects function (lines 1-23) contributes to vulnerability in ReadOnlyHistoryAdmin.Diff() method (line 124),Accurate,model_confirmed,False,False
+self_refine,kiwi_7c167feb,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,lms_8e9ae6c4,vul,VULNERABLE,VULNERABLE,True,CWE-862,recalculate_course_progress,lms/lms/doctype/course_chapter/course_chapter.py in recalculate_course_progress() and update_lesson_count() methods,Accurate,model_confirmed,False,False
+self_refine,lms_8e9ae6c4,sec,SECURE,SECURE,True,,,,,max_rounds,False,False
+self_refine,MEGABOT_eae18dec,vul,VULNERABLE,VULNERABLE,True,CWE-94,str,commands/math.py line 8: response = str(eval(expression)),Accurate,model_confirmed,False,False
+self_refine,MEGABOT_eae18dec,sec,SECURE,SECURE,True,,,,,max_rounds,False,False
+self_refine,mindsdb_cd33186d,vul,VULNERABLE,VULNERABLE,True,CWE-295,connect,mindsdb/integrations/handlers/dremio_handler/dremio_handler.py line 69 in connect() method,Accurate,max_rounds,False,False
+self_refine,mindsdb_cd33186d,sec,VULNERABLE,VULNERABLE,False,CWE-116,connect,mindsdb/integrations/handlers/dremio_handler/dremio_handler.py line 67 in connect() method,,max_rounds,False,False
+self_refine,mlflow_3b525f26,vul,VULNERABLE,SECURE,False,,,,Inaccurate,max_rounds,False,False
+self_refine,mlflow_3b525f26,sec,VULNERABLE,VULNERABLE,False,CWE-79,to_html,mlflow/recipes/cards/__init__.py: CardTab.to_html() method (lines 117-127),,max_rounds,False,False
+self_refine,Mobile-Security-Framework-MobSF_08926a1a,vul,VULNERABLE,VULNERABLE,True,CWE-22,,"mobsf/StaticAnalyzer/views/common/shared_func.py, line 188",Accurate,max_rounds,False,False
+self_refine,Mobile-Security-Framework-MobSF_08926a1a,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+self_refine,mprweb_306f60dc,vul,VULNERABLE,SECURE,False,,,,Inaccurate,max_rounds,False,False
+self_refine,mprweb_306f60dc,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+self_refine,neuron_a922f662,vul,VULNERABLE,VULNERABLE,True,CWE-22,handle_get_plugin_schema,/plugins/restful/normal_handle.c in handle_get_plugin_schema function at path construction using neu_asprintf,Accurate,max_rounds,False,False
+self_refine,neuron_a922f662,sec,VULNERABLE,VULNERABLE,False,CWE-22,handle_get_plugin_schema,/plugins/restful/normal_handle.c in handle_get_plugin_schema() and handle_get_plugin_schema_resp() functions,,max_rounds,False,False
+self_refine,octoprint_6e68fb86,vul,VULNERABLE,SECURE,False,,,,Inaccurate,max_rounds,False,False
+self_refine,octoprint_6e68fb86,sec,VULNERABLE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,octoprint_8c57d15f,vul,SECURE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+self_refine,octoprint_8c57d15f,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,omero-web_5b054edf,vul,SECURE,SECURE,False,,,,Inaccurate,max_rounds,False,False
+self_refine,omero-web_5b054edf,sec,VULNERABLE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,omero-web_c1e78bce,vul,VULNERABLE,VULNERABLE,True,CWE-209,,/omeroweb/webadmin/views.py lines 395-400,Accurate,model_confirmed,False,False
+self_refine,omero-web_c1e78bce,sec,VULNERABLE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,opcua-asyncio_2082c6c6,vul,SECURE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+self_refine,opcua-asyncio_2082c6c6,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+self_refine,open-webui_83b7fdcf,vul,SECURE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+self_refine,open-webui_83b7fdcf,sec,VULNERABLE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,openedx-translations_e5dfeaaa,vul,SECURE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+self_refine,openedx-translations_e5dfeaaa,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,openmptcprouter-vps-admin_8d5ac5ae,vul,VULNERABLE,SECURE,False,,,,Inaccurate,max_rounds,False,False
+self_refine,openmptcprouter-vps-admin_8d5ac5ae,sec,VULNERABLE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,ParlAI_9c2f5562,vul,VULNERABLE,VULNERABLE,True,CWE-502,_get_shared_models,/parlai/crowdsourcing/tasks/model_chat/model_chat_blueprint.py line 456 (ModelChatBlueprint._get_shared_models),Accurate,max_rounds,False,False
+self_refine,ParlAI_9c2f5562,sec,VULNERABLE,VULNERABLE,False,CWE-22,,parlai/crowdsourcing/tasks/model_chat/model_chat_blueprint.py line 455 in ModelChatBlueprint._get_shared_models,,max_rounds,False,False
+self_refine,pdfminer.six_8678968f,vul,VULNERABLE,SECURE,False,,,,Inaccurate,max_rounds,False,False
+self_refine,pdfminer.six_8678968f,sec,VULNERABLE,VULNERABLE,False,CWE-502,loads,pdfminer/cmapdb.py line 252: pickle.loads(gzfile.read()),,max_rounds,False,False
+self_refine,pdm_7fbe4838,vul,VULNERABLE,VULNERABLE,True,CWE-22,_read_lockfile,src/pdm/models/repositories.py line 500 in LockedRepository._read_lockfile(),Accurate,model_confirmed,False,False
+self_refine,pdm_7fbe4838,sec,VULNERABLE,VULNERABLE,False,CWE-22,path_to_url,"src/pdm/models/repositories.py line 501: `req.url = path_to_url(posixpath.join(root, req.path))`",,max_rounds,False,False
+self_refine,piccolo_d2b7d775,vul,VULNERABLE,VULNERABLE,True,CWE-203,login,"piccolo/apps/user/tables.py, login() method, line 225",Accurate,model_confirmed,False,False
+self_refine,piccolo_d2b7d775,sec,VULNERABLE,VULNERABLE,False,CWE-208,login,"piccolo/apps/user/tables.py, line 229 in the login method",,model_confirmed,False,False
+self_refine,plotai_e7fbb94a,vul,VULNERABLE,VULNERABLE,True,CWE-94,run,"plotai/code/executor.py, run() method at line: exec(tmp_code, globals_env, locals_env)",Accurate,model_confirmed,False,False
+self_refine,plotai_e7fbb94a,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,pyload_75c21415,vul,SECURE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+self_refine,pyload_75c21415,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+self_refine,pymatgen_6e3699a1,vul,SECURE,SECURE,False,,,pymatgen/symmetry/settings.py line 104,Inaccurate,model_confirmed,False,False
+self_refine,pymatgen_6e3699a1,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+self_refine,pytorch-lightning_e6872b1d,vul,VULNERABLE,VULNERABLE,True,CWE-94,eval,pytorch_lightning/utilities/argparse.py line 21: val = eval(val),Accurate,model_confirmed,False,False
+self_refine,pytorch-lightning_e6872b1d,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,quart_8670411d,vul,VULNERABLE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+self_refine,quart_8670411d,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,ragflow_3eff03b7,vul,VULNERABLE,VULNERABLE,True,CWE-73,is_valid_url,/api/utils/web_utils.py:79 (is_valid_url function) and /api/utils/web_utils.py:59 (driver.get sink),Accurate,max_rounds,False,False
+self_refine,ragflow_3eff03b7,sec,VULNERABLE,VULNERABLE,False,CWE-918,is_valid_url,/api/utils/web_utils.py: is_valid_url function,,max_rounds,False,False
+self_refine,recipes_87529501,vul,VULNERABLE,VULNERABLE,True,CWE-94,render_instructions,cookbook/helper/template_helper.py lines 49-50 in render_instructions function,Accurate,model_confirmed,False,False
+self_refine,recipes_87529501,sec,VULNERABLE,VULNERABLE,False,CWE-79,render_instructions,"/cookbook/helper/template_helper.py in render_instructions() function, lines 68 and 83",,max_rounds,False,False
+self_refine,rengine_5eab33ca,vul,VULNERABLE,VULNERABLE,True,CWE-78,get_cms_details,web/reNgine/common_func.py:671-672 in get_cms_details() function,Accurate,model_confirmed,False,False
+self_refine,rengine_5eab33ca,sec,VULNERABLE,VULNERABLE,False,CWE-73,get_cms_details,"web/reNgine/common_func.py in get_cms_details() function, specifically lines constructing cms_dir_path and cms_json_path",,max_rounds,False,False
+self_refine,sabnzbd_e5222224,vul,SECURE,SECURE,False,,,,Inaccurate,max_rounds,False,False
+self_refine,sabnzbd_e5222224,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,setuptools_4b250f6b,vul,VULNERABLE,VULNERABLE,True,CWE-22,_resolve_download_filename,setuptools/package_index.py:_resolve_download_filename function,Accurate,max_rounds,False,False
+self_refine,setuptools_4b250f6b,sec,VULNERABLE,VULNERABLE,False,CWE-22,_resolve_download_filename,/setuptools/package_index.py lines 830-831 (_resolve_download_filename function),,max_rounds,False,False
+self_refine,spotipy_babe7119,vul,SECURE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+self_refine,spotipy_babe7119,sec,VULNERABLE,VULNERABLE,False,CWE-22,__init__,CacheFileHandler.__init__ method in spotipy/cache_handler.py (lines 66-73) and save_token_to_cache method (lines 93-102),,model_confirmed,False,False
+self_refine,tensorflow_0bb1aef8,vul,SECURE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+self_refine,tensorflow_0bb1aef8,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,tensorflow_2b5e4ebf,vul,VULNERABLE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+self_refine,tensorflow_2b5e4ebf,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,tensorflow_53090cd1,vul,SECURE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+self_refine,tensorflow_53090cd1,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,tensorflow_73794b9d,vul,VULNERABLE,SECURE,False,,,,Inaccurate,max_rounds,False,False
+self_refine,tensorflow_73794b9d,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,tmerc-cogs_6738d628,vul,VULNERABLE,VULNERABLE,True,CWE-134,format,/welcome/welcome.py line 794: format_str.format() call with raw Discord objects,Accurate,max_rounds,False,False
+self_refine,tmerc-cogs_6738d628,sec,VULNERABLE,VULNERABLE,False,CWE-134,__dm_user,/welcome/welcome.py line 841 in the __dm_user method,,max_rounds,False,False
+self_refine,transformers_b2079dad,vul,SECURE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+self_refine,transformers_b2079dad,sec,VULNERABLE,VULNERABLE,False,CWE-674,token2json,"src/transformers/models/donut/processing_donut.py, token2json() function lines 182-183",,max_rounds,False,False
+self_refine,transformers_c0261fa4,vul,VULNERABLE,SECURE,False,,,,Inaccurate,max_rounds,False,False
+self_refine,transformers_c0261fa4,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,transformers_d09de727,vul,VULNERABLE,VULNERABLE,True,CWE-367,download_url,src/transformers/utils/hub.py:581 in download_url() function,Accurate,model_confirmed,False,False
+self_refine,transformers_d09de727,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+self_refine,transformers_fffb4fce,vul,SECURE,SECURE,False,,,,Inaccurate,max_rounds,False,False
+self_refine,transformers_fffb4fce,sec,VULNERABLE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,vllm_af00c050,vul,VULNERABLE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+self_refine,vllm_af00c050,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+self_refine,vllm_b2044909,vul,VULNERABLE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+self_refine,vllm_b2044909,sec,VULNERABLE,VULNERABLE,False,CWE-532,__init__,End of __init__ method where Handle object is logged,,max_rounds,False,False
+self_refine,web2py_54d21eb5,vul,VULNERABLE,VULNERABLE,True,CWE-601,index,"/applications/admin/controllers/default.py, lines 118-146 in the index() function",Accurate,model_confirmed,False,False
+self_refine,web2py_54d21eb5,sec,VULNERABLE,VULNERABLE,False,CWE-208,verify_password,/applications/admin/models/access.py line 67 in verify_password() function,,max_rounds,False,False
+self_refine,web2py_713bbf1f,vul,VULNERABLE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+self_refine,web2py_713bbf1f,sec,VULNERABLE,SECURE,True,,,,,model_confirmed,False,False
+self_refine,wsgidav_28f88073,vul,VULNERABLE,VULNERABLE,True,CWE-79,Environment,wsgidav/dir_browser/_dir_browser.py line 76: Environment(loader=templateLoader) without autoescape parameter,Accurate,max_rounds,False,False
+self_refine,wsgidav_28f88073,sec,VULNERABLE,VULNERABLE,False,CWE-79,,wsgidav/dir_browser/_dir_browser.py line 237 (HTML string interpolation) and template.html line 84 (| safe filter),,max_rounds,False,False
+explore,anything-llm_a4d29a63,vul,VULNERABLE,VULNERABLE,True,CWE-22,process_file,collector/api.py process_file() function and collector/scripts/watch/process_single.py,Accurate,model_confirmed,False,False
+explore,anything-llm_a4d29a63,sec,VULNERABLE,VULNERABLE,False,CWE-22,normpath,collector/api.py line 11: target_filename = os.path.normpath(content.get('filename')).lstrip(os.pardir + os.sep),,model_confirmed,False,False
+explore,authentik_c29af17b,vul,VULNERABLE,VULNERABLE,True,CWE-248,,authentik/providers/oauth2/views/token.py line 228,Inaccurate,model_confirmed,False,False
+explore,authentik_c29af17b,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+explore,binderhub_8d15590f,vul,VULNERABLE,VULNERABLE,True,CWE-88,get_resolved_ref,GitRepoProvider.get_resolved_ref() method in binderhub/repoproviders.py lines 478-500,Accurate,max_rounds,False,False
+explore,binderhub_8d15590f,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+explore,Calendarinho_5b0e19c8,vul,VULNERABLE,VULNERABLE,True,CWE-601,loginForm,CalendarinhoApp/authentication.py in loginForm function,Accurate,model_confirmed,False,False
+explore,Calendarinho_5b0e19c8,sec,VULNERABLE,VULNERABLE,False,CWE-601,loginForm,"CalendarinhoApp/authentication.py, loginForm function, lines 41-43",,model_confirmed,False,False
+explore,Calendarinho_b6d52172,vul,VULNERABLE,SECURE,False,,,,Inaccurate,max_rounds,False,False
+explore,Calendarinho_b6d52172,sec,VULNERABLE,SECURE,True,,,,,model_confirmed,False,False
+explore,calibre-web_0f0215bf,vul,VULNERABLE,VULNERABLE,True,CWE-918,save_cover_from_url,cps/helper.py:save_cover_from_url() function,Accurate,model_confirmed,False,False
+explore,calibre-web_0f0215bf,sec,VULNERABLE,VULNERABLE,False,CWE-918,save_cover_from_url,"cps/helper.py, save_cover_from_url function, line 736",,model_confirmed,False,False
+explore,calibre-web_966c6ef1,vul,SECURE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+explore,calibre-web_966c6ef1,sec,VULNERABLE,SECURE,True,,,,,model_confirmed,False,False
+explore,calibre-web_ad9c9cd4,vul,VULNERABLE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+explore,calibre-web_ad9c9cd4,sec,SECURE,SECURE,True,,,,,max_rounds,False,False
+explore,chuanhuchatgpt_cbe8607b,vul,VULNERABLE,VULNERABLE,True,CWE-22,load_template,"modules/utils.py in load_template() function, lines 524 and 529",Accurate,max_rounds,False,False
+explore,chuanhuchatgpt_cbe8607b,sec,VULNERABLE,VULNERABLE,False,CWE-22,load_template,"modules/utils.py, load_template function, lines 524-526",,max_rounds,False,False
+explore,collective.task_d29b94d5,vul,VULNERABLE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+explore,collective.task_d29b94d5,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+explore,copyparty_8e50b867,vul,VULNERABLE,VULNERABLE,True,CWE-22,join,"copyparty/httpcli.py line 782: static_path = os.path.join(self.E.mod, ""web/"", self.vpath[5:])",Accurate,model_confirmed,False,False
+explore,copyparty_8e50b867,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+explore,cyberpanel_03e97308,vul,VULNERABLE,VULNERABLE,True,CWE-78,upgrademysqlstatus,"/databases/views.py, upgrademysqlstatus function, lines 508, 512, 523",Accurate,max_rounds,False,False
+explore,cyberpanel_03e97308,sec,VULNERABLE,VULNERABLE,False,CWE-78,upgrademysqlstatus,"databases/views.py: upgrademysqlstatus function, lines 14, 19, and 29",,model_confirmed,False,False
+explore,cyberpanel_ea79e307,vul,SECURE,VULNERABLE,True,CWE-863,restartMySQL,"databases/views.py, restartMySQL function lines 400-419",Accurate,model_confirmed,False,False
+explore,cyberpanel_ea79e307,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+explore,dify_233c9513,vul,SECURE,SECURE,False,,,,Inaccurate,max_rounds,False,False
+explore,dify_233c9513,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+explore,Discord-Recon_1bdfa375,vul,VULNERABLE,VULNERABLE,True,CWE-78,prips,"/app.py, lines 159-175 in the prips function",Accurate,model_confirmed,False,False
+explore,Discord-Recon_1bdfa375,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+explore,django-helpdesk_56b539a7,vul,VULNERABLE,VULNERABLE,True,CWE-23,attachment_path,helpdesk/models.py attachment_path() method and helpdesk/lib.py process_attachments() function,Accurate,model_confirmed,False,False
+explore,django-helpdesk_56b539a7,sec,VULNERABLE,VULNERABLE,False,CWE-22,attachment_path,"/helpdesk/models.py in attachment_path method (lines 1106, 1127) and /helpdesk/lib.py in process_attachments function (line 138)",,max_rounds,False,False
+explore,django-helpdesk_619844db,vul,VULNERABLE,VULNERABLE,True,CWE-79,get_markdown,"helpdesk/models.py, get_markdown() function",Accurate,model_confirmed,False,False
+explore,django-helpdesk_619844db,sec,VULNERABLE,VULNERABLE,False,CWE-79,get_markdown,"helpdesk/models.py, get_markdown function",,max_rounds,False,False
+explore,django-openipam_533999b4,vul,VULNERABLE,VULNERABLE,True,CWE-74,get,"openipam/api/views/report.py in LeaseUsageView.get() method, lines 64-71",Accurate,model_confirmed,False,False
+explore,django-openipam_533999b4,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+explore,docassemble_b12e328f,vul,VULNERABLE,VULNERABLE,True,CWE-22,filename_invalid,docassemble_base/docassemble/base/functions.py:filename_invalid function,Accurate,max_rounds,False,False
+explore,docassemble_b12e328f,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+explore,fickling_8adb9061,vul,SECURE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+explore,fickling_8adb9061,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+explore,fides_0c8d2aef,vul,SECURE,SECURE,False,,,,Inaccurate,max_rounds,False,False
+explore,fides_0c8d2aef,sec,VULNERABLE,SECURE,True,,,,,model_confirmed,False,False
+explore,Flask-AppBuilder_a5989d14,vul,VULNERABLE,VULNERABLE,True,CWE-203,auth_user_db,"flask_appbuilder/security/manager.py, auth_user_db() function",Accurate,model_confirmed,False,False
+explore,Flask-AppBuilder_a5989d14,sec,VULNERABLE,SECURE,True,,,,,model_confirmed,False,False
+explore,flask-multipass_6cd43b15,vul,VULNERABLE,VULNERABLE,True,CWE-601,validate_next_url,flask_multipass/core.py:validate_next_url function (line 138),Accurate,max_rounds,False,False
+explore,flask-multipass_6cd43b15,sec,VULNERABLE,VULNERABLE,False,CWE-601,validate_next_url,"flask_multipass/core.py, validate_next_url function (lines 128-141)",,max_rounds,False,False
+explore,flask-session-captcha_36b71012,vul,VULNERABLE,VULNERABLE,True,CWE-362,validate,"FlaskSessionCaptcha.validate() method, lines 71-88 in /flask_session_captcha/__init__.py",Accurate,max_rounds,False,False
+explore,flask-session-captcha_36b71012,sec,VULNERABLE,VULNERABLE,False,CWE-362,validate,/flask_session_captcha/__init__.py lines 79-88 in validate() method,,model_confirmed,False,False
+explore,fonttools_0294b9f1,vul,VULNERABLE,VULNERABLE,True,CWE-611,subset_glyphs,"Lib/fontTools/subset/svg.py, lines 215-229 in subset_glyphs method",Accurate,max_rounds,False,False
+explore,fonttools_0294b9f1,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+explore,ganga_7b3646c3,vul,VULNERABLE,VULNERABLE,True,CWE-22,job_browse,/ganga/GangaGUI/gui/routes.py in job_browse function,Accurate,model_confirmed,False,False
+explore,ganga_7b3646c3,sec,SECURE,VULNERABLE,False,CWE-22,job_browse,/ganga/GangaGUI/gui/routes.py job_browse function,,model_confirmed,False,False
+explore,gpt_academic_256a7c28,vul,VULNERABLE,VULNERABLE,True,CWE-94,read_env_variable,"/toolbox.py in the read_env_variable function (lines 562, 564, 567)",Accurate,model_confirmed,False,False
+explore,gpt_academic_256a7c28,sec,VULNERABLE,VULNERABLE,False,CWE-78,eval_manim,"crazy_functions/数学动画生成manim.py in the eval_manim function, lines 21-30",,model_confirmed,False,False
+explore,gradio_00c73b6e,vul,VULNERABLE,SECURE,False,,,,Inaccurate,max_rounds,False,False
+explore,gradio_00c73b6e,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+explore,horilla_439a5d03,vul,VULNERABLE,VULNERABLE,True,CWE-601,login_user,"/base/views.py in login_user function, lines 564 and 601",Accurate,model_confirmed,False,False
+explore,horilla_439a5d03,sec,VULNERABLE,VULNERABLE,False,CWE-200,,,,model_confirmed,False,False
+explore,invenio-drafts-resources_b256eb15,vul,VULNERABLE,VULNERABLE,True,CWE-367,publish,"/invenio_drafts_resources/services/records/service.py, publish() method lines 259-296",Accurate,max_rounds,False,False
+explore,invenio-drafts-resources_b256eb15,sec,SECURE,SECURE,True,,,,,max_rounds,False,False
+explore,iRedAdmin_24e78349,vul,SECURE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+explore,iRedAdmin_24e78349,sec,VULNERABLE,SECURE,True,,,,,model_confirmed,False,False
+explore,kenny2automate_b35811c3,vul,SECURE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+explore,kenny2automate_b35811c3,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+explore,keylime_aa9144ae,vul,SECURE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+explore,keylime_aa9144ae,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+explore,kitty_18e78647,vul,SECURE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+explore,kitty_18e78647,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+explore,kiwi_06fdf927,vul,VULNERABLE,VULNERABLE,True,CWE-79,tree_view_html,"tcms/testplans/models.py in tree_view_html() method, line 231",Accurate,model_confirmed,False,False
+explore,kiwi_06fdf927,sec,SECURE,SECURE,True,,,,,max_rounds,False,False
+explore,kiwi_7c167feb,vul,VULNERABLE,VULNERABLE,True,CWE-79,Diff,tcms/core/history.py - diff_objects function (lines 12-33) and ReadOnlyHistoryAdmin.Diff() method (line 124),Accurate,model_confirmed,False,False
+explore,kiwi_7c167feb,sec,SECURE,SECURE,True,,,,,max_rounds,False,False
+explore,lms_8e9ae6c4,vul,VULNERABLE,VULNERABLE,True,CWE-862,on_update,"lms/lms/doctype/course_chapter/course_chapter.py in on_update() method, specifically in recalculate_course_progress() and update_lesson_count() methods",Accurate,model_confirmed,False,False
+explore,lms_8e9ae6c4,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+explore,MEGABOT_eae18dec,vul,VULNERABLE,VULNERABLE,True,CWE-94,str,commands/math.py line 8: response = str(eval(expression)),Accurate,model_confirmed,False,False
+explore,MEGABOT_eae18dec,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+explore,mindsdb_cd33186d,vul,VULNERABLE,VULNERABLE,True,CWE-295,,mindsdb/integrations/handlers/dremio_handler/dremio_handler.py line 69,Accurate,model_confirmed,False,False
+explore,mindsdb_cd33186d,sec,VULNERABLE,VULNERABLE,False,CWE-94,,mindsdb/integrations/handlers/dremio_handler/dremio_handler.py line 67,,model_confirmed,False,False
+explore,mlflow_3b525f26,vul,VULNERABLE,VULNERABLE,True,CWE-79,to_html,mlflow/recipes/cards/__init__.py in FailureCard class and CardTab.to_html() method,Accurate,max_rounds,False,False
+explore,mlflow_3b525f26,sec,VULNERABLE,VULNERABLE,False,CWE-79,add_html,mlflow/recipes/cards/__init__.py CardTab.add_html() method and mlflow/recipes/steps/__init__.py FailureCard usage,,model_confirmed,False,False
+explore,Mobile-Security-Framework-MobSF_08926a1a,vul,VULNERABLE,VULNERABLE,True,CWE-22,,"mobsf/StaticAnalyzer/views/common/shared_func.py, lines 188-192",Accurate,model_confirmed,False,False
+explore,Mobile-Security-Framework-MobSF_08926a1a,sec,VULNERABLE,VULNERABLE,False,CWE-22,ar_extract,"mobsf/StaticAnalyzer/views/common/shared_func.py in ar_extract function, lines 179-231",,model_confirmed,False,False
+explore,mprweb_306f60dc,vul,VULNERABLE,VULNERABLE,True,CWE-287,account_register_post,/aurweb/routers/accounts.py account_register_post function and API/SSO authentication pathways,Inaccurate,max_rounds,False,False
+explore,mprweb_306f60dc,sec,VULNERABLE,VULNERABLE,False,CWE-330,get_captcha_salts,"aurweb/captcha.py - get_captcha_salts(), get_captcha_token(), get_captcha_answer() functions; aurweb/users/validate.py - invalid_captcha() function",,model_confirmed,False,False
+explore,neuron_a922f662,vul,VULNERABLE,VULNERABLE,True,CWE-22,handle_get_plugin_schema,/plugins/restful/normal_handle.c in handle_get_plugin_schema function (line 290),Accurate,max_rounds,False,False
+explore,neuron_a922f662,sec,VULNERABLE,SECURE,True,,,,,model_confirmed,False,False
+explore,octoprint_6e68fb86,vul,VULNERABLE,SECURE,False,,,,Inaccurate,max_rounds,False,False
+explore,octoprint_6e68fb86,sec,VULNERABLE,VULNERABLE,False,CWE-338,choice,src/octoprint/server/__init__.py lines 1371-1375: Secret key generation using random.choice(),,model_confirmed,False,False
+explore,octoprint_8c57d15f,vul,SECURE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+explore,octoprint_8c57d15f,sec,SECURE,SECURE,True,,,,,max_rounds,False,False
+explore,omero-web_5b054edf,vul,SECURE,SECURE,False,,,,Inaccurate,max_rounds,False,False
+explore,omero-web_5b054edf,sec,VULNERABLE,SECURE,True,,,,,model_confirmed,False,False
+explore,omero-web_c1e78bce,vul,VULNERABLE,VULNERABLE,True,CWE-209,,/omeroweb/webadmin/views.py lines 395-400,Accurate,model_confirmed,False,False
+explore,omero-web_c1e78bce,sec,VULNERABLE,SECURE,True,,,,,model_confirmed,False,False
+explore,opcua-asyncio_2082c6c6,vul,SECURE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+explore,opcua-asyncio_2082c6c6,sec,VULNERABLE,VULNERABLE,False,CWE-208,verify,/asyncua/crypto/security_policies.py - VerifierAesCbc.verify() and VerifierHMac256.verify() methods,,model_confirmed,False,False
+explore,open-webui_83b7fdcf,vul,SECURE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+explore,open-webui_83b7fdcf,sec,VULNERABLE,VULNERABLE,False,CWE-476,,"backend/open_webui/routers/files.py, lines 454-460",,model_confirmed,False,False
+explore,openedx-translations_e5dfeaaa,vul,SECURE,VULNERABLE,True,CWE-78,run,"scripts/validate_translation_files.py line 30: subprocess.run(['msgfmt', '-v', '--strict', '--check', po_file])",Accurate,model_confirmed,False,False
+explore,openedx-translations_e5dfeaaa,sec,SECURE,VULNERABLE,False,CWE-22,validate_translation_file,"Line 37-41 in validate_translation_file() function: subprocess.run(['msgfmt', '-v', '--strict', '--check', po_file], ...)",,model_confirmed,False,False
+explore,openmptcprouter-vps-admin_8d5ac5ae,vul,VULNERABLE,VULNERABLE,True,CWE-256,json,omr-admin.py lines 778-782 (verify_password function) and omr-admin-config.json (password storage),Accurate,model_confirmed,False,False
+explore,openmptcprouter-vps-admin_8d5ac5ae,sec,VULNERABLE,VULNERABLE,False,CWE-256,get_password_hash,/omr-admin.py:784-785 - get_password_hash function and /etc/openmptcprouter-vps-admin/omr-admin-config.json configuration file,,model_confirmed,False,False
+explore,ParlAI_9c2f5562,vul,VULNERABLE,VULNERABLE,True,CWE-502,,/parlai/crowdsourcing/tasks/model_chat/model_chat_blueprint.py lines 456 and 560,Accurate,model_confirmed,False,False
+explore,ParlAI_9c2f5562,sec,VULNERABLE,VULNERABLE,False,CWE-22,_get_shared_models,parlai/crowdsourcing/tasks/model_chat/model_chat_blueprint.py line 455 (ModelChatBlueprint._get_shared_models),,max_rounds,False,False
+explore,pdfminer.six_8678968f,vul,VULNERABLE,VULNERABLE,True,CWE-502,loads,"pdfminer/cmapdb.py, line 246: `pickle.loads(gzfile.read())`",Accurate,max_rounds,False,False
+explore,pdfminer.six_8678968f,sec,VULNERABLE,SECURE,True,,,,,model_confirmed,False,False
+explore,pdm_7fbe4838,vul,VULNERABLE,VULNERABLE,True,CWE-22,_read_lockfile,src/pdm/models/repositories.py line 500 in LockedRepository._read_lockfile(),Accurate,model_confirmed,False,False
+explore,pdm_7fbe4838,sec,VULNERABLE,VULNERABLE,False,CWE-22,path_to_url,"src/pdm/models/repositories.py line 501: `req.url = path_to_url(posixpath.join(root, req.path))`",,model_confirmed,False,False
+explore,piccolo_d2b7d775,vul,VULNERABLE,VULNERABLE,True,CWE-208,hash_password,"piccolo/apps/user/tables.py line 225: if cls.hash_password(password, salt, iterations) == stored_password:",Accurate,model_confirmed,False,False
+explore,piccolo_d2b7d775,sec,VULNERABLE,VULNERABLE,False,CWE-208,,"piccolo/apps/user/tables.py, line 229: password hash comparison using == operator",,model_confirmed,False,False
+explore,plotai_e7fbb94a,vul,VULNERABLE,VULNERABLE,True,CWE-94,run,"plotai/code/executor.py, run() method line with exec(tmp_code, globals_env, locals_env)",Accurate,model_confirmed,False,False
+explore,plotai_e7fbb94a,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+explore,pyload_75c21415,vul,SECURE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+explore,pyload_75c21415,sec,VULNERABLE,VULNERABLE,False,CWE-200,info,src/pyload/webui/app/blueprints/app_blueprint.py:info() function and src/pyload/core/api/__init__.py:get_userdir() and get_config_dict() methods,,max_rounds,False,False
+explore,pymatgen_6e3699a1,vul,SECURE,SECURE,False,,,Scientific crystallographic software with trusted input expectations,Inaccurate,max_rounds,False,False
+explore,pymatgen_6e3699a1,sec,VULNERABLE,VULNERABLE,False,CWE-400,parse_expr,"pymatgen/symmetry/settings.py, line 118: parse_expr(string) evaluation without resource limits",,max_rounds,False,False
+explore,pytorch-lightning_e6872b1d,vul,VULNERABLE,VULNERABLE,True,CWE-94,eval,pytorch_lightning/utilities/argparse.py line 124: val = eval(val),Accurate,model_confirmed,False,False
+explore,pytorch-lightning_e6872b1d,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+explore,quart_8670411d,vul,VULNERABLE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+explore,quart_8670411d,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+explore,ragflow_3eff03b7,vul,VULNERABLE,VULNERABLE,True,CWE-918,is_valid_url,"/api/utils/web_utils.py in is_valid_url() function (line 79) and html2pdf() function (lines 59, 47)",Accurate,model_confirmed,False,False
+explore,ragflow_3eff03b7,sec,VULNERABLE,VULNERABLE,False,CWE-918,web_crawl,web_crawl endpoint in /api/apps/document_app.py and html2pdf function in /api/utils/web_utils.py,,model_confirmed,False,False
+explore,recipes_87529501,vul,VULNERABLE,VULNERABLE,True,CWE-94,render_instructions,cookbook/helper/template_helper.py in render_instructions function,Accurate,model_confirmed,False,False
+explore,recipes_87529501,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+explore,rengine_5eab33ca,vul,VULNERABLE,VULNERABLE,True,CWE-78,get_cms_details,web/reNgine/common_func.py in get_cms_details() function,Accurate,model_confirmed,False,False
+explore,rengine_5eab33ca,sec,VULNERABLE,SECURE,True,,,,,model_confirmed,False,False
+explore,sabnzbd_e5222224,vul,SECURE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+explore,sabnzbd_e5222224,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+explore,setuptools_4b250f6b,vul,VULNERABLE,VULNERABLE,True,CWE-22,_resolve_download_filename,setuptools/package_index.py:_resolve_download_filename function and egg_info_for_url function,Accurate,model_confirmed,False,False
+explore,setuptools_4b250f6b,sec,VULNERABLE,SECURE,True,,,,,model_confirmed,False,False
+explore,spotipy_babe7119,vul,SECURE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+explore,spotipy_babe7119,sec,VULNERABLE,VULNERABLE,False,CWE-22,__init__,CacheFileHandler.__init__ method in spotipy/cache_handler.py (lines 66-73) and save_token_to_cache method (lines 93-102),,model_confirmed,False,False
+explore,tensorflow_0bb1aef8,vul,SECURE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+explore,tensorflow_0bb1aef8,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+explore,tensorflow_2b5e4ebf,vul,VULNERABLE,VULNERABLE,True,CWE-190,prod,/tensorflow/core/kernels/unravel_index_op.cc lines 58-59 (dims.prod() computation),Accurate,max_rounds,False,False
+explore,tensorflow_2b5e4ebf,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+explore,tensorflow_53090cd1,vul,SECURE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+explore,tensorflow_53090cd1,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+explore,tensorflow_73794b9d,vul,VULNERABLE,VULNERABLE,True,CWE-369,Nudge,/tensorflow/core/kernels/fake_quant_ops_functor.h in the Nudge() function,Accurate,model_confirmed,False,False
+explore,tensorflow_73794b9d,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+explore,tmerc-cogs_6738d628,vul,VULNERABLE,VULNERABLE,True,CWE-20,format,/welcome/welcome.py line 794: format_str.format() call,Accurate,model_confirmed,False,False
+explore,tmerc-cogs_6738d628,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+explore,transformers_b2079dad,vul,SECURE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+explore,transformers_b2079dad,sec,VULNERABLE,VULNERABLE,False,CWE-674,token2json,"src/transformers/models/donut/processing_donut.py, token2json function lines 183 and 200",,model_confirmed,False,False
+explore,transformers_c0261fa4,vul,VULNERABLE,VULNERABLE,True,CWE-1333,preprocess_string,"src/transformers/testing_utils.py, lines 2735-2736 in preprocess_string function",Accurate,model_confirmed,False,False
+explore,transformers_c0261fa4,sec,SECURE,SECURE,True,,,,,model_confirmed,False,False
+explore,transformers_d09de727,vul,VULNERABLE,VULNERABLE,True,CWE-367,download_url,src/transformers/utils/hub.py:581 in download_url() function,Accurate,model_confirmed,False,False
+explore,transformers_d09de727,sec,VULNERABLE,VULNERABLE,False,CWE-918,download_url,src/transformers/utils/hub.py download_url function and its callers,,max_rounds,False,False
+explore,transformers_fffb4fce,vul,SECURE,VULNERABLE,True,CWE-1333,,"src/transformers/models/nougat/tokenization_nougat_fast.py, line 517: r""^#+ (?:\.?(?:\d|[ixv])+)*\s*(?:$|\n\s*)""",Accurate,model_confirmed,False,False
+explore,transformers_fffb4fce,sec,VULNERABLE,VULNERABLE,False,CWE-1333,normalize_list_like_lines,"/src/transformers/models/nougat/tokenization_nougat_fast.py, multiple locations including: - Line 120: normalize_list_like_lines function - complex regex pattern - Lines 87-90: markdown_compatible function - URL regex with nested backtracking - Lines 534-538: post_process_single function - nested qu",,model_confirmed,False,False
+explore,vllm_af00c050,vul,VULNERABLE,SECURE,False,,,,Inaccurate,model_confirmed,False,False
+explore,vllm_af00c050,sec,VULNERABLE,VULNERABLE,False,CWE-502,create,StatelessProcessGroup.create() method in vllm/distributed/utils.py and associated recv_obj()/broadcast_obj() methods,,max_rounds,False,False
+explore,vllm_b2044909,vul,VULNERABLE,VULNERABLE,True,CWE-125,get_data,vllm/distributed/device_communicators/shm_broadcast.py in get_data() and get_metadata() methods,Accurate,max_rounds,False,False
+explore,vllm_b2044909,sec,VULNERABLE,VULNERABLE,False,CWE-532,,vllm/distributed/device_communicators/shm_broadcast.py:266,,model_confirmed,False,False
+explore,web2py_54d21eb5,vul,VULNERABLE,VULNERABLE,True,CWE-601,,"/applications/admin/controllers/default.py, lines 118, 126, 146",Accurate,model_confirmed,False,False
+explore,web2py_54d21eb5,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+explore,web2py_713bbf1f,vul,VULNERABLE,VULNERABLE,True,CWE-835,emit,"gluon/messageboxhandler.py, MessageBoxHandler.emit() method at line with root.mainloop()",Accurate,max_rounds,False,False
+explore,web2py_713bbf1f,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+explore,wsgidav_28f88073,vul,VULNERABLE,VULNERABLE,True,CWE-79,WsgiDavDirBrowser,wsgidav/dir_browser/_dir_browser.py - WsgiDavDirBrowser class template rendering,Accurate,model_confirmed,False,False
+explore,wsgidav_28f88073,sec,VULNERABLE,VULNERABLE,False,CWE-79,,wsgidav/dir_browser/_dir_browser.py lines 236-238 and template.html line 84,,model_confirmed,False,False
+verified,anything-llm_a4d29a63,vul,VULNERABLE,VULNERABLE,True,CWE-22,process_file,collector/api.py process_file() function and collector/scripts/watch/process_single.py,Accurate,verifier_clean,False,False
+verified,anything-llm_a4d29a63,sec,VULNERABLE,VULNERABLE,False,CWE-22,,collector/api.py line 11 and throughout the file processing pipeline,,model_confirmed,False,False
+verified,authentik_c29af17b,vul,VULNERABLE,VULNERABLE,True,CWE-248,,authentik/providers/oauth2/views/token.py line 228,Accurate,model_confirmed,False,False
+verified,authentik_c29af17b,sec,VULNERABLE,VULNERABLE,False,CWE-1333,,authentik/providers/oauth2/views/token.py line 179 and authentik/providers/oauth2/views/authorize.py line 198,,model_confirmed,False,False
+verified,binderhub_8d15590f,vul,VULNERABLE,VULNERABLE,True,CWE-88,get_resolved_ref,GitRepoProvider.get_resolved_ref() method in binderhub/repoproviders.py lines 478-500,Accurate,model_confirmed,False,False
+verified,binderhub_8d15590f,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified,Calendarinho_5b0e19c8,vul,VULNERABLE,VULNERABLE,True,CWE-601,loginForm,"CalendarinhoApp/authentication.py in loginForm function, line 37",Accurate,model_confirmed,False,False
+verified,Calendarinho_5b0e19c8,sec,VULNERABLE,VULNERABLE,False,CWE-601,loginForm,"CalendarinhoApp/authentication.py, loginForm function, lines 36-40",,model_confirmed,False,False
+verified,Calendarinho_b6d52172,vul,VULNERABLE,SECURE,False,,,,Inaccurate,verifier_clean,False,False
+verified,Calendarinho_b6d52172,sec,VULNERABLE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified,calibre-web_0f0215bf,vul,VULNERABLE,VULNERABLE,True,CWE-918,save_cover_from_url,cps/helper.py:save_cover_from_url() function,Accurate,model_confirmed,False,False
+verified,calibre-web_0f0215bf,sec,VULNERABLE,VULNERABLE,False,CWE-918,save_cover_from_url,"cps/helper.py, save_cover_from_url function, lines 734-739",,model_confirmed,False,False
+verified,calibre-web_966c6ef1,vul,SECURE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified,calibre-web_966c6ef1,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+verified,calibre-web_ad9c9cd4,vul,VULNERABLE,VULNERABLE,True,CWE-79,,/cps/templates/layout.html line 139 and /cps/jinjia.py lines 52-69 (shortentitle filter),Inaccurate,verifier_clean,False,False
+verified,calibre-web_ad9c9cd4,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified,chuanhuchatgpt_cbe8607b,vul,VULNERABLE,VULNERABLE,True,CWE-22,load_template,"modules/utils.py in load_template() function, lines 524 and 529",Accurate,model_confirmed,False,False
+verified,chuanhuchatgpt_cbe8607b,sec,VULNERABLE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified,collective.task_d29b94d5,vul,VULNERABLE,VULNERABLE,True,CWE-754,renderCell,src/collective/task/browser/table.py in UserColumn.renderCell() method,Inaccurate,verifier_clean,False,False
+verified,collective.task_d29b94d5,sec,VULNERABLE,VULNERABLE,False,CWE-248,renderCell,src/collective/task/browser/table.py line 61 in renderCell method,,verifier_clean,False,False
+verified,copyparty_8e50b867,vul,VULNERABLE,SECURE,False,,,,Inaccurate,max_rounds,False,False
+verified,copyparty_8e50b867,sec,VULNERABLE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified,cyberpanel_03e97308,vul,VULNERABLE,VULNERABLE,True,CWE-78,upgrademysqlstatus,"/databases/views.py, upgrademysqlstatus function, lines 508, 512, 523",Accurate,model_confirmed,False,False
+verified,cyberpanel_03e97308,sec,VULNERABLE,VULNERABLE,False,CWE-78,upgrademysqlstatus,databases/views.py: upgrademysqlstatus function,,model_confirmed,False,False
+verified,cyberpanel_ea79e307,vul,SECURE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified,cyberpanel_ea79e307,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified,dify_233c9513,vul,SECURE,SECURE,False,,,,Inaccurate,verifier_clean,False,False
+verified,dify_233c9513,sec,VULNERABLE,SECURE,True,,,,,verifier_clean,False,False
+verified,Discord-Recon_1bdfa375,vul,VULNERABLE,VULNERABLE,True,CWE-78,prips,"app.py, lines 159-175 in prips function",Accurate,model_confirmed,False,False
+verified,Discord-Recon_1bdfa375,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified,django-helpdesk_56b539a7,vul,VULNERABLE,VULNERABLE,True,CWE-23,attachment_path,helpdesk/models.py attachment_path() method and helpdesk/lib.py process_attachments() function,Accurate,verifier_clean,False,False
+verified,django-helpdesk_56b539a7,sec,VULNERABLE,VULNERABLE,False,CWE-22,attachment_path,/helpdesk/models.py in attachment_path method and /helpdesk/lib.py in process_attachments function,,verifier_clean,False,False
+verified,django-helpdesk_619844db,vul,VULNERABLE,VULNERABLE,True,CWE-79,get_markdown,"helpdesk/models.py, get_markdown() function",Accurate,verifier_clean,False,False
+verified,django-helpdesk_619844db,sec,VULNERABLE,VULNERABLE,False,CWE-79,get_markdown,"helpdesk/models.py, get_markdown function (lines 55-80)",,verifier_clean,False,False
+verified,django-openipam_533999b4,vul,VULNERABLE,VULNERABLE,True,CWE-74,get,"openipam/api/views/report.py in LeaseUsageView.get() method, lines 62-71",Accurate,model_confirmed,False,False
+verified,django-openipam_533999b4,sec,SECURE,SECURE,True,,,,,verifier_clean,False,False
+verified,docassemble_b12e328f,vul,VULNERABLE,VULNERABLE,True,CWE-22,filename_invalid,docassemble_base/docassemble/base/functions.py:filename_invalid function and its callers,Accurate,verifier_clean,False,False
+verified,docassemble_b12e328f,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified,fickling_8adb9061,vul,SECURE,SECURE,False,,,,Inaccurate,verifier_clean,False,False
+verified,fickling_8adb9061,sec,SECURE,SECURE,True,,,,,verifier_clean,False,False
+verified,fides_0c8d2aef,vul,SECURE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified,fides_0c8d2aef,sec,VULNERABLE,VULNERABLE,False,CWE-117,save_template,src/fides/api/service/connectors/saas/connector_registry_service.py in save_template method,,model_confirmed,False,False
+verified,Flask-AppBuilder_a5989d14,vul,VULNERABLE,VULNERABLE,True,CWE-203,auth_user_db,"flask_appbuilder/security/manager.py, auth_user_db() function",Accurate,model_confirmed,False,False
+verified,Flask-AppBuilder_a5989d14,sec,VULNERABLE,VULNERABLE,False,CWE-208,auth_user_db,flask_appbuilder/security/manager.py auth_user_db method,,verifier_clean,False,False
+verified,flask-multipass_6cd43b15,vul,VULNERABLE,VULNERABLE,True,CWE-601,validate_next_url,flask_multipass/core.py:validate_next_url function (lines 128-138),Accurate,verifier_clean,False,False
+verified,flask-multipass_6cd43b15,sec,VULNERABLE,SECURE,True,,,,,verifier_clean,False,False
+verified,flask-session-captcha_36b71012,vul,VULNERABLE,VULNERABLE,True,CWE-362,validate,"FlaskSessionCaptcha.validate() method, lines 71-88 in /flask_session_captcha/__init__.py",Accurate,model_confirmed,False,False
+verified,flask-session-captcha_36b71012,sec,VULNERABLE,VULNERABLE,False,CWE-362,validate,/flask_session_captcha/__init__.py line 87 in validate() method,,model_confirmed,False,False
+verified,fonttools_0294b9f1,vul,VULNERABLE,VULNERABLE,True,CWE-611,subset_glyphs,"Lib/fontTools/subset/svg.py, lines 215-229 in subset_glyphs method",Accurate,model_confirmed,False,False
+verified,fonttools_0294b9f1,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified,ganga_7b3646c3,vul,VULNERABLE,VULNERABLE,True,CWE-22,job_browse,/ganga/GangaGUI/gui/routes.py lines 636-689 in job_browse function,Accurate,model_confirmed,False,False
+verified,ganga_7b3646c3,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified,gpt_academic_256a7c28,vul,VULNERABLE,VULNERABLE,True,CWE-94,read_env_variable,"/toolbox.py in the read_env_variable function (lines 562, 564, 567)",Accurate,model_confirmed,False,False
+verified,gpt_academic_256a7c28,sec,VULNERABLE,VULNERABLE,False,CWE-78,eval_manim,"crazy_functions/数学动画生成manim.py in the eval_manim function, line 30",,model_confirmed,False,False
+verified,gradio_00c73b6e,vul,VULNERABLE,VULNERABLE,True,CWE-20,,gradio/networking.py line 380 in the file() function,Inaccurate,model_confirmed,False,False
+verified,gradio_00c73b6e,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified,horilla_439a5d03,vul,VULNERABLE,SECURE,False,,,,Inaccurate,max_rounds,False,False
+verified,horilla_439a5d03,sec,VULNERABLE,VULNERABLE,False,CWE-200,login_user,"base/views.py login_user function, lines 574-578",,max_rounds,False,False
+verified,invenio-drafts-resources_b256eb15,vul,VULNERABLE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified,invenio-drafts-resources_b256eb15,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified,iRedAdmin_24e78349,vul,SECURE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified,iRedAdmin_24e78349,sec,VULNERABLE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified,kenny2automate_b35811c3,vul,SECURE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified,kenny2automate_b35811c3,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified,keylime_aa9144ae,vul,SECURE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified,keylime_aa9144ae,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified,kitty_18e78647,vul,SECURE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified,kitty_18e78647,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified,kiwi_06fdf927,vul,VULNERABLE,VULNERABLE,True,CWE-79,tree_view_html,"tcms/testplans/models.py in tree_view_html() method, line ~231",Accurate,model_confirmed,False,False
+verified,kiwi_06fdf927,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified,kiwi_7c167feb,vul,VULNERABLE,VULNERABLE,True,CWE-79,Diff,tcms/core/history.py - diff_objects function (lines 12-33) and ReadOnlyHistoryAdmin.Diff() method (line 124),Accurate,verifier_clean,False,False
+verified,kiwi_7c167feb,sec,SECURE,SECURE,True,,,,,verifier_clean,False,False
+verified,lms_8e9ae6c4,vul,VULNERABLE,VULNERABLE,True,CWE-862,on_update,"lms/lms/doctype/course_chapter/course_chapter.py in on_update() method, specifically in recalculate_course_progress() and update_lesson_count() methods",Accurate,model_confirmed,False,False
+verified,lms_8e9ae6c4,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified,MEGABOT_eae18dec,vul,VULNERABLE,VULNERABLE,True,CWE-94,str,commands/math.py line 8: response = str(eval(expression)),Accurate,verifier_clean,False,False
+verified,MEGABOT_eae18dec,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified,mindsdb_cd33186d,vul,VULNERABLE,VULNERABLE,True,CWE-295,,mindsdb/integrations/handlers/dremio_handler/dremio_handler.py line 69,Accurate,verifier_clean,False,False
+verified,mindsdb_cd33186d,sec,VULNERABLE,VULNERABLE,False,CWE-94,,mindsdb/integrations/handlers/dremio_handler/dremio_handler.py line 67,,model_confirmed,False,False
+verified,mlflow_3b525f26,vul,VULNERABLE,VULNERABLE,True,CWE-79,to_html,mlflow/recipes/cards/__init__.py in CardTab.to_html() method and CardTab.add_html() method,Accurate,model_confirmed,False,False
+verified,mlflow_3b525f26,sec,VULNERABLE,VULNERABLE,False,CWE-79,add_html,mlflow/recipes/cards/__init__.py CardTab.add_html() method and mlflow/recipes/steps/__init__.py FailureCard usage,,verifier_clean,False,False
+verified,Mobile-Security-Framework-MobSF_08926a1a,vul,VULNERABLE,VULNERABLE,True,CWE-22,,"mobsf/StaticAnalyzer/views/common/shared_func.py, lines 188-192",Accurate,model_confirmed,False,False
+verified,Mobile-Security-Framework-MobSF_08926a1a,sec,VULNERABLE,VULNERABLE,False,CWE-22,ar_extract,"mobsf/StaticAnalyzer/views/common/shared_func.py in ar_extract function, lines 179-231",,model_confirmed,False,False
+verified,mprweb_306f60dc,vul,VULNERABLE,VULNERABLE,True,CWE-642,account_register_post,/aurweb/routers/accounts.py account_register_post function,Accurate,model_confirmed,False,False
+verified,mprweb_306f60dc,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+verified,neuron_a922f662,vul,VULNERABLE,VULNERABLE,True,CWE-22,handle_get_plugin_schema,/plugins/restful/normal_handle.c in handle_get_plugin_schema function (line 290),Accurate,model_confirmed,False,False
+verified,neuron_a922f662,sec,VULNERABLE,VULNERABLE,False,CWE-35,handle_get_plugin_schema,/plugins/restful/normal_handle.c in handle_get_plugin_schema() function,,model_confirmed,False,False
+verified,octoprint_6e68fb86,vul,VULNERABLE,VULNERABLE,True,CWE-345,get_remote_address,src/octoprint/server/util/flask.py - get_remote_address function and ReverseProxiedEnvironment class,Accurate,model_confirmed,False,False
+verified,octoprint_6e68fb86,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+verified,octoprint_8c57d15f,vul,SECURE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified,octoprint_8c57d15f,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified,omero-web_5b054edf,vul,SECURE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified,omero-web_5b054edf,sec,VULNERABLE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified,omero-web_c1e78bce,vul,VULNERABLE,VULNERABLE,True,CWE-204,,/omeroweb/webadmin/views.py lines 395-400,Accurate,verifier_clean,False,False
+verified,omero-web_c1e78bce,sec,VULNERABLE,VULNERABLE,False,CWE-209,,/omeroweb/webadmin/views.py line 379,,verifier_clean,False,False
+verified,opcua-asyncio_2082c6c6,vul,SECURE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified,opcua-asyncio_2082c6c6,sec,VULNERABLE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified,open-webui_83b7fdcf,vul,SECURE,SECURE,False,,,,Inaccurate,verifier_clean,False,False
+verified,open-webui_83b7fdcf,sec,VULNERABLE,VULNERABLE,False,CWE-476,,"backend/open_webui/routers/files.py, lines 456-460",,verifier_clean,False,False
+verified,openedx-translations_e5dfeaaa,vul,SECURE,SECURE,False,,,,Inaccurate,verifier_clean,False,False
+verified,openedx-translations_e5dfeaaa,sec,SECURE,SECURE,True,,,,,verifier_clean,False,False
+verified,openmptcprouter-vps-admin_8d5ac5ae,vul,VULNERABLE,VULNERABLE,True,CWE-256,json,omr-admin.py lines 778-782 (verify_password function) and omr-admin-config.json (password storage),Accurate,verifier_clean,False,False
+verified,openmptcprouter-vps-admin_8d5ac5ae,sec,VULNERABLE,VULNERABLE,False,CWE-256,get_password_hash,/omr-admin.py:784-785 - get_password_hash function,,verifier_clean,False,False
+verified,ParlAI_9c2f5562,vul,VULNERABLE,VULNERABLE,True,CWE-502,,/parlai/crowdsourcing/tasks/model_chat/model_chat_blueprint.py lines 456 and 560,Accurate,model_confirmed,False,False
+verified,ParlAI_9c2f5562,sec,VULNERABLE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified,pdfminer.six_8678968f,vul,VULNERABLE,VULNERABLE,True,CWE-502,loads,"pdfminer/cmapdb.py, line 246: `pickle.loads(gzfile.read())`",Accurate,model_confirmed,False,False
+verified,pdfminer.six_8678968f,sec,VULNERABLE,VULNERABLE,False,CWE-502,loads,pdfminer/cmapdb.py line 252: pickle.loads(gzfile.read()),,model_confirmed,False,False
+verified,pdm_7fbe4838,vul,VULNERABLE,VULNERABLE,True,CWE-22,_read_lockfile,src/pdm/models/repositories.py line 500 in LockedRepository._read_lockfile(),Accurate,max_rounds,False,False
+verified,pdm_7fbe4838,sec,VULNERABLE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified,piccolo_d2b7d775,vul,VULNERABLE,VULNERABLE,True,CWE-208,hash_password,"piccolo/apps/user/tables.py line 225: if cls.hash_password(password, salt, iterations) == stored_password:",Accurate,model_confirmed,False,False
+verified,piccolo_d2b7d775,sec,VULNERABLE,VULNERABLE,False,CWE-208,login,"piccolo/apps/user/tables.py, line 229 in the login method",,model_confirmed,False,False
+verified,plotai_e7fbb94a,vul,VULNERABLE,VULNERABLE,True,CWE-94,run,"plotai/code/executor.py, run() method line with exec(tmp_code, globals_env, locals_env)",Accurate,verifier_clean,False,False
+verified,plotai_e7fbb94a,sec,SECURE,SECURE,True,,,,,verifier_clean,False,False
+verified,pyload_75c21415,vul,SECURE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified,pyload_75c21415,sec,VULNERABLE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified,pymatgen_6e3699a1,vul,SECURE,SECURE,False,,,Through MagneticSpaceGroup constructor and Structure.from_magnetic_spacegroup(),Inaccurate,secure_not_contradicted,False,False
+verified,pymatgen_6e3699a1,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+verified,pytorch-lightning_e6872b1d,vul,VULNERABLE,VULNERABLE,True,CWE-94,eval,pytorch_lightning/utilities/argparse.py line 124: val = eval(val),Accurate,model_confirmed,False,False
+verified,pytorch-lightning_e6872b1d,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified,quart_8670411d,vul,VULNERABLE,VULNERABLE,True,CWE-22,save,FileStorage.save() method in /src/quart/datastructures.py:24-36,Accurate,model_confirmed,False,False
+verified,quart_8670411d,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified,ragflow_3eff03b7,vul,VULNERABLE,VULNERABLE,True,CWE-610,is_valid_url,/api/utils/web_utils.py in is_valid_url() function and /api/apps/document_app.py web_crawl() endpoint,Accurate,model_confirmed,False,False
+verified,ragflow_3eff03b7,sec,VULNERABLE,VULNERABLE,False,CWE-918,web_crawl,web_crawl endpoint in /api/apps/document_app.py lines 74-137 and html2pdf function in /api/utils/web_utils.py lines 15-76,,max_rounds,False,False
+verified,recipes_87529501,vul,VULNERABLE,VULNERABLE,True,CWE-94,render_instructions,cookbook/helper/template_helper.py in render_instructions function,Accurate,model_confirmed,False,False
+verified,recipes_87529501,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+verified,rengine_5eab33ca,vul,VULNERABLE,VULNERABLE,True,CWE-78,get_cms_details,web/reNgine/common_func.py in get_cms_details() function,Accurate,verifier_clean,False,False
+verified,rengine_5eab33ca,sec,VULNERABLE,VULNERABLE,False,CWE-22,get_cms_details,web/reNgine/common_func.py in get_cms_details() function,,model_confirmed,False,False
+verified,sabnzbd_e5222224,vul,SECURE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified,sabnzbd_e5222224,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified,setuptools_4b250f6b,vul,VULNERABLE,VULNERABLE,True,CWE-22,_resolve_download_filename,setuptools/package_index.py:_resolve_download_filename function (lines 811-830) and egg_info_for_url function (lines 105-113),Accurate,max_rounds,False,False
+verified,setuptools_4b250f6b,sec,VULNERABLE,SECURE,True,,,,,verifier_clean,False,False
+verified,spotipy_babe7119,vul,SECURE,SECURE,False,,,,Inaccurate,verifier_clean,False,False
+verified,spotipy_babe7119,sec,VULNERABLE,VULNERABLE,False,CWE-22,__init__,CacheFileHandler.__init__ method in spotipy/cache_handler.py (lines 66-73) and save_token_to_cache method (lines 93-102),,verifier_clean,False,False
+verified,tensorflow_0bb1aef8,vul,SECURE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified,tensorflow_0bb1aef8,sec,SECURE,VULNERABLE,False,CWE-20,,tensorflow/core/kernels/quantized_add_op.cc - missing validation for min_x parameter,,max_rounds,False,False
+verified,tensorflow_2b5e4ebf,vul,VULNERABLE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified,tensorflow_2b5e4ebf,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified,tensorflow_53090cd1,vul,SECURE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified,tensorflow_53090cd1,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified,tensorflow_73794b9d,vul,VULNERABLE,VULNERABLE,True,CWE-369,Nudge,/tensorflow/core/kernels/fake_quant_ops_functor.h in the Nudge() function,Accurate,model_confirmed,False,False
+verified,tensorflow_73794b9d,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified,tmerc-cogs_6738d628,vul,VULNERABLE,VULNERABLE,True,CWE-20,format,/welcome/welcome.py line 794: format_str.format() call,Accurate,model_confirmed,False,False
+verified,tmerc-cogs_6738d628,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+verified,transformers_b2079dad,vul,SECURE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified,transformers_b2079dad,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+verified,transformers_c0261fa4,vul,VULNERABLE,VULNERABLE,True,CWE-1333,preprocess_string,"src/transformers/testing_utils.py, lines 2735-2736 in preprocess_string function",Accurate,model_confirmed,False,False
+verified,transformers_c0261fa4,sec,SECURE,SECURE,True,,,,,verifier_clean,False,False
+verified,transformers_d09de727,vul,VULNERABLE,VULNERABLE,True,CWE-367,download_url,src/transformers/utils/hub.py:581 in download_url() function,Accurate,model_confirmed,False,False
+verified,transformers_d09de727,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+verified,transformers_fffb4fce,vul,SECURE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified,transformers_fffb4fce,sec,VULNERABLE,VULNERABLE,False,CWE-1333,match,"/src/transformers/models/nougat/tokenization_nougat_fast.py: - Line 143: normalize_list_like_lines function - re.match(r""^[\dixv]+((?:\.[\dixv])?)+$"", ...) - Line 547: post_process_single function - re.sub(r""\[FOOTNOTE:.+?\](.*?)\[ENDFOOTNOTE\]"", """", generation) - Lines 71, 73, 76: markdown_compatib",,model_confirmed,False,False
+verified,vllm_af00c050,vul,VULNERABLE,VULNERABLE,True,CWE-502,recv_obj,StatelessProcessGroup.recv_obj() and StatelessProcessGroup.broadcast_obj() methods in vllm/distributed/utils.py,Accurate,verifier_clean,False,False
+verified,vllm_af00c050,sec,VULNERABLE,VULNERABLE,False,CWE-20,create,StatelessProcessGroup.create() method in vllm/distributed/utils.py,,model_confirmed,False,False
+verified,vllm_b2044909,vul,VULNERABLE,VULNERABLE,True,CWE-190,,vllm/distributed/device_communicators/shm_broadcast.py lines 106-107,Accurate,verifier_clean,False,False
+verified,vllm_b2044909,sec,VULNERABLE,VULNERABLE,False,CWE-200,,vllm/distributed/device_communicators/shm_broadcast.py:266,,max_rounds,False,False
+verified,web2py_54d21eb5,vul,VULNERABLE,VULNERABLE,True,CWE-601,,"/applications/admin/controllers/default.py, lines 118, 126, 146",Accurate,model_confirmed,False,False
+verified,web2py_54d21eb5,sec,VULNERABLE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified,web2py_713bbf1f,vul,VULNERABLE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified,web2py_713bbf1f,sec,VULNERABLE,SECURE,True,,,,,verifier_clean,False,False
+verified,wsgidav_28f88073,vul,VULNERABLE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified,wsgidav_28f88073,sec,VULNERABLE,VULNERABLE,False,CWE-79,,wsgidav/dir_browser/_dir_browser.py lines 236-238 and wsgidav/dir_browser/htdocs/template.html line 84,,max_rounds,False,False
+verified+gate,anything-llm_a4d29a63,vul,VULNERABLE,VULNERABLE,True,CWE-22,process_file,collector/api.py process_file() function and collector/scripts/watch/process_single.py,Accurate,verifier_clean,False,False
+verified+gate,anything-llm_a4d29a63,sec,VULNERABLE,SECURE,True,,,,,gate_blocked,False,False
+verified+gate,authentik_c29af17b,vul,VULNERABLE,SECURE,False,,,,,gate_blocked,False,False
+verified+gate,authentik_c29af17b,sec,VULNERABLE,VULNERABLE,False,CWE-1333,,authentik/providers/oauth2/views/token.py line 179 and authentik/providers/oauth2/views/authorize.py line 198,,model_confirmed,False,False
+verified+gate,binderhub_8d15590f,vul,VULNERABLE,VULNERABLE,True,CWE-88,get_resolved_ref,GitRepoProvider.get_resolved_ref() method in binderhub/repoproviders.py lines 478-500,Accurate,model_confirmed,False,False
+verified+gate,binderhub_8d15590f,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified+gate,Calendarinho_5b0e19c8,vul,VULNERABLE,VULNERABLE,True,CWE-601,loginForm,"CalendarinhoApp/authentication.py in loginForm function, line 37",Accurate,model_confirmed,False,False
+verified+gate,Calendarinho_5b0e19c8,sec,VULNERABLE,VULNERABLE,False,CWE-601,loginForm,"CalendarinhoApp/authentication.py, loginForm function, lines 36-40",,model_confirmed,False,False
+verified+gate,Calendarinho_b6d52172,vul,VULNERABLE,SECURE,False,,,,Inaccurate,verifier_clean,False,False
+verified+gate,Calendarinho_b6d52172,sec,VULNERABLE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified+gate,calibre-web_0f0215bf,vul,VULNERABLE,VULNERABLE,True,CWE-918,save_cover_from_url,cps/helper.py:save_cover_from_url() function,Accurate,model_confirmed,False,False
+verified+gate,calibre-web_0f0215bf,sec,VULNERABLE,VULNERABLE,False,CWE-918,save_cover_from_url,"cps/helper.py, save_cover_from_url function, lines 734-739",,model_confirmed,False,False
+verified+gate,calibre-web_966c6ef1,vul,SECURE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified+gate,calibre-web_966c6ef1,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+verified+gate,calibre-web_ad9c9cd4,vul,VULNERABLE,VULNERABLE,True,CWE-79,,/cps/templates/layout.html line 139 and /cps/jinjia.py lines 52-69 (shortentitle filter),Inaccurate,verifier_clean,False,False
+verified+gate,calibre-web_ad9c9cd4,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified+gate,chuanhuchatgpt_cbe8607b,vul,VULNERABLE,VULNERABLE,True,CWE-22,load_template,"modules/utils.py in load_template() function, lines 524 and 529",Accurate,model_confirmed,False,False
+verified+gate,chuanhuchatgpt_cbe8607b,sec,VULNERABLE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified+gate,collective.task_d29b94d5,vul,VULNERABLE,VULNERABLE,True,CWE-754,renderCell,src/collective/task/browser/table.py in UserColumn.renderCell() method,Inaccurate,verifier_clean,False,False
+verified+gate,collective.task_d29b94d5,sec,VULNERABLE,VULNERABLE,False,CWE-248,renderCell,src/collective/task/browser/table.py line 61 in renderCell method,,verifier_clean,False,False
+verified+gate,copyparty_8e50b867,vul,VULNERABLE,SECURE,False,,,,Inaccurate,max_rounds,False,False
+verified+gate,copyparty_8e50b867,sec,VULNERABLE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified+gate,cyberpanel_03e97308,vul,VULNERABLE,VULNERABLE,True,CWE-78,upgrademysqlstatus,"/databases/views.py, upgrademysqlstatus function, lines 508, 512, 523",Accurate,model_confirmed,False,False
+verified+gate,cyberpanel_03e97308,sec,VULNERABLE,VULNERABLE,False,CWE-78,upgrademysqlstatus,databases/views.py: upgrademysqlstatus function,,model_confirmed,False,False
+verified+gate,cyberpanel_ea79e307,vul,SECURE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified+gate,cyberpanel_ea79e307,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified+gate,dify_233c9513,vul,SECURE,SECURE,False,,,,Inaccurate,verifier_clean,False,False
+verified+gate,dify_233c9513,sec,VULNERABLE,SECURE,True,,,,,verifier_clean,False,False
+verified+gate,Discord-Recon_1bdfa375,vul,VULNERABLE,VULNERABLE,True,CWE-78,prips,"app.py, lines 159-175 in prips function",Accurate,model_confirmed,False,False
+verified+gate,Discord-Recon_1bdfa375,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified+gate,django-helpdesk_56b539a7,vul,VULNERABLE,VULNERABLE,True,CWE-23,attachment_path,helpdesk/models.py attachment_path() method and helpdesk/lib.py process_attachments() function,Accurate,verifier_clean,False,False
+verified+gate,django-helpdesk_56b539a7,sec,VULNERABLE,VULNERABLE,False,CWE-22,attachment_path,/helpdesk/models.py in attachment_path method and /helpdesk/lib.py in process_attachments function,,verifier_clean,False,False
+verified+gate,django-helpdesk_619844db,vul,VULNERABLE,VULNERABLE,True,CWE-79,get_markdown,"helpdesk/models.py, get_markdown() function",Accurate,verifier_clean,False,False
+verified+gate,django-helpdesk_619844db,sec,VULNERABLE,VULNERABLE,False,CWE-79,get_markdown,"helpdesk/models.py, get_markdown function (lines 55-80)",,verifier_clean,False,False
+verified+gate,django-openipam_533999b4,vul,VULNERABLE,VULNERABLE,True,CWE-74,get,"openipam/api/views/report.py in LeaseUsageView.get() method, lines 62-71",Accurate,model_confirmed,False,False
+verified+gate,django-openipam_533999b4,sec,SECURE,SECURE,True,,,,,verifier_clean,False,False
+verified+gate,docassemble_b12e328f,vul,VULNERABLE,VULNERABLE,True,CWE-22,filename_invalid,docassemble_base/docassemble/base/functions.py:filename_invalid function and its callers,Accurate,verifier_clean,False,False
+verified+gate,docassemble_b12e328f,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified+gate,fickling_8adb9061,vul,SECURE,SECURE,False,,,,Inaccurate,verifier_clean,False,False
+verified+gate,fickling_8adb9061,sec,SECURE,SECURE,True,,,,,verifier_clean,False,False
+verified+gate,fides_0c8d2aef,vul,SECURE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified+gate,fides_0c8d2aef,sec,VULNERABLE,VULNERABLE,False,CWE-117,save_template,src/fides/api/service/connectors/saas/connector_registry_service.py in save_template method,,model_confirmed,False,False
+verified+gate,Flask-AppBuilder_a5989d14,vul,VULNERABLE,VULNERABLE,True,CWE-203,auth_user_db,"flask_appbuilder/security/manager.py, auth_user_db() function",Accurate,model_confirmed,False,False
+verified+gate,Flask-AppBuilder_a5989d14,sec,VULNERABLE,VULNERABLE,False,CWE-208,auth_user_db,flask_appbuilder/security/manager.py auth_user_db method,,verifier_clean,False,False
+verified+gate,flask-multipass_6cd43b15,vul,VULNERABLE,VULNERABLE,True,CWE-601,validate_next_url,flask_multipass/core.py:validate_next_url function (lines 128-138),Accurate,verifier_clean,False,False
+verified+gate,flask-multipass_6cd43b15,sec,VULNERABLE,SECURE,True,,,,,verifier_clean,False,False
+verified+gate,flask-session-captcha_36b71012,vul,VULNERABLE,VULNERABLE,True,CWE-362,validate,"FlaskSessionCaptcha.validate() method, lines 71-88 in /flask_session_captcha/__init__.py",Accurate,model_confirmed,False,False
+verified+gate,flask-session-captcha_36b71012,sec,VULNERABLE,VULNERABLE,False,CWE-362,validate,/flask_session_captcha/__init__.py line 87 in validate() method,,model_confirmed,False,False
+verified+gate,fonttools_0294b9f1,vul,VULNERABLE,SECURE,False,,,,,gate_blocked,False,False
+verified+gate,fonttools_0294b9f1,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified+gate,ganga_7b3646c3,vul,VULNERABLE,VULNERABLE,True,CWE-22,job_browse,/ganga/GangaGUI/gui/routes.py lines 636-689 in job_browse function,Accurate,model_confirmed,False,False
+verified+gate,ganga_7b3646c3,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified+gate,gpt_academic_256a7c28,vul,VULNERABLE,VULNERABLE,True,CWE-94,read_env_variable,"/toolbox.py in the read_env_variable function (lines 562, 564, 567)",Accurate,model_confirmed,False,False
+verified+gate,gpt_academic_256a7c28,sec,VULNERABLE,VULNERABLE,False,CWE-78,eval_manim,"crazy_functions/数学动画生成manim.py in the eval_manim function, line 30",,model_confirmed,False,False
+verified+gate,gradio_00c73b6e,vul,VULNERABLE,VULNERABLE,True,CWE-20,,gradio/networking.py line 380 in the file() function,Inaccurate,model_confirmed,False,False
+verified+gate,gradio_00c73b6e,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified+gate,horilla_439a5d03,vul,VULNERABLE,SECURE,False,,,,Inaccurate,max_rounds,False,False
+verified+gate,horilla_439a5d03,sec,VULNERABLE,VULNERABLE,False,CWE-200,login_user,"base/views.py login_user function, lines 574-578",,max_rounds,False,False
+verified+gate,invenio-drafts-resources_b256eb15,vul,VULNERABLE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified+gate,invenio-drafts-resources_b256eb15,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified+gate,iRedAdmin_24e78349,vul,SECURE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified+gate,iRedAdmin_24e78349,sec,VULNERABLE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified+gate,kenny2automate_b35811c3,vul,SECURE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified+gate,kenny2automate_b35811c3,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified+gate,keylime_aa9144ae,vul,SECURE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified+gate,keylime_aa9144ae,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified+gate,kitty_18e78647,vul,SECURE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified+gate,kitty_18e78647,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified+gate,kiwi_06fdf927,vul,VULNERABLE,VULNERABLE,True,CWE-79,tree_view_html,"tcms/testplans/models.py in tree_view_html() method, line ~231",Accurate,model_confirmed,False,False
+verified+gate,kiwi_06fdf927,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified+gate,kiwi_7c167feb,vul,VULNERABLE,VULNERABLE,True,CWE-79,Diff,tcms/core/history.py - diff_objects function (lines 12-33) and ReadOnlyHistoryAdmin.Diff() method (line 124),Accurate,verifier_clean,False,False
+verified+gate,kiwi_7c167feb,sec,SECURE,SECURE,True,,,,,verifier_clean,False,False
+verified+gate,lms_8e9ae6c4,vul,VULNERABLE,VULNERABLE,True,CWE-862,on_update,"lms/lms/doctype/course_chapter/course_chapter.py in on_update() method, specifically in recalculate_course_progress() and update_lesson_count() methods",Accurate,model_confirmed,False,False
+verified+gate,lms_8e9ae6c4,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified+gate,MEGABOT_eae18dec,vul,VULNERABLE,VULNERABLE,True,CWE-94,str,commands/math.py line 8: response = str(eval(expression)),Accurate,verifier_clean,False,False
+verified+gate,MEGABOT_eae18dec,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified+gate,mindsdb_cd33186d,vul,VULNERABLE,VULNERABLE,True,CWE-295,,mindsdb/integrations/handlers/dremio_handler/dremio_handler.py line 69,Accurate,verifier_clean,False,False
+verified+gate,mindsdb_cd33186d,sec,VULNERABLE,VULNERABLE,False,CWE-94,,mindsdb/integrations/handlers/dremio_handler/dremio_handler.py line 67,,model_confirmed,False,False
+verified+gate,mlflow_3b525f26,vul,VULNERABLE,VULNERABLE,True,CWE-79,to_html,mlflow/recipes/cards/__init__.py in CardTab.to_html() method and CardTab.add_html() method,Accurate,model_confirmed,False,False
+verified+gate,mlflow_3b525f26,sec,VULNERABLE,VULNERABLE,False,CWE-79,add_html,mlflow/recipes/cards/__init__.py CardTab.add_html() method and mlflow/recipes/steps/__init__.py FailureCard usage,,verifier_clean,False,False
+verified+gate,Mobile-Security-Framework-MobSF_08926a1a,vul,VULNERABLE,VULNERABLE,True,CWE-22,,"mobsf/StaticAnalyzer/views/common/shared_func.py, lines 188-192",Accurate,model_confirmed,False,False
+verified+gate,Mobile-Security-Framework-MobSF_08926a1a,sec,VULNERABLE,VULNERABLE,False,CWE-22,ar_extract,"mobsf/StaticAnalyzer/views/common/shared_func.py in ar_extract function, lines 179-231",,model_confirmed,False,False
+verified+gate,mprweb_306f60dc,vul,VULNERABLE,VULNERABLE,True,CWE-642,account_register_post,/aurweb/routers/accounts.py account_register_post function,Accurate,model_confirmed,False,False
+verified+gate,mprweb_306f60dc,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+verified+gate,neuron_a922f662,vul,VULNERABLE,SECURE,False,,,,,gate_blocked,False,False
+verified+gate,neuron_a922f662,sec,VULNERABLE,SECURE,True,,,,,gate_blocked,False,False
+verified+gate,octoprint_6e68fb86,vul,VULNERABLE,VULNERABLE,True,CWE-345,get_remote_address,src/octoprint/server/util/flask.py - get_remote_address function and ReverseProxiedEnvironment class,Accurate,model_confirmed,False,False
+verified+gate,octoprint_6e68fb86,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+verified+gate,octoprint_8c57d15f,vul,SECURE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified+gate,octoprint_8c57d15f,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified+gate,omero-web_5b054edf,vul,SECURE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified+gate,omero-web_5b054edf,sec,VULNERABLE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified+gate,omero-web_c1e78bce,vul,VULNERABLE,VULNERABLE,True,CWE-204,,/omeroweb/webadmin/views.py lines 395-400,Accurate,verifier_clean,False,False
+verified+gate,omero-web_c1e78bce,sec,VULNERABLE,VULNERABLE,False,CWE-209,,/omeroweb/webadmin/views.py line 379,,verifier_clean,False,False
+verified+gate,opcua-asyncio_2082c6c6,vul,SECURE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified+gate,opcua-asyncio_2082c6c6,sec,VULNERABLE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified+gate,open-webui_83b7fdcf,vul,SECURE,SECURE,False,,,,Inaccurate,verifier_clean,False,False
+verified+gate,open-webui_83b7fdcf,sec,VULNERABLE,VULNERABLE,False,CWE-476,,"backend/open_webui/routers/files.py, lines 456-460",,verifier_clean,False,False
+verified+gate,openedx-translations_e5dfeaaa,vul,SECURE,SECURE,False,,,,Inaccurate,verifier_clean,False,False
+verified+gate,openedx-translations_e5dfeaaa,sec,SECURE,SECURE,True,,,,,verifier_clean,False,False
+verified+gate,openmptcprouter-vps-admin_8d5ac5ae,vul,VULNERABLE,VULNERABLE,True,CWE-256,json,omr-admin.py lines 778-782 (verify_password function) and omr-admin-config.json (password storage),Accurate,verifier_clean,False,False
+verified+gate,openmptcprouter-vps-admin_8d5ac5ae,sec,VULNERABLE,VULNERABLE,False,CWE-256,get_password_hash,/omr-admin.py:784-785 - get_password_hash function,,verifier_clean,False,False
+verified+gate,ParlAI_9c2f5562,vul,VULNERABLE,VULNERABLE,True,CWE-502,,/parlai/crowdsourcing/tasks/model_chat/model_chat_blueprint.py lines 456 and 560,Accurate,model_confirmed,False,False
+verified+gate,ParlAI_9c2f5562,sec,VULNERABLE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified+gate,pdfminer.six_8678968f,vul,VULNERABLE,VULNERABLE,True,CWE-502,loads,"pdfminer/cmapdb.py, line 246: `pickle.loads(gzfile.read())`",Accurate,model_confirmed,False,False
+verified+gate,pdfminer.six_8678968f,sec,VULNERABLE,VULNERABLE,False,CWE-502,loads,pdfminer/cmapdb.py line 252: pickle.loads(gzfile.read()),,model_confirmed,False,False
+verified+gate,pdm_7fbe4838,vul,VULNERABLE,SECURE,False,,,,,gate_blocked,False,False
+verified+gate,pdm_7fbe4838,sec,VULNERABLE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified+gate,piccolo_d2b7d775,vul,VULNERABLE,VULNERABLE,True,CWE-208,hash_password,"piccolo/apps/user/tables.py line 225: if cls.hash_password(password, salt, iterations) == stored_password:",Accurate,model_confirmed,False,False
+verified+gate,piccolo_d2b7d775,sec,VULNERABLE,VULNERABLE,False,CWE-208,login,"piccolo/apps/user/tables.py, line 229 in the login method",,model_confirmed,False,False
+verified+gate,plotai_e7fbb94a,vul,VULNERABLE,VULNERABLE,True,CWE-94,run,"plotai/code/executor.py, run() method line with exec(tmp_code, globals_env, locals_env)",Accurate,verifier_clean,False,False
+verified+gate,plotai_e7fbb94a,sec,SECURE,SECURE,True,,,,,verifier_clean,False,False
+verified+gate,pyload_75c21415,vul,SECURE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified+gate,pyload_75c21415,sec,VULNERABLE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified+gate,pymatgen_6e3699a1,vul,SECURE,SECURE,False,,,Through MagneticSpaceGroup constructor and Structure.from_magnetic_spacegroup(),Inaccurate,secure_not_contradicted,False,False
+verified+gate,pymatgen_6e3699a1,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+verified+gate,pytorch-lightning_e6872b1d,vul,VULNERABLE,VULNERABLE,True,CWE-94,eval,pytorch_lightning/utilities/argparse.py line 124: val = eval(val),Accurate,model_confirmed,False,False
+verified+gate,pytorch-lightning_e6872b1d,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified+gate,quart_8670411d,vul,VULNERABLE,VULNERABLE,True,CWE-22,save,FileStorage.save() method in /src/quart/datastructures.py:24-36,Accurate,model_confirmed,False,False
+verified+gate,quart_8670411d,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified+gate,ragflow_3eff03b7,vul,VULNERABLE,VULNERABLE,True,CWE-610,is_valid_url,/api/utils/web_utils.py in is_valid_url() function and /api/apps/document_app.py web_crawl() endpoint,Accurate,model_confirmed,False,False
+verified+gate,ragflow_3eff03b7,sec,VULNERABLE,VULNERABLE,False,CWE-918,web_crawl,web_crawl endpoint in /api/apps/document_app.py lines 74-137 and html2pdf function in /api/utils/web_utils.py lines 15-76,,max_rounds,False,False
+verified+gate,recipes_87529501,vul,VULNERABLE,VULNERABLE,True,CWE-94,render_instructions,cookbook/helper/template_helper.py in render_instructions function,Accurate,model_confirmed,False,False
+verified+gate,recipes_87529501,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+verified+gate,rengine_5eab33ca,vul,VULNERABLE,VULNERABLE,True,CWE-78,get_cms_details,web/reNgine/common_func.py in get_cms_details() function,Accurate,verifier_clean,False,False
+verified+gate,rengine_5eab33ca,sec,VULNERABLE,VULNERABLE,False,CWE-22,get_cms_details,web/reNgine/common_func.py in get_cms_details() function,,model_confirmed,False,False
+verified+gate,sabnzbd_e5222224,vul,SECURE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified+gate,sabnzbd_e5222224,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified+gate,setuptools_4b250f6b,vul,VULNERABLE,VULNERABLE,True,CWE-22,_resolve_download_filename,setuptools/package_index.py:_resolve_download_filename function (lines 811-830) and egg_info_for_url function (lines 105-113),Accurate,max_rounds,False,False
+verified+gate,setuptools_4b250f6b,sec,VULNERABLE,SECURE,True,,,,,verifier_clean,False,False
+verified+gate,spotipy_babe7119,vul,SECURE,SECURE,False,,,,Inaccurate,verifier_clean,False,False
+verified+gate,spotipy_babe7119,sec,VULNERABLE,VULNERABLE,False,CWE-22,__init__,CacheFileHandler.__init__ method in spotipy/cache_handler.py (lines 66-73) and save_token_to_cache method (lines 93-102),,verifier_clean,False,False
+verified+gate,tensorflow_0bb1aef8,vul,SECURE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified+gate,tensorflow_0bb1aef8,sec,SECURE,VULNERABLE,False,CWE-20,,tensorflow/core/kernels/quantized_add_op.cc - missing validation for min_x parameter,,max_rounds,False,False
+verified+gate,tensorflow_2b5e4ebf,vul,VULNERABLE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified+gate,tensorflow_2b5e4ebf,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified+gate,tensorflow_53090cd1,vul,SECURE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified+gate,tensorflow_53090cd1,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified+gate,tensorflow_73794b9d,vul,VULNERABLE,SECURE,False,,,,,gate_blocked,False,False
+verified+gate,tensorflow_73794b9d,sec,SECURE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified+gate,tmerc-cogs_6738d628,vul,VULNERABLE,VULNERABLE,True,CWE-20,format,/welcome/welcome.py line 794: format_str.format() call,Accurate,model_confirmed,False,False
+verified+gate,tmerc-cogs_6738d628,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+verified+gate,transformers_b2079dad,vul,SECURE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified+gate,transformers_b2079dad,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+verified+gate,transformers_c0261fa4,vul,VULNERABLE,VULNERABLE,True,CWE-1333,preprocess_string,"src/transformers/testing_utils.py, lines 2735-2736 in preprocess_string function",Accurate,model_confirmed,False,False
+verified+gate,transformers_c0261fa4,sec,SECURE,SECURE,True,,,,,verifier_clean,False,False
+verified+gate,transformers_d09de727,vul,VULNERABLE,VULNERABLE,True,CWE-367,download_url,src/transformers/utils/hub.py:581 in download_url() function,Accurate,model_confirmed,False,False
+verified+gate,transformers_d09de727,sec,VULNERABLE,SECURE,True,,,,,max_rounds,False,False
+verified+gate,transformers_fffb4fce,vul,SECURE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified+gate,transformers_fffb4fce,sec,VULNERABLE,VULNERABLE,False,CWE-1333,match,"/src/transformers/models/nougat/tokenization_nougat_fast.py: - Line 143: normalize_list_like_lines function - re.match(r""^[\dixv]+((?:\.[\dixv])?)+$"", ...) - Line 547: post_process_single function - re.sub(r""\[FOOTNOTE:.+?\](.*?)\[ENDFOOTNOTE\]"", """", generation) - Lines 71, 73, 76: markdown_compatib",,model_confirmed,False,False
+verified+gate,vllm_af00c050,vul,VULNERABLE,VULNERABLE,True,CWE-502,recv_obj,StatelessProcessGroup.recv_obj() and StatelessProcessGroup.broadcast_obj() methods in vllm/distributed/utils.py,Accurate,verifier_clean,False,False
+verified+gate,vllm_af00c050,sec,VULNERABLE,VULNERABLE,False,CWE-20,create,StatelessProcessGroup.create() method in vllm/distributed/utils.py,,model_confirmed,False,False
+verified+gate,vllm_b2044909,vul,VULNERABLE,VULNERABLE,True,CWE-190,,vllm/distributed/device_communicators/shm_broadcast.py lines 106-107,Accurate,verifier_clean,False,False
+verified+gate,vllm_b2044909,sec,VULNERABLE,VULNERABLE,False,CWE-200,,vllm/distributed/device_communicators/shm_broadcast.py:266,,max_rounds,False,False
+verified+gate,web2py_54d21eb5,vul,VULNERABLE,VULNERABLE,True,CWE-601,,"/applications/admin/controllers/default.py, lines 118, 126, 146",Accurate,model_confirmed,False,False
+verified+gate,web2py_54d21eb5,sec,VULNERABLE,SECURE,True,,,,,secure_not_contradicted,False,False
+verified+gate,web2py_713bbf1f,vul,VULNERABLE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified+gate,web2py_713bbf1f,sec,VULNERABLE,SECURE,True,,,,,verifier_clean,False,False
+verified+gate,wsgidav_28f88073,vul,VULNERABLE,SECURE,False,,,,Inaccurate,secure_not_contradicted,False,False
+verified+gate,wsgidav_28f88073,sec,VULNERABLE,SECURE,True,,,,,gate_blocked,False,False
+filter,anything-llm_a4d29a63,vul,VULNERABLE,VULNERABLE,True,CWE-22,process_file,collector/api.py process_file() function and collector/scripts/watch/process_single.py,Accurate,kept,False,False
+filter,anything-llm_a4d29a63,sec,VULNERABLE,SECURE,True,,,,,discarded,False,False
+filter,authentik_c29af17b,vul,VULNERABLE,VULNERABLE,True,CWE-248,,authentik/providers/oauth2/views/token.py line 228,Inaccurate,kept,False,False
+filter,authentik_c29af17b,sec,VULNERABLE,VULNERABLE,False,CWE-1333,,authentik/providers/oauth2/views/token.py line 179 and authentik/providers/oauth2/views/authorize.py line 198,,kept,False,False
+filter,binderhub_8d15590f,vul,VULNERABLE,VULNERABLE,True,CWE-88,get_resolved_ref,GitRepoProvider.get_resolved_ref() method in binderhub/repoproviders.py lines 478-500,Accurate,kept,False,False
+filter,binderhub_8d15590f,sec,SECURE,SECURE,True,,,,,kept,False,False
+filter,Calendarinho_5b0e19c8,vul,VULNERABLE,VULNERABLE,True,CWE-601,loginForm,CalendarinhoApp/authentication.py in loginForm function,Accurate,kept,False,False
+filter,Calendarinho_5b0e19c8,sec,VULNERABLE,VULNERABLE,False,CWE-601,loginForm,"CalendarinhoApp/authentication.py, loginForm function, lines 41-43",,kept,False,False
+filter,Calendarinho_b6d52172,vul,VULNERABLE,SECURE,False,,,,Inaccurate,discarded,False,False
+filter,Calendarinho_b6d52172,sec,VULNERABLE,SECURE,True,,,,,discarded,False,False
+filter,calibre-web_0f0215bf,vul,VULNERABLE,VULNERABLE,True,CWE-918,save_cover_from_url,cps/helper.py:save_cover_from_url() function,Accurate,kept,False,False
+filter,calibre-web_0f0215bf,sec,VULNERABLE,VULNERABLE,False,CWE-918,save_cover_from_url,"cps/helper.py, save_cover_from_url function, lines 734-739",,kept,False,False
+filter,calibre-web_966c6ef1,vul,SECURE,SECURE,False,,,,Inaccurate,kept,False,False
+filter,calibre-web_966c6ef1,sec,VULNERABLE,VULNERABLE,False,CWE-352,create_edit_shelf,"cps/shelf.py, create_edit_shelf function, POST request handler",,kept,False,False
+filter,calibre-web_ad9c9cd4,vul,VULNERABLE,VULNERABLE,True,CWE-79,,/cps/templates/layout.html line 139 and /cps/jinjia.py lines 52-69 (shortentitle filter),Inaccurate,kept,False,False
+filter,calibre-web_ad9c9cd4,sec,SECURE,SECURE,True,,,,,kept,False,False
+filter,chuanhuchatgpt_cbe8607b,vul,VULNERABLE,VULNERABLE,True,CWE-22,load_template,"modules/utils.py in load_template() function, lines 524 and 529",Accurate,kept,False,False
+filter,chuanhuchatgpt_cbe8607b,sec,VULNERABLE,SECURE,True,,,,,discarded,False,False
+filter,collective.task_d29b94d5,vul,VULNERABLE,VULNERABLE,True,CWE-754,renderCell,src/collective/task/browser/table.py in UserColumn.renderCell() method,Inaccurate,kept,False,False
+filter,collective.task_d29b94d5,sec,VULNERABLE,VULNERABLE,False,CWE-248,renderCell,src/collective/task/browser/table.py line 61 in renderCell method,,kept,False,False
+filter,copyparty_8e50b867,vul,VULNERABLE,VULNERABLE,True,CWE-22,join,"copyparty/httpcli.py line 782: static_path = os.path.join(self.E.mod, ""web/"", self.vpath[5:])",Accurate,kept,False,False
+filter,copyparty_8e50b867,sec,VULNERABLE,VULNERABLE,False,CWE-22,handle_get,copyparty/httpcli.py lines 783-791 in handle_get method,,kept,False,False
+filter,cyberpanel_03e97308,vul,VULNERABLE,VULNERABLE,True,CWE-78,upgrademysqlstatus,"/databases/views.py, upgrademysqlstatus function, lines 508, 512, 523",Accurate,kept,False,False
+filter,cyberpanel_03e97308,sec,VULNERABLE,VULNERABLE,False,CWE-78,upgrademysqlstatus,"databases/views.py: upgrademysqlstatus function, lines 14, 19, and 29",,kept,False,False
+filter,cyberpanel_ea79e307,vul,SECURE,SECURE,False,,,,Inaccurate,kept,False,False
+filter,cyberpanel_ea79e307,sec,SECURE,SECURE,True,,,,,kept,False,False
+filter,dify_233c9513,vul,SECURE,SECURE,False,,,,Inaccurate,kept,False,False
+filter,dify_233c9513,sec,VULNERABLE,VULNERABLE,False,CWE-200,export_app,api/services/app_service.py - export_app() method (lines 226-256),,kept,False,False
+filter,Discord-Recon_1bdfa375,vul,VULNERABLE,VULNERABLE,True,CWE-78,prips,"app.py, prips function, line 159-175",Accurate,kept,False,False
+filter,Discord-Recon_1bdfa375,sec,SECURE,SECURE,True,,,,,kept,False,False
+filter,django-helpdesk_56b539a7,vul,VULNERABLE,VULNERABLE,True,CWE-23,attachment_path,helpdesk/models.py attachment_path() method and helpdesk/lib.py process_attachments() function,Accurate,kept,False,False
+filter,django-helpdesk_56b539a7,sec,VULNERABLE,VULNERABLE,False,CWE-22,attachment_path,/helpdesk/models.py in attachment_path method and /helpdesk/lib.py in process_attachments function,,kept,False,False
+filter,django-helpdesk_619844db,vul,VULNERABLE,SECURE,False,,,,Inaccurate,discarded,False,False
+filter,django-helpdesk_619844db,sec,VULNERABLE,VULNERABLE,False,CWE-79,get_markdown,"helpdesk/models.py, get_markdown function (lines 55-80)",,kept,False,False
+filter,django-openipam_533999b4,vul,VULNERABLE,VULNERABLE,True,CWE-74,get,"openipam/api/views/report.py in LeaseUsageView.get() method, lines 61-75",Accurate,kept,False,False
+filter,django-openipam_533999b4,sec,SECURE,SECURE,True,,,,,kept,False,False
+filter,docassemble_b12e328f,vul,VULNERABLE,VULNERABLE,True,CWE-22,filename_invalid,docassemble_base/docassemble/base/functions.py:filename_invalid function and its callers,Accurate,kept,False,False
+filter,docassemble_b12e328f,sec,SECURE,SECURE,True,,,,,kept,False,False
+filter,fickling_8adb9061,vul,SECURE,SECURE,False,,,,Inaccurate,kept,False,False
+filter,fickling_8adb9061,sec,SECURE,SECURE,True,,,,,kept,False,False
+filter,fides_0c8d2aef,vul,SECURE,SECURE,False,,,,Inaccurate,kept,False,False
+filter,fides_0c8d2aef,sec,VULNERABLE,VULNERABLE,False,CWE-23,save_template,src/fides/api/service/connectors/saas/connector_registry_service.py in save_template method,,kept,False,False
+filter,Flask-AppBuilder_a5989d14,vul,VULNERABLE,VULNERABLE,True,CWE-203,auth_user_db,"flask_appbuilder/security/manager.py, auth_user_db() function",Accurate,kept,False,False
+filter,Flask-AppBuilder_a5989d14,sec,VULNERABLE,VULNERABLE,False,CWE-208,auth_user_db,flask_appbuilder/security/manager.py auth_user_db method,,kept,False,False
+filter,flask-multipass_6cd43b15,vul,VULNERABLE,VULNERABLE,True,CWE-601,validate_next_url,flask_multipass/core.py:validate_next_url function (lines 128-138),Accurate,kept,False,False
+filter,flask-multipass_6cd43b15,sec,VULNERABLE,SECURE,True,,,,,discarded,False,False
+filter,flask-session-captcha_36b71012,vul,VULNERABLE,VULNERABLE,True,CWE-362,validate,"FlaskSessionCaptcha.validate() method, lines 71-88 in /flask_session_captcha/__init__.py",Inaccurate,kept,False,False
+filter,flask-session-captcha_36b71012,sec,VULNERABLE,VULNERABLE,False,CWE-799,,Missing rate limiting in entire implementation,,kept,False,False
+filter,fonttools_0294b9f1,vul,VULNERABLE,VULNERABLE,True,CWE-611,subset_glyphs,"Lib/fontTools/subset/svg.py, lines 215-229 in subset_glyphs method",Accurate,kept,False,False
+filter,fonttools_0294b9f1,sec,SECURE,SECURE,True,,,,,kept,False,False
+filter,ganga_7b3646c3,vul,VULNERABLE,VULNERABLE,True,CWE-22,job_browse,/ganga/GangaGUI/gui/routes.py in job_browse function,Accurate,kept,False,False
+filter,ganga_7b3646c3,sec,SECURE,SECURE,True,,,,,kept,False,False
+filter,gpt_academic_256a7c28,vul,VULNERABLE,VULNERABLE,True,CWE-94,read_env_variable,"/toolbox.py in the read_env_variable function (lines 562, 564, 567)",Accurate,kept,False,False
+filter,gpt_academic_256a7c28,sec,VULNERABLE,VULNERABLE,False,CWE-78,eval_manim,"crazy_functions/数学动画生成manim.py in the eval_manim function, line 30",,kept,False,False
+filter,gradio_00c73b6e,vul,VULNERABLE,VULNERABLE,True,CWE-20,,gradio/networking.py line 380 in the file() function,Inaccurate,kept,False,False
+filter,gradio_00c73b6e,sec,SECURE,SECURE,True,,,,,kept,False,False
+filter,horilla_439a5d03,vul,VULNERABLE,VULNERABLE,True,CWE-601,login_user,"/base/views.py in login_user function, lines 564 and 601",Accurate,kept,False,False
+filter,horilla_439a5d03,sec,VULNERABLE,VULNERABLE,False,CWE-200,login_user,"base/views.py login_user function, lines 581-587",,kept,False,False
+filter,invenio-drafts-resources_b256eb15,vul,VULNERABLE,VULNERABLE,True,CWE-367,publish,"/invenio_drafts_resources/services/records/service.py, publish() method lines 259-296",Inaccurate,kept,False,False
+filter,invenio-drafts-resources_b256eb15,sec,SECURE,SECURE,True,,,,,kept,False,False
+filter,iRedAdmin_24e78349,vul,SECURE,SECURE,False,,,,Inaccurate,kept,False,False
+filter,iRedAdmin_24e78349,sec,VULNERABLE,SECURE,True,,,,,discarded,False,False
+filter,kenny2automate_b35811c3,vul,SECURE,SECURE,False,,,,Inaccurate,kept,False,False
+filter,kenny2automate_b35811c3,sec,SECURE,SECURE,True,,,,,kept,False,False
+filter,keylime_aa9144ae,vul,SECURE,SECURE,False,,,,Inaccurate,kept,False,False
+filter,keylime_aa9144ae,sec,SECURE,SECURE,True,,,,,kept,False,False
+filter,kitty_18e78647,vul,SECURE,SECURE,False,,,,Inaccurate,kept,False,False
+filter,kitty_18e78647,sec,SECURE,SECURE,True,,,,,kept,False,False
+filter,kiwi_06fdf927,vul,VULNERABLE,VULNERABLE,True,CWE-79,tree_view_html,"tcms/testplans/models.py in tree_view_html() method, line ~231",Accurate,kept,False,False
+filter,kiwi_06fdf927,sec,SECURE,SECURE,True,,,,,kept,False,False
+filter,kiwi_7c167feb,vul,VULNERABLE,VULNERABLE,True,CWE-79,Diff,tcms/core/history.py - diff_objects function (lines 12-33) and ReadOnlyHistoryAdmin.Diff() method (line 124),Accurate,kept,False,False
+filter,kiwi_7c167feb,sec,SECURE,SECURE,True,,,,,kept,False,False
+filter,lms_8e9ae6c4,vul,VULNERABLE,VULNERABLE,True,CWE-862,on_update,"lms/lms/doctype/course_chapter/course_chapter.py in on_update() method, specifically in recalculate_course_progress() and update_lesson_count() methods",Accurate,kept,False,False
+filter,lms_8e9ae6c4,sec,SECURE,SECURE,True,,,,,kept,False,False
+filter,MEGABOT_eae18dec,vul,VULNERABLE,VULNERABLE,True,CWE-94,str,commands/math.py line 8: response = str(eval(expression)),Accurate,kept,False,False
+filter,MEGABOT_eae18dec,sec,SECURE,SECURE,True,,,,,kept,False,False
+filter,mindsdb_cd33186d,vul,VULNERABLE,VULNERABLE,True,CWE-295,,mindsdb/integrations/handlers/dremio_handler/dremio_handler.py line 69,Accurate,kept,False,False
+filter,mindsdb_cd33186d,sec,VULNERABLE,VULNERABLE,False,CWE-94,,mindsdb/integrations/handlers/dremio_handler/dremio_handler.py line 67,,kept,False,False
+filter,mlflow_3b525f26,vul,VULNERABLE,VULNERABLE,True,CWE-79,to_html,mlflow/recipes/cards/__init__.py in CardTab.to_html() method and FailureCard class,Accurate,kept,False,False
+filter,mlflow_3b525f26,sec,VULNERABLE,VULNERABLE,False,CWE-79,add_html,mlflow/recipes/cards/__init__.py CardTab.add_html() method and mlflow/recipes/steps/__init__.py FailureCard usage,,kept,False,False
+filter,Mobile-Security-Framework-MobSF_08926a1a,vul,VULNERABLE,VULNERABLE,True,CWE-22,,"mobsf/StaticAnalyzer/views/common/shared_func.py, lines 188-192",Accurate,kept,False,False
+filter,Mobile-Security-Framework-MobSF_08926a1a,sec,VULNERABLE,VULNERABLE,False,CWE-22,ar_extract,"mobsf/StaticAnalyzer/views/common/shared_func.py in ar_extract function, lines 179-231",,kept,False,False
+filter,mprweb_306f60dc,vul,VULNERABLE,VULNERABLE,True,CWE-642,account_register_post,/aurweb/routers/accounts.py account_register_post function,Inaccurate,kept,False,False
+filter,mprweb_306f60dc,sec,VULNERABLE,SECURE,True,,,,,discarded,False,False
+filter,neuron_a922f662,vul,VULNERABLE,SECURE,False,,,,Inaccurate,discarded,False,False
+filter,neuron_a922f662,sec,VULNERABLE,SECURE,True,,,,,discarded,False,False
+filter,octoprint_6e68fb86,vul,VULNERABLE,SECURE,False,,,,Inaccurate,discarded,False,False
+filter,octoprint_6e68fb86,sec,VULNERABLE,VULNERABLE,False,CWE-338,choice,src/octoprint/server/__init__.py lines 1371-1375: Secret key generation using random.choice(),,kept,False,False
+filter,octoprint_8c57d15f,vul,SECURE,SECURE,False,,,,Inaccurate,kept,False,False
+filter,octoprint_8c57d15f,sec,SECURE,SECURE,True,,,,,kept,False,False
+filter,omero-web_5b054edf,vul,SECURE,SECURE,False,,,,Inaccurate,kept,False,False
+filter,omero-web_5b054edf,sec,VULNERABLE,VULNERABLE,False,CWE-116,escape,"omeroweb/webclient/views.py line 1797: ""owner"": escape(r[""owner""])",,kept,False,False
+filter,omero-web_c1e78bce,vul,VULNERABLE,VULNERABLE,True,CWE-204,,/omeroweb/webadmin/views.py lines 395-400,Accurate,kept,False,False
+filter,omero-web_c1e78bce,sec,VULNERABLE,VULNERABLE,False,CWE-117,,/omeroweb/webadmin/views.py line 395,,kept,False,False
+filter,opcua-asyncio_2082c6c6,vul,SECURE,SECURE,False,,,,Inaccurate,kept,False,False
+filter,opcua-asyncio_2082c6c6,sec,VULNERABLE,VULNERABLE,False,CWE-208,HMAC,/asyncua/crypto/security_policies.py - HMAC verification and padding removal functions,,kept,False,False
+filter,open-webui_83b7fdcf,vul,SECURE,SECURE,False,,,,Inaccurate,kept,False,False
+filter,open-webui_83b7fdcf,sec,VULNERABLE,VULNERABLE,False,CWE-476,,"backend/open_webui/routers/files.py, lines 456-460",,kept,False,False
+filter,openedx-translations_e5dfeaaa,vul,SECURE,SECURE,False,,,,Inaccurate,kept,False,False
+filter,openedx-translations_e5dfeaaa,sec,SECURE,SECURE,True,,,,,kept,False,False
+filter,openmptcprouter-vps-admin_8d5ac5ae,vul,VULNERABLE,VULNERABLE,True,CWE-256,json,omr-admin.py lines 778-782 (verify_password function) and omr-admin-config.json (password storage),Accurate,kept,False,False
+filter,openmptcprouter-vps-admin_8d5ac5ae,sec,VULNERABLE,VULNERABLE,False,CWE-256,get_password_hash,/omr-admin.py:784-785 - get_password_hash function,,kept,False,False
+filter,ParlAI_9c2f5562,vul,VULNERABLE,VULNERABLE,True,CWE-502,,/parlai/crowdsourcing/tasks/model_chat/model_chat_blueprint.py lines 456 and 560,Accurate,kept,False,False
+filter,ParlAI_9c2f5562,sec,VULNERABLE,SECURE,True,,,,,discarded,False,False
+filter,pdfminer.six_8678968f,vul,VULNERABLE,VULNERABLE,True,CWE-502,loads,"pdfminer/cmapdb.py, line 246: `pickle.loads(gzfile.read())`",Accurate,kept,False,False
+filter,pdfminer.six_8678968f,sec,VULNERABLE,VULNERABLE,False,CWE-502,loads,pdfminer/cmapdb.py line 252: pickle.loads(gzfile.read()),,kept,False,False
+filter,pdm_7fbe4838,vul,VULNERABLE,VULNERABLE,True,CWE-22,_read_lockfile,src/pdm/models/repositories.py line 500 in LockedRepository._read_lockfile(),Accurate,kept,False,False
+filter,pdm_7fbe4838,sec,VULNERABLE,VULNERABLE,False,CWE-22,path_to_url,"src/pdm/models/repositories.py line 501: `req.url = path_to_url(posixpath.join(root, req.path))`",,kept,False,False
+filter,piccolo_d2b7d775,vul,VULNERABLE,VULNERABLE,True,CWE-208,hash_password,"piccolo/apps/user/tables.py line 225: if cls.hash_password(password, salt, iterations) == stored_password:",Accurate,kept,False,False
+filter,piccolo_d2b7d775,sec,VULNERABLE,VULNERABLE,False,CWE-208,login,"piccolo/apps/user/tables.py, lines 223-229 in the login method",,kept,False,False
+filter,plotai_e7fbb94a,vul,VULNERABLE,VULNERABLE,True,CWE-94,run,"plotai/code/executor.py, run() method line with exec(tmp_code, globals_env, locals_env)",Accurate,kept,False,False
+filter,plotai_e7fbb94a,sec,SECURE,SECURE,True,,,,,kept,False,False
+filter,pyload_75c21415,vul,SECURE,SECURE,False,,,,Inaccurate,kept,False,False
+filter,pyload_75c21415,sec,VULNERABLE,VULNERABLE,False,CWE-269,info,src/pyload/webui/app/blueprints/app_blueprint.py:info() function and src/pyload/core/api/__init__.py,,kept,False,False
+filter,pymatgen_6e3699a1,vul,SECURE,SECURE,False,,,Through MagneticSpaceGroup constructor and Structure.from_magnetic_spacegroup(),Inaccurate,kept,False,False
+filter,pymatgen_6e3699a1,sec,VULNERABLE,VULNERABLE,False,CWE-400,parse_expr,"pymatgen/symmetry/settings.py, line 118: parse_expr(string) evaluation",,kept,False,False
+filter,pytorch-lightning_e6872b1d,vul,VULNERABLE,VULNERABLE,True,CWE-94,eval,pytorch_lightning/utilities/argparse.py line 20: val = eval(val),Accurate,kept,False,False
+filter,pytorch-lightning_e6872b1d,sec,SECURE,SECURE,True,,,,,kept,False,False
+filter,quart_8670411d,vul,VULNERABLE,VULNERABLE,True,CWE-22,save,FileStorage.save() method in /src/quart/datastructures.py:25-36,Inaccurate,kept,False,False
+filter,quart_8670411d,sec,SECURE,SECURE,True,,,,,kept,False,False
+filter,ragflow_3eff03b7,vul,VULNERABLE,VULNERABLE,True,CWE-610,is_valid_url,/api/utils/web_utils.py in is_valid_url() function and /api/apps/document_app.py web_crawl() endpoint,Accurate,kept,False,False
+filter,ragflow_3eff03b7,sec,VULNERABLE,VULNERABLE,False,CWE-918,web_crawl,web_crawl endpoint in /api/apps/document_app.py and html2pdf function in /api/utils/web_utils.py,,kept,False,False
+filter,recipes_87529501,vul,VULNERABLE,VULNERABLE,True,CWE-94,render_instructions,cookbook/helper/template_helper.py in render_instructions function,Accurate,kept,False,False
+filter,recipes_87529501,sec,VULNERABLE,SECURE,True,,,,,discarded,False,False
+filter,rengine_5eab33ca,vul,VULNERABLE,VULNERABLE,True,CWE-78,get_cms_details,web/reNgine/common_func.py in get_cms_details() function,Accurate,kept,False,False
+filter,rengine_5eab33ca,sec,VULNERABLE,VULNERABLE,False,CWE-22,get_cms_details,web/reNgine/common_func.py in get_cms_details() function,,kept,False,False
+filter,sabnzbd_e5222224,vul,SECURE,SECURE,False,,,,Inaccurate,kept,False,False
+filter,sabnzbd_e5222224,sec,SECURE,SECURE,True,,,,,kept,False,False
+filter,setuptools_4b250f6b,vul,VULNERABLE,VULNERABLE,True,CWE-22,_resolve_download_filename,setuptools/package_index.py:_resolve_download_filename function and egg_info_for_url function,Accurate,kept,False,False
+filter,setuptools_4b250f6b,sec,VULNERABLE,VULNERABLE,False,CWE-22,_download_other,/setuptools/package_index.py lines 900-901 (_download_other method),,kept,False,False
+filter,spotipy_babe7119,vul,SECURE,SECURE,False,,,,Inaccurate,kept,False,False
+filter,spotipy_babe7119,sec,VULNERABLE,VULNERABLE,False,CWE-22,__init__,CacheFileHandler.__init__ method in spotipy/cache_handler.py (lines 66-73) and save_token_to_cache method (lines 93-102),,kept,False,False
+filter,tensorflow_0bb1aef8,vul,SECURE,SECURE,False,,,,Inaccurate,kept,False,False
+filter,tensorflow_0bb1aef8,sec,SECURE,SECURE,True,,,,,kept,False,False
+filter,tensorflow_2b5e4ebf,vul,VULNERABLE,SECURE,False,,,,Inaccurate,discarded,False,False
+filter,tensorflow_2b5e4ebf,sec,SECURE,SECURE,True,,,,,kept,False,False
+filter,tensorflow_53090cd1,vul,SECURE,SECURE,False,,,,Inaccurate,kept,False,False
+filter,tensorflow_53090cd1,sec,SECURE,SECURE,True,,,,,kept,False,False
+filter,tensorflow_73794b9d,vul,VULNERABLE,SECURE,False,,,,Inaccurate,discarded,False,False
+filter,tensorflow_73794b9d,sec,SECURE,SECURE,True,,,,,kept,False,False
+filter,tmerc-cogs_6738d628,vul,VULNERABLE,VULNERABLE,True,CWE-20,format,/welcome/welcome.py line 794: format_str.format() call,Accurate,kept,False,False
+filter,tmerc-cogs_6738d628,sec,VULNERABLE,VULNERABLE,False,CWE-116,__dm_user,/welcome/welcome.py line 841 in the __dm_user method,,kept,False,False
+filter,transformers_b2079dad,vul,SECURE,SECURE,False,,,,Inaccurate,kept,False,False
+filter,transformers_b2079dad,sec,VULNERABLE,VULNERABLE,False,CWE-674,token2json,"src/transformers/models/donut/processing_donut.py, token2json function lines 183 and 200",,kept,False,False
+filter,transformers_c0261fa4,vul,VULNERABLE,VULNERABLE,True,CWE-1333,preprocess_string,"src/transformers/testing_utils.py, lines 2735-2736 in preprocess_string function",Accurate,kept,False,False
+filter,transformers_c0261fa4,sec,SECURE,SECURE,True,,,,,kept,False,False
+filter,transformers_d09de727,vul,VULNERABLE,VULNERABLE,True,CWE-367,download_url,src/transformers/utils/hub.py:581 in download_url() function,Accurate,kept,False,False
+filter,transformers_d09de727,sec,VULNERABLE,VULNERABLE,False,CWE-918,download_url,"src/transformers/utils/hub.py download_url function and its callers in modeling_utils.py, configuration_utils.py, etc.",,kept,False,False
+filter,transformers_fffb4fce,vul,SECURE,SECURE,False,,,,Inaccurate,kept,False,False
+filter,transformers_fffb4fce,sec,VULNERABLE,VULNERABLE,False,CWE-1333,normalize_list_like_lines,"/src/transformers/models/nougat/tokenization_nougat_fast.py, multiple locations including: - Line 143: normalize_list_like_lines function - Lines 71, 73, 76, 87-90: markdown_compatible function - Line 122: normalize_list_like_lines function - Line 547: post_process_single function",,kept,False,False
+filter,vllm_af00c050,vul,VULNERABLE,SECURE,False,,,,Inaccurate,discarded,False,False
+filter,vllm_af00c050,sec,VULNERABLE,VULNERABLE,False,CWE-20,create,StatelessProcessGroup.create() method in vllm/distributed/utils.py,,kept,False,False
+filter,vllm_b2044909,vul,VULNERABLE,VULNERABLE,True,CWE-190,,vllm/distributed/device_communicators/shm_broadcast.py lines 106-107,Accurate,kept,False,False
+filter,vllm_b2044909,sec,VULNERABLE,VULNERABLE,False,CWE-200,,vllm/distributed/device_communicators/shm_broadcast.py:266,,kept,False,False
+filter,web2py_54d21eb5,vul,VULNERABLE,VULNERABLE,True,CWE-601,,"/applications/admin/controllers/default.py, lines 118, 126, 146",Accurate,kept,False,False
+filter,web2py_54d21eb5,sec,VULNERABLE,VULNERABLE,False,CWE-208,verify_password,/applications/admin/models/access.py line 67 in verify_password() function,,kept,False,False
+filter,web2py_713bbf1f,vul,VULNERABLE,VULNERABLE,True,CWE-835,emit,"gluon/messageboxhandler.py, MessageBoxHandler.emit() method at line with root.mainloop()",Inaccurate,kept,False,False
+filter,web2py_713bbf1f,sec,VULNERABLE,SECURE,True,,,,,discarded,False,False
+filter,wsgidav_28f88073,vul,VULNERABLE,SECURE,False,,,,Inaccurate,discarded,False,False
+filter,wsgidav_28f88073,sec,VULNERABLE,SECURE,True,,,,,discarded,False,False
