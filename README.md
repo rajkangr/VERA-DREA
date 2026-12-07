@@ -114,9 +114,9 @@ Free options we checked (Nov 24, from Shayan's suggestions):
   text). For the follow-up setups it reads the last round, and it goes easier on it:
   `self_refine` gets no new evidence yet scores 0 lucky, and in all 7 pairs where it rated
   DREA Inaccurate and `verified` Accurate, `verified` kept the same CWE and function.
-  Hand-check so far (Saksham's and Tamanna's 15 of the 30 cases): 4 right, 10 lucky,
-  1 unsure. The strict check agrees on 13 of the 14 decided cases, the judge on only 7 (it
-  called 7 of the 10 lucky answers Accurate). Raj's and Renan's 15 are still to come.
+  Hand-check (all 30 cases, done Mon Dec 7): 14 right, 13 lucky, 3 unsure. The strict
+  check agrees on 24 of the 27 decided cases, the judge on only 17 (it called 10 of the 13
+  lucky answers Accurate).
 - **Final TA check-in (graded): Mon Dec 7, 12:20-12:40.** All four of us attend. Shayan asked
   for the working system, concrete results and a plan to wrap up; there is no demo. Saksham
   presents from a script that he shares in Discord by Sun Dec 6.
@@ -277,9 +277,10 @@ OpenRouter account, and writes one report section.
 - [x] **Fri Dec 4 (covered by Saksham on Sun Dec 6):** the results tables and figures
       (steps 1-7 and 9 of "Final analysis"), committed in `code/results`, and her 7
       hand-check cases drafted.
-- [ ] **Report section "Results"** (main table, fixed/broken/new FP, McNemar tests, cost
-      table, figures): Saksham put a first draft in TeXlyre on Sun Dec 6 (link in
-      Discord); Tamanna takes it over from there.
+- [x] **Report section "Results":** moved to Saksham (first draft in TeXlyre on Sun
+      Dec 6, link in Discord).
+- [ ] **Wed Dec 9:** check every number in the Results draft against
+      `code/results/summary_deepseek-v3.2_test.csv` and tell Saksham about any mismatch.
 
 ### Saksham: pipeline and method
 - [x] Feedback loop, prompts, batch runner, analysis script, smoke test, Windows fixes,
@@ -306,8 +307,10 @@ OpenRouter account, and writes one report section.
       tags (Raj's review); smoke test ALL PASS; pushed. **Sun Nov 29:** reran joblib.
 - [x] **Sun Nov 29, before the freeze:** first GPT-4.1 judge run on the dev logs
       (`--model gpt-4.1-judge`), moved from Fri Nov 27 (sick): 125 logs, no errors.
-- [ ] **Mon Dec 7 (Limitations):** the `assert` and `ALLOWED_HOSTS` label
-      disagreements (tuning #6).
+- [x] **Mon Dec 7 (Limitations):** first draft in TeXlyre (`limitations_section.tex`),
+      with tuning #6: chuanhuchatgpt's `assert` checks vanish under `python -O`, so the
+      model's claim is fair; Calendarinho's label holds, because Django compares
+      `ALLOWED_HOSTS` entries literally and `'*'` doesn't match other hosts.
 - [x] **Sun Nov 29:** froze the code (`v1-frozen`), fixed the Windows build bug
       (`v1.1-frozen`), added $20 of his own credit and started his test pairs.
 - [x] **Mon Nov 30 - Tue Dec 1:** finished his 20 test pairs (reran the 2 jobs that hit an
@@ -324,16 +327,20 @@ OpenRouter account, and writes one report section.
       first draft of the Results section.
 - [ ] **Mon Dec 7, 12:20-12:40:** present the system, the results and the wrap-up plan at
       the final TA check-in.
-- [ ] **Mon Dec 7:** report section "Method" (pipeline, prompts, evidence gate,
-      Explorer budget, conditions).
+- [ ] **Report section "Method"** (pipeline, verifier checks, feedback, evidence gate,
+      Explorer budget, setups, tuning and freeze): first draft in TeXlyre on Mon Dec 7
+      (`method_section.tex`); finish it by Fri Dec 11.
+- [ ] **Report section "Results"** (main table, fixed/broken/new FP, McNemar tests, cost
+      table, figures): first draft in TeXlyre on Sun Dec 6; finish it by Fri Dec 11.
 
 ### Everyone
 - [ ] **Mon Dec 7, 12:20-12:40:** final TA check-in with Shayan (graded). All four attend;
       read the script Saksham shares in Discord by Sun Dec 6.
-- [ ] **Sun Dec 6:** hand-check your cases of the 30 sampled ones (step 8 of "Final
-      analysis"): right reasoning or lucky hit? Saksham's and Tamanna's 15 are done
-      (`36abbab`); Raj and Renan fill in theirs in the shared Google Sheet (link in Discord).
-- [ ] Read the full draft by Sat Dec 12 and leave comments on Overleaf.
+- [x] **Sun Dec 6:** hand-check your cases of the 30 sampled ones (step 8 of "Final
+      analysis"): all 30 done by Mon Dec 7, 10:10 AM (Saksham 8, Tamanna's 7 by Saksham,
+      Renan 7, Raj 8), in the shared Google Sheet (link in Discord);
+      `code/results/handcheck_test.csv` is the committed copy.
+- [ ] Read the full draft by Sat Dec 12 and leave comments (TeXlyre, link in Discord).
 
 ## Shared test runs (after the freeze, Sun Nov 29)
 Everyone runs the same frozen code on their own 20 test pairs, from the tag
