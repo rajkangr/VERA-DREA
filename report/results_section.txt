@@ -101,9 +101,11 @@ Our method adds \$17.08 over DREA's round 0 for all 80 pairs (about \$0.21 per p
 4.8 minutes per version. Explore, which gives the model the same follow-up rounds and exploration budget but no
 verifier feedback, also reaches 28/80 ($p = 0.029$) but costs \$58.47 extra and 11.9 minutes per
 version: \$6.50 per additional pair right, against \$1.90 for ours
-(Figure~\ref{fig:cost}). The verifier itself runs locally and costs nothing; it takes
-% TODO: put in the median from time_verifier.py
-X seconds per answer. Of the 160 versions, 69 needed no feedback round (the verifier found
+(Figure~\ref{fig:cost}). The verifier itself runs locally and costs nothing. On the 40 test
+versions built on one of our laptops, a verifier call takes a median of 0.19 seconds; the
+two calls for one version take a median of 5.4 seconds (at most 2 minutes), because the
+first call on a repository builds its code index. That is small next to the model's 4.8
+extra minutes per version. Of the 160 versions, 69 needed no feedback round (the verifier found
 nothing to send back, or a SECURE answer had no contradicted claim), 67 needed one and 24
 used both; the median extra time per version is 3.9 minutes (at most 19.9), and the mean
 extra Explorer use is 0.37M tokens per version, against 1.34M for Explore.

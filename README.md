@@ -280,7 +280,7 @@ OpenRouter account, and writes one report section.
 - [x] **Wed Dec 9:** check every number in the Results draft against
       `code/results/summary_deepseek-v3.2_test.csv` and tell Saksham about any mismatch.
       Done Tue Dec 8: all numbers match; she also rewrote the hand-check sentence.
-- [ ] **Thu Dec 10 (night):** report section "Experimental Setup" (`report/setup_section.tex`,
+- [ ] **Thu Dec 10 (night):** report section "Experimental Setup" (`report/setup_section.txt`,
       about 1 page): the benchmark, the dev/test split and code freeze, the model and runs,
       and the measures, each with the reason we chose it. The file has the facts for each
       part as notes; write them up in your own words in the TeXlyre project.
