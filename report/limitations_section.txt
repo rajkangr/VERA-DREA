@@ -1,0 +1,48 @@
+% ===================== Limitations (first draft, Dec 7) =====================
+% Includes tuning #6: the two benchmark labels the model disputed on the dev pairs.
+
+\section{Limitations}
+\label{sec:limitations}
+
+\paragraph{Small tuning set, one model, one run.} We tuned on 11 development pairs, so
+some choices may fit those pairs. Every setup was run once with one model (DeepSeek
+V3.2); we do not know how much the numbers would move between runs or with another
+model.
+
+\paragraph{Our method drops real bugs.} Feedback makes the model reconsider correct
+answers too: our method loses 7 real vulnerabilities that DREA caught, and the gated
+version loses 12. Most of its gain is on patched code, so it fits best where false
+alarms cost more than a missed bug.
+
+\paragraph{The verifier only reads Python.} Claims about code in other languages, such
+as TensorFlow's C++ kernels, cannot be found in the AST index and are marked
+CONTRADICTED. Two of the 8 versions our method broke come from this; marking such claims
+UNCHECKED would avoid it.
+
+\paragraph{Lucky hits are hard to measure.} Our two measures disagree. The GPT-4.1
+judge rates every follow-up setup low, including Self-Refine, which receives no new
+evidence, so we use it only for DREA's own rate. The strict check depends on the
+benchmark's labels: it marks a correct explanation lucky when the model names a helper
+of the labelled function or a neighbouring CWE, or when the
+function name is read from the report wrongly. Our hand-check covers only 30 answers.
+
+\paragraph{Benchmark labels.} On two patched development pairs, the model kept saying
+VULNERABLE and argued that the fix was not enough. We checked both.
+\begin{itemize}
+  \item \textbf{chuanhuchatgpt} (CVE-2024-5982, path traversal): the fix in
+    \texttt{load\_chat\_history} checks that the uploaded path stays inside the history
+    folder, but with \texttt{assert} statements. Python removes \texttt{assert} when run
+    with \texttt{-O}, so under that option the check does nothing. The model's claim is
+    defensible, while the benchmark counts SECURE as the only right answer.
+  \item \textbf{Calendarinho} (CVE-2023-49281, open redirect): the fix checks the
+    redirect target with Django's \texttt{url\_has\_allowed\_host\_and\_scheme} against
+    \texttt{settings.ALLOWED\_HOSTS}. The model argued that \texttt{ALLOWED\_HOSTS = ['*']}
+    would let any host through. Django compares the host with the list entries literally,
+    so \texttt{'*'} does not match other hosts, and we think the benchmark label is right.
+    The fix still depends on how the site is configured.
+\end{itemize}
+Both pairs are development pairs. The same Calendarinho CVE also appears in one test
+pair, where the ``vulnerable'' version already contains the redirect check and the
+commit only removes two \texttt{print} statements; our method answers SECURE there and is
+counted as wrong. Such cases show that some disagreements with the benchmark are arguable
+rather than plainly wrong.

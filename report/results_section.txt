@@ -1,0 +1,137 @@
+% ===================== Results (first draft, Dec 6) =====================
+% Every number below comes from code/results/*_test.csv on saksham-pipeline.
+% Figures: code/results/fig_pairs_right_test.png and fig_cost_test.png.
+% Needs \usepackage{booktabs} (the ACM template loads it).
+% Hand-check numbers: all 30 cases (code/results/handcheck_test.csv, Mon Dec 7).
+
+\section{Results}
+\label{sec:results}
+
+We report results on the 80 held-out test pairs of RepoPairBench (160 versions), run
+once per setup with DeepSeek V3.2 after the code was frozen. All setups share DREA's
+round-0 answer, so differences come only from the follow-up step.
+Table~\ref{tab:main} gives the main results. \emph{Pairs right} (P-C) counts pairs where
+both the vulnerable and the patched version are answered correctly; \emph{fixed} and
+\emph{broken} count versions that a setup turned from wrong to right, or right to wrong,
+relative to DREA's round 0; \emph{new FP} counts patched versions that DREA answered
+correctly and the setup turned into a false alarm. $p$ is an exact McNemar test against
+DREA on per-version correctness.
+
+\begin{table*}[t]
+  \caption{Main results on the 80 test pairs. Extra cost is the API cost over DREA's
+  round 0 for all 80 pairs (list prices).}
+  \label{tab:main}
+  \centering
+  \small
+  \begin{tabular}{lrrrrrrrr}
+    \toprule
+    Setup & P-C & Recall & FPR & Fixed & Broken & New FP & $p$ & Extra \$ \\
+    \midrule
+    DREA (round 0)    & 19/80 & 0.725 & 0.637 & --  & --  & -- & --    & 0.00 \\
+    Self-Refine       & 19/80 & 0.475 & 0.375 & 22  & 21  & 1  & 1.000 & 1.24 \\
+    Explore           & 28/80 & 0.675 & 0.425 & 22  & 9   & 2  & 0.029 & 58.47 \\
+    Verified (ours)   & \textbf{28/80} & 0.637 & 0.375 & 22 & 8 & 1 & \textbf{0.016} & 17.08 \\
+    Verified + gate   & 26/80 & 0.575 & 0.338 & 25  & 13  & 1  & 0.073 & 17.08 \\
+    Filter            & 24/80 & 0.625 & 0.500 & 11  & 8   & 0  & 0.648 & 0.00 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_pairs_right_test.png}
+  \caption{Pairs answered correctly on both versions, out of 80, per setup.}
+  \label{fig:pairs}
+\end{figure}
+
+\subsection{RQ1: Does verification feedback improve detection?}
+DREA catches 58 of the 80 real vulnerabilities (recall 0.725) but raises a false alarm on
+51 of the 80 patched versions (FPR 0.637): most of the time it does not notice that the
+bug has been fixed. Our method raises pairs right from 19 to 28
+(Figure~\ref{fig:pairs}), a significant difference (McNemar $p = 0.016$). The gain comes
+almost entirely from the patched versions: verification feedback turns 22 false alarms
+into correct SECURE answers, and FPR falls from 0.637 to 0.375. The evidence gate removes
+three more false alarms but also blocks correct answers, ending at 26 pairs ($p = 0.073$).
+
+\subsection{RQ2: Does it correct flawed reasoning without new false positives?}
+Of the 8 versions our method breaks, only one is a new false alarm; the other 7 are real
+vulnerabilities that DREA caught and the model talked itself out of after feedback
+(recall 0.725 $\rightarrow$ 0.637). The gate makes this trade-off worse (12 real
+vulnerabilities lost). Feedback without new evidence is much worse: Self-Refine also fixes
+22 false alarms but drops 20 real vulnerabilities and ends where DREA started
+(19/80, $p = 1.0$). Discarding unsupported answers without a second chance (Filter, the
+RepoAudit/VERA-style baseline) gets 24 pairs right and is not significant ($p = 0.65$).
+
+\paragraph{Why it drops real bugs.} We read all 8 versions our method broke. Two start
+from a verifier mistake: in two TensorFlow pairs the claims are about C++ kernels, which
+the Python-only verifier cannot parse, so it marked them CONTRADICTED; this produced our
+one new false alarm and one dropped bug. A third, Calendarinho (open redirect), is
+arguably not a mistake: its ``vulnerable'' version already calls Django's \texttt{url\_has\_allowed\_host\_and\_scheme}, and the
+commit only removes two \texttt{print} statements, so the verifier correctly found the
+check and the model answered SECURE (Section~\ref{sec:limitations}). Two were lucky hits in
+round 0: the model blamed a race condition (invenio-drafts-resources, really a missing
+authorization check) and a blocking Tkinter dialog (web2py, really command injection);
+asked to back those claims, it found it could not and answered SECURE. Two followed
+claims that stayed UNRESOLVED: the Explorer could not find the function in horilla, and
+after two rounds on copyparty the model decided the path was internal. In the last,
+wsgidav (XSS), its quoted evidence did not match the code and it concluded it had no
+complete attack path. So five of the eight losses come from limits of the verifier or the exploration,
+two were right answers for the wrong reason, and one is a questionable label. By the
+strict check, four of the seven lost vulnerabilities were already lucky hits for DREA
+(wrong CWE or wrong function), so DREA had the right verdict without the right bug.
+
+On lucky hits, a correct VULNERABLE answer for the wrong reason, our measures disagree.
+By the strict check (wrong CWE or wrong root-cause function), DREA is lucky on 38 of its
+58 true positives (66\%) and our method on 35 of 51 (69\%): verification does not make the
+model name the right bug more often. The GPT-4.1 judge rates DREA lucky on 13 of 58
+(22\%) and our method on 3 of 51 (6\%), but it rates every follow-up setup low, including
+Self-Refine (0 of 38), which receives no new evidence, and in all 7 pairs where it saw an
+improvement our answer named the same bug and function as DREA. We therefore use the judge
+only for DREA's own rate. A hand-check supports this choice: of the 30 sampled
+answers we read, 14 were right, 13 were lucky and 3 were unclear. The strict check agrees
+with our reading on 24 of the 27 decided cases. The three disagreements are right answers
+it marks as lucky: in one, the model named the sink inside the real function
+(\texttt{loads} in \texttt{\_load\_data}); in another, the parser picked up the wrong
+word (\texttt{str} from \texttt{str(eval(...))}); and in the third, the model chose a
+closely related CWE (CWE-204 instead of CWE-209). The judge agrees on only 17, calling 10
+of the 13 lucky answers ``Accurate''.
+
+\subsection{RQ3: Is it worth the cost?}
+Our method adds \$17.08 over DREA's round 0 for all 80 pairs (about \$0.21 per pair) and
+4.8 minutes per version. Explore, which gives the model the same follow-up rounds and exploration budget but no
+verifier feedback, also reaches 28/80 ($p = 0.029$) but costs \$58.47 extra and 11.9 minutes per
+version: \$6.50 per additional pair right, against \$1.90 for ours
+(Figure~\ref{fig:cost}). The verifier itself runs locally and costs nothing; it takes
+% TODO: put in the median from time_verifier.py
+X seconds per answer. Of the 160 versions, 69 needed no feedback round (the verifier found
+nothing to send back, or a SECURE answer had no contradicted claim), 67 needed one and 24
+used both; the median extra time per version is 3.9 minutes (at most 19.9), and the mean
+extra Explorer use is 0.37M tokens per version, against 1.34M for Explore.
+
+\paragraph{One feedback round or two?} Stopping after the first round would give 24/80
+pairs (14 fixed, 5 broken, $p = 0.064$) for \$15.59 extra and 4.4 minutes per version. The
+second round, run on 24 versions, changed 11 of their answers: it adds 8 fixes and 3
+breaks, for 28/80 at \$1.49 more. We keep $K = 2$.
+
+\paragraph{Is the trade-off worth it?} Against DREA, our method fixes 22 versions and
+breaks 8, a net gain of 9 pairs (19 to 28) for \$1.90 each. The cost is 7 real
+vulnerabilities missed out of 58. Where a false alarm costs a reviewer's time on code that
+is already fixed, this trade is favourable; where missing a bug is unacceptable, DREA's
+round-0 answer remains the safer choice, and the gate should not be used.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_cost_test.png}
+  \caption{Extra API cost over DREA's round 0 against pairs right, per setup.}
+  \label{fig:cost}
+\end{figure}
+
+\subsection{Example: a false alarm corrected}
+In flask-multipass (CVE-2024-45399), DREA flags the patched \texttt{validate\_next\_url}
+as an open redirect. Our verifier marks the root-cause claim CONTRADICTED because the
+function already compares the URL's host with the request's host, and its feedback asks
+the model to check that protection; the model revises its answer to SECURE, and since it
+also keeps the vulnerable version VULNERABLE, the whole pair becomes correct. Even here,
+the vulnerable-version answer names an open redirect (CWE-601) rather than the real bug, a
+\texttt{javascript:} URL accepted as a redirect target (CWE-79): the feedback fixed the
+false alarm, not the explanation, which matches the lucky-hit results above.

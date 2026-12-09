@@ -1,0 +1,23 @@
+% Main file for the VERA-DREA report.
+% Stand-in layout (two columns, like the ACM template). When we switch to the
+% ACM template, replace the \documentclass line with \documentclass[sigconf]{acmart}.
+\documentclass[twocolumn]{article}
+\usepackage{graphicx}
+\usepackage{booktabs}
+
+\title{VERA-DREA Project Report}
+\author{Saksham Verma, Renan Solak, Tamanna Chandak, Raj Kangriwala}
+\date{ECE 371H, Fall 2026}
+
+\begin{document}
+\maketitle
+
+% Other sections go here as they are written, one \input line each, e.g.
+% \input{intro_section}
+\input{method_section}
+\input{setup_section}
+\input{results_section}
+\input{limitations_section}
+\input{conclusion_section}
+
+\end{document}

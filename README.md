@@ -3,13 +3,13 @@
 Evidence-guided self-correction for repository-level vulnerability detection.
 
 Team: Saksham Verma, Renan Solak, Tamanna Chandak, Raj Kangriwala.
-Final deadline: **Mon Dec 14, 11:59 PM** (we submit by 8 PM).
+Final deadline: **Tue Dec 15** (Shayan, Dec 7 check-in); we aim to submit Mon Dec 14 by 8 PM.
 
 Built on DREA (Sun & Meng, 2026, https://github.com/huhusmang/DREA); DREA's
 original README is in `DREA_README.md`. DREA's license is not finalized
 (see `LICENSE`), so keep this repository **private**.
 
-## Research questions (from Shayan)
+## Research questions
 1. Does verification feedback improve actual **detection**, not just explanations?
 2. Can it fix flawed reasoning **without new false positives**?
 3. Are the gains **worth the extra compute/inference cost**?
@@ -117,9 +117,12 @@ Free options we checked (Nov 24, from Shayan's suggestions):
   Hand-check (all 30 cases, done Mon Dec 7): 14 right, 13 lucky, 3 unsure. The strict
   check agrees on 24 of the 27 decided cases, the judge on only 17 (it called 10 of the 13
   lucky answers Accurate).
-- **Final TA check-in (graded): Mon Dec 7, 12:20-12:40.** All four of us attend. Shayan asked
-  for the working system, concrete results and a plan to wrap up; there is no demo. Saksham
-  presents from a script that he shares in Discord by Sun Dec 6.
+- **Final TA check-in (graded): done Mon Dec 7, over Zoom.** Shayan's requirements for the
+  report: the baseline (DREA) and what goes wrong with it, and how we found that out; the
+  options for improving it (more exploration, Self-Refine, verify-and-discard) and why we
+  chose verifier feedback; the key improvement for correctness and efficiency; the
+  drawbacks and the overhead, with numbers, and whether the trade-off is worth it; and a
+  stated reason for every design choice. He gives notes on the report if we submit by Dec 15.
 - Pipeline runs end to end on real RepoPairBench pairs (`saksham-pipeline`).
 - Dev runs done: **11 dev pairs** (dev pairs 1-10 + PyDrive2), all jobs OK.
 - Fixed: verdict parsing (the answer is the message with the XML report, not
@@ -247,15 +250,10 @@ OpenRouter account, and writes one report section.
       `uv run check_model.py deepseek-v3.2`, then one cheap real run (about $0.15):
       `uv run run_batch.py --model deepseek-v3.2 --ids 193c77fa --types vul --conditions none --build --workers 1`;
       post "ready" in Discord.
-- [ ] **Mon Nov 30:** post each person's spending in Discord (from the Activity page
-      Saksham shares).
-- [x] **Mon Nov 30 (moved to Saksham):** TA check-in talking points and setting the
-      check-in day. Renan offered to schedule it and shared his availability; from Dec 1
-      Saksham handles the emails with Shayan. The final check-in is Mon Dec 7, 12:20-12:40.
 - [x] **Sun Nov 29 - Wed Dec 2:** your test pairs: 40/40 jobs, logs on the Drive (Dec 1).
 - [ ] **Mon Dec 7:** report sections "Introduction" and "Related work"
       (DREA, VERA, RepoAudit, Self-Refine, JITVul).
-- [ ] **Wed Dec 9:** assemble the full report in the ACM template on Overleaf
+- [ ] **Wed Dec 9:** assemble the full report in the shared TeXlyre project
       (merge everyone's sections, references, figures).
 - [ ] **Sun Dec 13:** final read-through; check the page limit and the template.
 
@@ -279,8 +277,13 @@ OpenRouter account, and writes one report section.
       hand-check cases drafted.
 - [x] **Report section "Results":** moved to Saksham (first draft in TeXlyre on Sun
       Dec 6, link in Discord).
-- [ ] **Wed Dec 9:** check every number in the Results draft against
+- [x] **Wed Dec 9:** check every number in the Results draft against
       `code/results/summary_deepseek-v3.2_test.csv` and tell Saksham about any mismatch.
+      Done Tue Dec 8: all numbers match; she also rewrote the hand-check sentence.
+- [ ] **Thu Dec 10 (night):** report section "Experimental Setup" (`report/setup_section.tex`,
+      about 1 page): the benchmark, the dev/test split and code freeze, the model and runs,
+      and the measures, each with the reason we chose it. The file has the facts for each
+      part as notes; write them up in your own words in the TeXlyre project.
 
 ### Saksham: pipeline and method
 - [x] Feedback loop, prompts, batch runner, analysis script, smoke test, Windows fixes,
@@ -334,13 +337,21 @@ OpenRouter account, and writes one report section.
       table, figures): first draft in TeXlyre on Sun Dec 6; finish it by Fri Dec 11.
 
 ### Everyone
-- [ ] **Mon Dec 7, 12:20-12:40:** final TA check-in with Shayan (graded). All four attend;
-      read the script Saksham shares in Discord by Sun Dec 6.
+- [x] **Mon Dec 7, 12:20-12:40:** final TA check-in with Shayan (graded). All four attend.
 - [x] **Sun Dec 6:** hand-check your cases of the 30 sampled ones (step 8 of "Final
       analysis"): all 30 done by Mon Dec 7, 10:10 AM (Saksham 8, Tamanna's 7 by Saksham,
       Renan 7, Raj 8), in the shared Google Sheet (link in Discord);
       `code/results/handcheck_test.csv` is the committed copy.
 - [ ] Read the full draft by Sat Dec 12 and leave comments (TeXlyre, link in Discord).
+      If TeXlyre doesn't open for you, read the copy in `report/` on this branch.
+
+## Report
+
+`report/` has a copy of the report's LaTeX as `.txt` files (`main.txt` plus one file per
+section; rename them to `.tex` to compile) and the figures, so everyone can read and edit
+them without TeXlyre. The shared TeXlyre project is the working
+copy; the final PDF goes in `report/` after we submit. Overhead of the verifier itself
+(free, no API calls): `uv run time_verifier.py --split test --dataset-dir <dataset>`.
 
 ## Shared test runs (after the freeze, Sun Nov 29)
 Everyone runs the same frozen code on their own 20 test pairs, from the tag

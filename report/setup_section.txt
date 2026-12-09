@@ -1,0 +1,71 @@
+% ===================== Experimental Setup (Tamanna, due Thu Dec 10 night) =====================
+% Write this section in your own words, about 1 page (roughly 400-500 words).
+% Everything you need is in the notes under each heading; replace each
+% [placeholder] paragraph with your text and delete the notes when you're done.
+% Shayan asked us to give the reason for every choice, so for each item say
+% what we did AND why (the "Why" notes below).
+% Numbers come from: code/results/summary_deepseek-v3.2_test.csv,
+% data/repopairbench_100.jsonl, the README on saksham-pipeline.
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+\subsection{Benchmark}
+% - RepoPairBench, the benchmark released with the DREA paper.
+% - 100 real CVE fixes from 75 open-source Python projects (e.g. vLLM, Hugging Face
+%   Transformers, PDM, Kiwi TCMS).
+% - Each fix gives a pair: the repository before the fix (vulnerable) and after it
+%   (patched), plus one target function. The model must answer VULNERABLE or SECURE.
+% - Labels per pair: CVE, CWE, fixed file and fixed function(s), fix commit.
+% - Most common CWEs: CWE-79 XSS (13), CWE-22 path traversal (10), CWE-20, CWE-94
+%   and CWE-502 (7 each), CWE-601 open redirect, CWE-78, CWE-284 (5 each).
+% - Why this benchmark: it tests both versions of every fix, so it shows false
+%   alarms on patched code, which is exactly the problem we target; and it is the
+%   DREA paper's own benchmark, so our baseline is comparable with theirs.
+[Tamanna: describe RepoPairBench and why we use it.]
+
+\subsection{Development and test split}
+% - 20 pairs for development (tuning), 80 held out for the final test.
+% - The split is fixed: pairs are ordered by a hash (SHA-1) of their id and the first
+%   20 are the development pairs (run_batch.py, split_items), so nobody chose them.
+% - We ran 11 of the 20 development pairs in full while tuning.
+% - The code was frozen on Nov 29 (git tag v1-frozen) before any test pair was run.
+% - Why: tuning on the test pairs would make the results look better than they are;
+%   a hash split can't be biased by us.
+[Tamanna: describe the split, the freeze, and why.]
+
+\subsection{Model and runs}
+% - DeepSeek V3.2 through OpenRouter for every agent and every setup.
+%   Why: it is the DREA paper's model (same baseline) and it is cheap.
+% - One job = one version (vulnerable or patched) of one pair through all six setups;
+%   it took 10 to 47 minutes and about $0.67.
+% - Each of the four authors ran 20 test pairs (40 jobs) on their own laptop with the
+%   frozen code; all 160 jobs finished, and every log was checked job by job.
+% - Every setup ran once; the follow-up setups had the same Explorer budget of
+%   500,000 tokens per round (Why: so Explore and Verified are comparable).
+% - Total API cost: about $125 of $158 of credit, paid by the four of us (no course
+%   funding).
+[Tamanna: describe the model, how the runs were done, and why.]
+
+\subsection{Measures}
+% Move-and-expand of what was in the Method section:
+% - Pair right (P-C): both versions answered correctly. Why: the DREA paper's strict
+%   score; a model that always says VULNERABLE gets every vulnerable version right,
+%   but no pair.
+% - Recall (vulnerable versions caught) and false-alarm rate (FPR, patched versions
+%   called VULNERABLE).
+% - Fixed / broken / new false alarms: versions a setup turned from wrong to right or
+%   right to wrong, compared with DREA's round-0 answer.
+% - McNemar's exact test against DREA on per-version correctness. Why: every setup
+%   answers the same 160 versions, so a paired test is the right one.
+% - Extra cost: API cost over DREA's round 0 at list price ($0.26 per 1M tokens),
+%   and $ per extra pair right.
+% - Lucky hits (a correct VULNERABLE answer for the wrong reason), measured three ways:
+%   (1) the strict check from your lucky_hits.py: wrong CWE or wrong root-cause
+%       function against the benchmark label;
+%   (2) the GPT-4.1 judge from DREA's own evaluation code, which rates the reasoning;
+%   (3) our hand-check: 30 correct VULNERABLE answers (15 from DREA, 15 from Verified,
+%       each from a different pair, fixed random seed 371), read by the four of us.
+%   Why three: the strict check depends on the labels, the judge can be lenient,
+%   and the hand-check tells us which one to trust (Results).
+[Tamanna: describe the measures and why we use each.]
