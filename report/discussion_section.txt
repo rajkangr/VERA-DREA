@@ -1,0 +1,48 @@
+% ===================== Discussion (first draft, Dec 10) =====================
+% Every number comes from the Results section and code/results/*_test.csv.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Feedback fixes verdicts, not explanations.} Our method's gain is almost all on
+the patched versions: 22 false alarms become correct SECURE answers, while the strict
+lucky-hit rate stays where it was (66\% for DREA, 69\% for ours). This follows from what
+the verifier can check. It can tell that a quoted line does not exist, that a named
+function is not the one being analysed, or that a protection already sits on the path;
+each of these is direct evidence against a false alarm, and the model acts on it. It
+cannot tell whether the bug the model names is the bug the developers fixed, because the
+code supports many plausible claims. A wrong but well-supported explanation passes every
+check, so feedback rarely gives the model a reason to change it.
+
+\paragraph{Why targeted feedback beats the alternatives.} Explore reaches the same 28/80
+pairs, which shows the missing information is in the repository; the difference is
+cost. Explore must find the relevant check on its own and spends 1.34M Explorer tokens
+per version to do so, against 0.37M for ours, because the verifier names the function
+to read. Self-Refine shows that a second look without new evidence is not enough: it
+fixes 22 versions and breaks 21. Filter shows that discarding is not enough either: it
+can only remove a VULNERABLE answer, so it fixes 11 versions instead of 22 and is not
+significantly better than DREA. The useful ingredient is evidence aimed at the claim that
+is wrong.
+
+\paragraph{Measuring lucky hits is the harder problem.} The GPT-4.1 judge and the strict
+check disagree sharply, and our hand-check of 30 answers sides with the strict check
+(24 of 27 decided cases against 17). The judge appears to reward reasoning that reads as
+careful: it rated all 38 correct Self-Refine answers accurate, although Self-Refine sees
+no new evidence. The strict check has its own errors (a helper of the real function, a
+neighbouring CWE, a parsing slip), but they are visible and can be fixed. Claims about
+reasoning quality from an LLM judge alone should be read with caution.
+
+\paragraph{When to use it.} The method trades 7 of 58 real vulnerabilities for 22 fewer
+false alarms. That is a good trade where reviewers' time is the scarce resource, such as
+checking whether a patch closed a reported bug or triaging alerts on code that is already
+fixed. Where a missed vulnerability is costly, DREA's round-0 answer should be kept
+alongside the revised one, and the evidence gate should not be used, since it loses 12
+real vulnerabilities.
+
+\paragraph{What would help most.} Four of the seven dropped bugs trace to the verifier or
+the exploration rather than to the idea of feedback: claims about C++ code the verifier
+cannot read, quoted evidence that did not match, and explorations that could not finish. A verifier that covers more
+languages, marks unreadable claims as unchecked instead of contradicted, and checks
+whether the named root cause matches the target function's data flow would address the
+largest remaining errors. Repeating the runs and testing other models would show how much
+of the gain is specific to DeepSeek V3.2.

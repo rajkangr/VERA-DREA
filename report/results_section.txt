@@ -7,15 +7,11 @@
 \section{Results}
 \label{sec:results}
 
-We report results on the 80 held-out test pairs of RepoPairBench (160 versions), run
+We report results on the 80 held-out test pairs of RepoPairBench~\cite{drea} (160 versions), run
 once per setup with DeepSeek V3.2 after the code was frozen. All setups share DREA's
-round-0 answer, so differences come only from the follow-up step.
-Table~\ref{tab:main} gives the main results. \emph{Pairs right} (P-C) counts pairs where
-both the vulnerable and the patched version are answered correctly; \emph{fixed} and
-\emph{broken} count versions that a setup turned from wrong to right, or right to wrong,
-relative to DREA's round 0; \emph{new FP} counts patched versions that DREA answered
-correctly and the setup turned into a false alarm. $p$ is an exact McNemar test against
-DREA on per-version correctness.
+round-0 answer. Table~\ref{tab:main} gives the main results; the measures (pairs right,
+recall, FPR, fixed, broken, new false alarms and McNemar's $p$ against DREA) are defined
+in Section~\ref{sec:setup}.
 
 \begin{table*}[t]
   \caption{Main results on the 80 test pairs. Extra cost is the API cost over DREA's

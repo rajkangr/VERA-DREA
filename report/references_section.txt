@@ -1,0 +1,48 @@
+% ===================== References =====================
+% From PROPOSAL.tex on main (Renan), plus McNemar (1947). Add new ones here and
+% cite them with \cite{key}.
+
+\begin{thebibliography}{9}
+
+\bibitem{drea}
+M.~Sun and G.~Meng. 2026.
+\newblock DREA: Decoupled Reasoning and Exploration Agents for Repository-Level
+Vulnerability Detection.
+\newblock \emph{arXiv preprint arXiv:2607.13439}.
+\newblock \url{https://arxiv.org/abs/2607.13439}.
+
+\bibitem{vera}
+B.~C. Hu, K.~Ahir, R.~Ni, and L.~Jia. 2026.
+\newblock Correct Verdicts, Flawed Reasoning: Structured Auditing of LLM-based
+Vulnerability Reasoning.
+\newblock \emph{arXiv preprint arXiv:2610.06366}.
+\newblock \url{https://arxiv.org/abs/2610.06366}.
+
+\bibitem{repoaudit}
+J.~Guo, C.~Wang, X.~Xu, Z.~Su, and X.~Zhang. 2025.
+\newblock RepoAudit: An Autonomous LLM-Agent for Repository-Level Code Auditing.
+\newblock In \emph{Proceedings of the 42nd International Conference on Machine Learning
+(ICML)}, PMLR 267, 21083--21100.
+\newblock \url{https://proceedings.mlr.press/v267/guo25n.html}.
+
+\bibitem{selfrefine}
+A.~Madaan et~al. 2023.
+\newblock Self-Refine: Iterative Refinement with Self-Feedback.
+\newblock In \emph{Advances in Neural Information Processing Systems 36 (NeurIPS 2023)}.
+\newblock \url{https://arxiv.org/abs/2303.17651}.
+
+\bibitem{jitvul}
+A.~Yildiz, S.~G. Teo, Y.~Lou, Y.~Feng, C.~Wang, and D.~M. Divakaran. 2025.
+\newblock Benchmarking LLMs and LLM-based Agents in Practical Vulnerability Detection for
+Code Repositories.
+\newblock In \emph{Proceedings of the 63rd Annual Meeting of the Association for
+Computational Linguistics (ACL)}, 30848--30865.
+\newblock \url{https://doi.org/10.18653/v1/2025.acl-long.1490}.
+
+\bibitem{mcnemar}
+Q.~McNemar. 1947.
+\newblock Note on the Sampling Error of the Difference between Correlated Proportions
+or Percentages.
+\newblock \emph{Psychometrika} 12, 2, 153--157.
+
+\end{thebibliography}

@@ -14,6 +14,18 @@ original README is in `DREA_README.md`. DREA's license is not finalized
 2. Can it fix flawed reasoning **without new false positives**?
 3. Are the gains **worth the extra compute/inference cost**?
 
+## How to reproduce the results
+
+1. **Setup** (section "Setup (everyone)" below): clone, `git checkout saksham-pipeline`,
+   `cd code`, `uv sync`, `uv run smoke_test.py`, and an OpenRouter key in `code/.env`.
+2. **Test runs** (section "Shared test runs"): the frozen code is tag `v1.1-frozen`;
+   `uv run run_batch.py --split test --build --model deepseek-v3.2 --workers 2` runs all 80
+   pairs (we split them 20 each with `--start`). About $107 in API credit at list prices.
+3. **Tables, lucky hits, figures and the judge** (section "Final analysis", steps 1-7).
+4. **Verifier time** (free): `uv run time_verifier.py --split test --dataset-dir ../dataset`.
+
+Every number in the report comes from `code/results/` and these commands.
+
 ## Conditions compared (all start from the same DREA round 0)
 | Condition | What it is | Answers |
 |---|---|---|
@@ -347,9 +359,14 @@ OpenRouter account, and writes one report section.
 
 ## Report
 
-`report/` has a copy of the report's LaTeX as `.txt` files (`main.txt` plus one file per
-section; rename them to `.tex` to compile) and the figures, so everyone can read and edit
-them without TeXlyre. The shared TeXlyre project is the working
+`report/` has a copy of the report's LaTeX as `.txt` files (`main.txt`, one file per
+section, Raj's `pipeline_figure.txt` (Figure 1, TikZ) and `references_section.txt`; rename
+them to `.tex` to compile) and the result figures (`fig_pairs_right_test.png`,
+`fig_cost_test.png`), so everyone can read and edit them without TeXlyre. Sections and
+authors: Introduction and Related Work (Renan), Method, Results, Discussion, Limitations
+and Conclusion (Saksham), Verifier Design and Figure 1 (Raj), Experimental Setup
+(Tamanna). References are a plain `thebibliography` list (no BibTeX
+needed): add an entry to `references_section` and cite it with `\cite{key}`. The shared TeXlyre project is the working
 copy; the final PDF goes in `report/` after we submit. Overhead of the verifier itself
 (free, no API calls): `uv run time_verifier.py --split test --dataset-dir <dataset>`.
 

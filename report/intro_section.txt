@@ -1,0 +1,52 @@
+% ===================== Introduction (Renan) =====================
+\section{Introduction}
+\label{sec:introduction}
+Large language models (LLMs) have demonstrated strong capabilities in automated
+software vulnerability detection. However, identifying real-world vulnerabilities
+often requires reasoning across multiple functions, files, and program states that
+are not visible within isolated code snippets. Furthermore, even when an LLM
+correctly flags a vulnerable repository, its explanation frequently relies on
+fabricated execution paths, unverified assumptions about helper functions, or
+misinterpretations of sanitization logic. Such reasoning errors undermine the
+practical trustworthiness of automated vulnerability analysis, as developers rely
+on accurate root-cause explanations to validate alerts and author patches.
+
+Recent research has addressed repository navigation and reasoning verification as
+separate problems. DREA (Decoupled Reasoning and Exploration Agents) introduces a
+collaborative two-agent architecture in which a capable Planner model formulates
+vulnerability hypotheses while a lightweight Explorer agent retrieves relevant
+repository context~\cite{drea}. Although DREA improves detection accuracy, its authors
+report that 26--55\% of true-positive predictions across evaluated configurations
+contain flawed explanations, a phenomenon termed Lucky Hits~\cite{drea}. Separately,
+VERA (Vulnerability Explanation Reasoning Auditor) introduces Structured Reasoning
+Records (SRRs) and automated consistency checks to detect errors in LLM-generated
+vulnerability explanations~\cite{vera}. These findings indicate that retrieving source
+code and reliably interpreting that evidence are distinct technical challenges.
+
+Existing work such as RepoAudit has also combined LLM exploration with
+demand-driven program analysis and path-feasibility validation~\cite{repoaudit}. However, it
+remains an open question whether structured reasoning-audit failures can actively
+guide subsequent repository exploration to correct flawed vulnerability hypotheses.
+In particular, it is unclear whether evidence-driven verification feedback can
+improve actual vulnerability classification accuracy---reducing false positives and
+recovering missed vulnerabilities---rather than merely auditing explanation quality.
+
+To investigate this question, we created VERA-DREA, a closed-loop framework
+combining DREA-style repository exploration with VERA-inspired reasoning
+verification. Rather than treating verification as a final post-processing filter,
+VERA-DREA examines the Planner's initial vulnerability hypothesis and supporting
+claims, identifies missing evidence or uninspected callees, directs the Explorer
+to retrieve the specific source-code definitions required, and forces the Planner
+to confirm, revise, or reject its original hypothesis based on additional evidence.
+In this project, we evaluate whether verification-guided feedback improves
+vulnerability detection accuracy and reduces Lucky Hits compared with standard
+repository exploration and unguided self-revision, while measuring false-positive
+regressions and the additional computational and inference costs required.
+
+% Added during the merge (Saksham): a short summary of what we found, so the
+% introduction states the results. Renan, edit freely.
+On the 80 held-out test pairs of RepoPairBench, verification feedback raises the pairs
+answered correctly from 19 to 28 (McNemar $p = 0.016$), mostly by turning false alarms
+on patched code into correct SECURE answers, at about \$0.21 extra per pair and under a
+third of the cost of unguided exploration for the same score. It does not make the model
+name the right bug more often, and it loses 7 real vulnerabilities that DREA caught.

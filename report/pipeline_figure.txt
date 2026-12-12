@@ -1,0 +1,86 @@
+% ===================== Figure 1: VERA-DREA Pipeline (Raj) =====================
+% Add these two lines to main.txt preamble (alongside graphicx and booktabs):
+%   \usepackage{tikz}
+%   \usetikzlibrary{arrows.meta, positioning, fit, backgrounds}
+% Place \input{pipeline_figure} in method_section.txt (where the TODO comment is)
+% and cite it with Figure~\ref{fig:pipeline}.
+
+\begin{figure*}[t]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+    font=\small\sffamily,
+    box/.style={
+      rectangle, rounded corners=3pt, draw=black!75, line width=0.8pt,
+      align=center, minimum height=1.25cm, inner sep=5pt, fill=white
+    },
+    basebox/.style={box, fill=gray!10},
+    verbox/.style={box, draw=blue!70!black, line width=1.1pt, fill=blue!7},
+    loopbox/.style={box, draw=teal!70!black, fill=teal!6},
+    gatebox/.style={box, dashed, draw=orange!75!black, fill=orange!7},
+    decbox/.style={box, draw=blue!70!black, fill=blue!3},
+    arr/.style={-{Stealth[length=2.4mm, width=1.8mm]}, line width=0.85pt, draw=black!80},
+    dasharr/.style={-{Stealth[length=2.2mm, width=1.6mm]}, line width=0.8pt, dashed, draw=orange!75!black}
+  ]
+
+  % --- Top row: Round 0 -> XML -> Deterministic Verifier -> Decision -> Output ---
+  \node[basebox, text width=2.3cm] (input) at (0, 3.3)
+    {\textbf{Input}\\Target Function\\+ Python Repo};
+
+  \node[basebox, text width=2.7cm] (drea) at (3.3, 3.3)
+    {\textbf{Round 0: DREA}\\Planner $\leftrightarrow$ Explorer\\{\footnotesize (DeepSeek V3.2)}};
+
+  \node[basebox, text width=2.5cm] (xml) at (6.7, 3.3)
+    {\textbf{XML Report}\\Verdict, CWE,\\Path \& Quotes};
+
+  \node[verbox, text width=4.3cm, minimum height=1.75cm] (verifier) at (11.0, 3.3)
+    {\textbf{Deterministic Verifier}\\{\footnotesize \texttt{core/verifier.py} (\$0, 0.19\,s med.)}\\
+     {\footnotesize Cached AST \texttt{RepoIndex}}\\
+     {\footnotesize F1 Quotes/Symbols $\cdot$ F2 Helpers}\\
+     {\footnotesize F5 Callees $\cdot$ F6 8 CWE Guards}};
+
+  \node[decbox, text width=2.6cm] (decision) at (15.3, 3.3)
+    {\textbf{Findings?}\\{\footnotesize \texttt{CONTRADICTED} or}\\{\footnotesize \texttt{UNRESOLVED}}};
+
+  \node[basebox, text width=2.4cm, fill=green!7, draw=green!50!black] (output) at (20.4, 3.3)
+    {\textbf{Final Verdict}\\{\footnotesize \emph{Verified} (ours)}\\{\footnotesize Verdict + Report}};
+
+  % --- Bottom row: Targeted Feedback Loop & Optional Evidence Gate ---
+  \node[loopbox, text width=4.3cm] (feedback) at (11.0, 0.4)
+    {\textbf{Targeted Feedback} ($k \le 2$)\\{\footnotesize Concrete Explorer requests +}\\{\footnotesize same-bug \& bypass rules}};
+
+  \node[loopbox, text width=4.2cm] (revise) at (5.0, 0.4)
+    {\textbf{Guided Re-Exploration}\\{\footnotesize Planner $\leftrightarrow$ Explorer revision}\\{\footnotesize (500k Explorer token cap/round)}};
+
+  \node[gatebox, text width=2.8cm] (gate) at (20.4, 0.4)
+    {\textbf{Evidence Gate}\\{\footnotesize (\emph{Verified+Gate} / \emph{Filter})}\\{\footnotesize \texttt{CONTRADICTED} \texttt{VULN}}\\
+     {\footnotesize $\rightarrow$ \texttt{SECURE}}};
+
+  % --- Background frame for feedback loop ---
+  \begin{scope}[on background layer]
+    \node[draw=teal!60!black, dashed, rounded corners=4pt, inner sep=7pt,
+          fill=teal!2, fit=(revise) (feedback),
+          label={[font=\footnotesize\sffamily\bfseries, text=teal!60!black]below:{Evidence-Guided Feedback Loop (skipped on uncontradicted \texttt{SECURE})}}] {};
+  \end{scope}
+
+  % --- Arrows ---
+  \draw[arr] (input.east) -- (drea.west);
+  \draw[arr] (drea.east) -- (xml.west);
+  \draw[arr] (xml.east) -- (verifier.west);
+  \draw[arr] (verifier.east) -- (decision.west);
+
+  \draw[arr] (decision.east) -- node[above, font=\scriptsize\sffamily, align=center] {Clean, \texttt{CONFIRMED},\\or $k = 2$} (output.west);
+
+  \draw[arr] (decision.south) |- node[pos=0.25, right, font=\scriptsize\sffamily, align=left] {Yes ($k < 2$)} (feedback.east);
+
+  \draw[arr] (feedback.west) -- (revise.east);
+
+  \draw[arr] (revise.north -| xml.south) -- node[left, font=\scriptsize\sffamily, align=right] {Revised XML\\(\texttt{REVISED}/\texttt{REVERSED})} (xml.south);
+
+  \draw[dasharr] (output.south) -- node[left, font=\scriptsize\sffamily] {optional} (gate.north);
+
+  \end{tikzpicture}%
+  }
+  \caption{Overview of the VERA-DREA pipeline. Round~0 runs DREA unchanged. Our deterministic Python AST verifier (\texttt{core/verifier.py}) audits the XML report at zero LLM cost and converts \texttt{CONTRADICTED} or \texttt{UNRESOLVED} claims into targeted Explorer requests for up to $K=2$ bounded feedback rounds. An optional evidence gate flips still-contradicted \texttt{VULNERABLE} verdicts to \texttt{SECURE}: after the last round in \emph{Verified+Gate}, and directly on round~0, with no feedback, in \emph{Filter}.}
+  \label{fig:pipeline}
+\end{figure*}

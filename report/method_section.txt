@@ -1,15 +1,17 @@
 % ===================== Method (first draft, Dec 7) =====================
 % Every detail below is taken from code/ on saksham-pipeline (tag v1.1-frozen):
 % feedback_loop.py, core/verifier.py, core/prompts/feedback.py.
-% TODO: turn the author-year mentions into \cite{} once the .bib file exists.
+% Dec 11: verifier details moved to Raj's Verifier Design section; model, split and
+% freeze reasons moved to Tamanna's Experimental Setup; Figure 1 is Raj's TikZ figure.
 
 \section{Method}
 \label{sec:method}
 
-VERA-DREA keeps DREA's agents unchanged and adds a follow-up step: a deterministic
+VERA-DREA keeps DREA's agents~\cite{drea} unchanged and adds a follow-up step: a deterministic
 verifier checks the claims in DREA's report against the code, and its findings are sent
-back to the model as targeted feedback.
-% TODO: refer to Raj's pipeline figure here once it is in the project.
+back to the model as targeted feedback (Figure~\ref{fig:pipeline}).
+
+\input{pipeline_figure}
 
 \subsection{Round 0: DREA}
 DREA analyses one function in its repository with two agents: a Planner that writes the
@@ -17,8 +19,7 @@ security report and an Explorer that it can call to read other parts of the repo
 The report ends in a fixed XML format: a verdict (VULNERABLE or SECURE); for VULNERABLE,
 the vulnerability type (CWE), location, root cause, trigger path (source, propagation,
 sink) and quoted code evidence; for SECURE, the operations checked and the evidence for
-them. We use DeepSeek V3.2 through OpenRouter, the model of the DREA paper, for both
-agents and every setup. Round 0 is DREA with its own prompts and no token cap, so it is
+them. Both agents use DeepSeek V3.2 in every setup (Section~\ref{sec:setup}). Round 0 is DREA with its own prompts and no token cap, so it is
 also our DREA baseline. If a reply has no readable verdict, the Planner is asked once,
 without tools, for the final XML; this applies to round 0 too, so no setup gains from
 getting a second chance. A failed API call is retried once.
@@ -27,30 +28,9 @@ getting a second chance. A failed API call is retried once.
 The verifier (\texttt{core/verifier.py}) uses no language model. It parses the report
 into claims and checks each one against the target function and an AST index of the
 repository, marking it SUPPORTED, CONTRADICTED (the code shows it is false), UNRESOLVED
-(the evidence needed is not in the report yet) or UNCHECKED. Its failure types follow
-VERA's taxonomy (Hu et al., 2026). It runs five checks:
-\begin{enumerate}
-  \item \textbf{Quoted code} (scope and evidence integrity): every code quote in the
-    evidence must exist in the target or the repository. Quotes are accepted in any
-    format (code fences, XML tags, backticks), with line-number prefixes, HTML entities
-    and added comments removed, and a quote is contradicted only when most of its lines
-    are missing.
-  \item \textbf{Root-cause function}: the function named in the location must exist.
-  \item \textbf{Symbols on the trigger path}: functions named in the trigger path or the
-    checked operations must exist. Built-ins, the standard library and method calls on
-    objects are skipped, so ordinary calls are not reported as invented.
-  \item \textbf{Uninspected callees} (trace completeness): repository functions that the
-    target calls but the report never looked at are returned as UNRESOLVED, with a request
-    to read them.
-  \item \textbf{Protections on the path} (path fabrication, VULNERABLE verdicts only):
-    for the reported CWE, the verifier looks for a known protection in the target or in
-    a helper it quotes: parameterised queries (CWE-89), argument lists without a shell or
-    \texttt{shlex.quote} (CWE-78/77), path containment or \texttt{safe\_join} (CWE-22),
-    private-address checks (CWE-918), host and scheme checks on redirects (CWE-601),
-    escaping (CWE-79), safe loaders (CWE-502) and \texttt{literal\_eval} or
-    \texttt{eval} with built-ins removed (CWE-94/95). If one is found, the root-cause claim is CONTRADICTED unless the report
-    argues a timing or out-of-band bypass.
-\end{enumerate}
+(the evidence needed is not in the report yet) or UNCHECKED. Its five checks cover
+quoted code, the root-cause function, symbols on the trigger path, uninspected callees,
+and known protections for the reported CWE; Section~\ref{sec:verifier} describes them.
 
 \subsection{Feedback}
 After round 0, the \emph{verified} setup runs the verifier. Each CONTRADICTED or
@@ -71,14 +51,14 @@ All setups continue the same round-0 conversation, so differences come only from
 follow-up step:
 \begin{itemize}
   \item \textbf{DREA}: the round-0 answer, no follow-up.
-  \item \textbf{Self-Refine} (Madaan et al., 2023): the model critiques its own answer
+  \item \textbf{Self-Refine}~\cite{selfrefine}: the model critiques its own answer
     using only what it has already seen, with no new exploration.
   \item \textbf{Explore}: the model may explore further but chooses what to read itself
     (more compute, no verifier).
   \item \textbf{Verified} (ours): verifier findings as feedback, as above.
   \item \textbf{Verified + gate} (ours): after the last round, a VULNERABLE answer whose
     trigger path, evidence or root cause is still CONTRADICTED becomes SECURE.
-  \item \textbf{Filter}: the verify-then-discard approach of VERA and RepoAudit: round
+  \item \textbf{Filter}: the verify-then-discard approach of VERA~\cite{vera} and RepoAudit~\cite{repoaudit}: round
     0's VULNERABLE answer is replaced by SECURE if any of those claims is CONTRADICTED.
     It makes no extra model calls.
 \end{itemize}
@@ -86,19 +66,16 @@ To make Explore and Verified comparable, every feedback round in every setup may
 at most 500{,}000 Explorer tokens. Once the budget is used, no new Explorer call starts
 and the Planner gives its final answer without tools.
 
-\subsection{Tuning and the code freeze}
-We tuned only on the 20 development pairs; 11 of them were run in full. Before tuning,
-our method broke more answers than it fixed (3 of 11 pairs right against DREA's 4). On
-the patched versions the model saw the fix every time and then either switched to a
+\subsection{Tuning}
+We tuned only on the development pairs (Section~\ref{sec:setup}). Before tuning, our
+method broke more answers than it fixed (3 of 11 pairs right against DREA's 4). On the
+patched versions the model saw the fix every time and then either switched to a
 different bug or argued the fix was not enough. Six changes followed: accepting quotes in
 every format, skipping standard-library and method calls in the symbol check, not
 reopening SECURE answers without a contradiction, the two rules above, protection checks
 for four more CWEs, and a write-up of two benchmark labels the model disputed
-(Section~\ref{sec:limitations}). A free re-check script (\texttt{reverify.py}) re-scored
-the saved answers after each change, so most tuning needed no new runs. The code was
-frozen on November 29 (tag \texttt{v1-frozen}; \texttt{v1.1-frozen} only fixes a
-Windows dataset build error) before any test pair was run, and each of the four authors
-ran 20 of the 80 test pairs with the frozen code.
+(Section~\ref{sec:limitations}). Section~\ref{sec:verifier} gives the effect of the
+verifier changes on the development pairs.
 
 \subsection{Design choices}
 \label{sec:choices}
@@ -127,13 +104,8 @@ five ways to fix this and chose verifier feedback for the reasons below.
 \end{itemize}
 The other choices follow from fairness and cost. DREA is unchanged and every setup starts
 from the same round-0 answer, so differences come only from the follow-up step; all
-setups share the same Explorer budget per round. We use DeepSeek V3.2 because it is the
-DREA paper's model and is cheap. A SECURE answer is reopened only on a contradicted claim,
+setups share the same Explorer budget per round. A SECURE answer is reopened only on a contradicted claim,
 because on the development pairs reopening on unresolved claims broke correct SECURE
 answers. We stop after $K = 2$ rounds because the second round still adds four pairs for
-\$1.49 (Section~\ref{sec:results}). We score pairs, not versions, because a model that
-always answers VULNERABLE gets every vulnerable version right; we test against DREA with
-McNemar's exact test because every setup answers the same 160 versions. Finally, the code
-was frozen before any test run, so the test results are not tuned.
-
-The benchmark, the runs and the measures are described in Section~\ref{sec:setup}.
+\$1.49 (Section~\ref{sec:results}). The reasons for the benchmark, the model, the
+split and the measures are given in Section~\ref{sec:setup}.

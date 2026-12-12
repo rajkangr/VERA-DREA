@@ -1,9 +1,4 @@
-% ===================== Experimental Setup (Tamanna, due Thu Dec 10 night) =====================
-% Write this section in your own words, about 1 page (roughly 400-500 words).
-% Everything you need is in the notes under each heading; replace each
-% [placeholder] paragraph with your text and delete the notes when you're done.
-% Shayan asked us to give the reason for every choice, so for each item say
-% what we did AND why (the "Why" notes below).
+% ===================== Experimental Setup (Tamanna, Dec 11) =====================
 % Numbers come from: code/results/summary_deepseek-v3.2_test.csv,
 % data/repopairbench_100.jsonl, the README on saksham-pipeline.
 
@@ -11,61 +6,68 @@
 \label{sec:setup}
 
 \subsection{Benchmark}
-% - RepoPairBench, the benchmark released with the DREA paper.
-% - 100 real CVE fixes from 75 open-source Python projects (e.g. vLLM, Hugging Face
-%   Transformers, PDM, Kiwi TCMS).
-% - Each fix gives a pair: the repository before the fix (vulnerable) and after it
-%   (patched), plus one target function. The model must answer VULNERABLE or SECURE.
-% - Labels per pair: CVE, CWE, fixed file and fixed function(s), fix commit.
-% - Most common CWEs: CWE-79 XSS (13), CWE-22 path traversal (10), CWE-20, CWE-94
-%   and CWE-502 (7 each), CWE-601 open redirect, CWE-78, CWE-284 (5 each).
-% - Why this benchmark: it tests both versions of every fix, so it shows false
-%   alarms on patched code, which is exactly the problem we target; and it is the
-%   DREA paper's own benchmark, so our baseline is comparable with theirs.
-[Tamanna: describe RepoPairBench and why we use it.]
+We use RepoPairBench~\cite{drea}, which contains 100 real CVE fixes from 75 open-source Python
+projects, such as vLLM, Hugging Face Transformers, PDM and Kiwi TCMS. Each fix gives a
+pair: \emph{vulnerable}, which is the repository before the fix, and \emph{patched},
+which is the repository after the fix, together with one target function. For each
+version the model must answer VULNERABLE or SECURE. Every pair is labelled with its CVE,
+CWE, fixed file, fixed function(s) and fix commit. The most common CWEs are cross-site
+scripting (CWE-79, 13 pairs), path traversal (CWE-22, 10), CWE-20, CWE-94 and CWE-502
+(7 each), and open redirect, OS command injection and improper access control (CWE-601,
+CWE-78 and CWE-284, 5 each). We chose this benchmark for two reasons. First, it tests
+both versions of every fix, so it shows false alarms on patched code, which is exactly
+the problem we target. Second, it is the DREA paper's benchmark, so our DREA baseline runs
+in the same setting as theirs.
 
 \subsection{Development and test split}
-% - 20 pairs for development (tuning), 80 held out for the final test.
-% - The split is fixed: pairs are ordered by a hash (SHA-1) of their id and the first
-%   20 are the development pairs (run_batch.py, split_items), so nobody chose them.
-% - We ran 11 of the 20 development pairs in full while tuning.
-% - The code was frozen on Nov 29 (git tag v1-frozen) before any test pair was run.
-% - Why: tuning on the test pairs would make the results look better than they are;
-%   a hash split can't be biased by us.
-[Tamanna: describe the split, the freeze, and why.]
+We split our 100 pairs into two parts: 20 development pairs for tuning and 80 test pairs
+for the final results. The split is fixed: the pairs are ordered by a SHA-1 hash of their
+id and the first 20 become the development pairs, so none of us chose which pairs went
+where. While tuning, we ran 11 of the 20 development pairs in full. We froze the code
+on November 29 (git tag \texttt{v1-frozen}; \texttt{v1.1-frozen} only fixes a Windows
+dataset build error) before running any test pair. We did this because tuning on
+the test pairs would make our results look better than they are, and a hash split cannot
+be biased by us.
 
 \subsection{Model and runs}
-% - DeepSeek V3.2 through OpenRouter for every agent and every setup.
-%   Why: it is the DREA paper's model (same baseline) and it is cheap.
-% - One job = one version (vulnerable or patched) of one pair through all six setups;
-%   it took 10 to 47 minutes and about $0.67.
-% - Each of the four authors ran 20 test pairs (40 jobs) on their own laptop with the
-%   frozen code; all 160 jobs finished, and every log was checked job by job.
-% - Every setup ran once; the follow-up setups had the same Explorer budget of
-%   500,000 tokens per round (Why: so Explore and Verified are comparable).
-% - Total API cost: about $125 of $158 of credit, paid by the four of us (no course
-%   funding).
-[Tamanna: describe the model, how the runs were done, and why.]
+Every agent in every setup uses DeepSeek V3.2 through OpenRouter. We chose this model for
+two reasons. First, it is cheap, which mattered because we paid for every run ourselves.
+Second, it is the model used in the DREA paper, so our DREA baseline uses the same model as theirs. One
+job is one version (vulnerable or patched) of one pair run through all six setups; a job
+took 10 to 47 minutes and cost about \$0.67. Each of the four authors ran 20 test pairs
+(40 jobs) on their own laptop with the frozen code. All 160 jobs finished, and we checked
+every log job by job. Every setup was run once. All follow-up setups had the same
+Explorer budget of 500{,}000 tokens per feedback round, so that Explore and Verified are
+compared at the same exploration budget. The runs cost about \$125 in API credit in
+total, paid by the four of us.
 
 \subsection{Measures}
-% Move-and-expand of what was in the Method section:
-% - Pair right (P-C): both versions answered correctly. Why: the DREA paper's strict
-%   score; a model that always says VULNERABLE gets every vulnerable version right,
-%   but no pair.
-% - Recall (vulnerable versions caught) and false-alarm rate (FPR, patched versions
-%   called VULNERABLE).
-% - Fixed / broken / new false alarms: versions a setup turned from wrong to right or
-%   right to wrong, compared with DREA's round-0 answer.
-% - McNemar's exact test against DREA on per-version correctness. Why: every setup
-%   answers the same 160 versions, so a paired test is the right one.
-% - Extra cost: API cost over DREA's round 0 at list price ($0.26 per 1M tokens),
-%   and $ per extra pair right.
-% - Lucky hits (a correct VULNERABLE answer for the wrong reason), measured three ways:
-%   (1) the strict check from your lucky_hits.py: wrong CWE or wrong root-cause
-%       function against the benchmark label;
-%   (2) the GPT-4.1 judge from DREA's own evaluation code, which rates the reasoning;
-%   (3) our hand-check: 30 correct VULNERABLE answers (15 from DREA, 15 from Verified,
-%       each from a different pair, fixed random seed 371), read by the four of us.
-%   Why three: the strict check depends on the labels, the judge can be lenient,
-%   and the hand-check tells us which one to trust (Results).
-[Tamanna: describe the measures and why we use each.]
+Our main measure is \emph{pairs right} (P-C): a pair counts only if the model calls the
+vulnerable version VULNERABLE and the patched version SECURE. We chose it because it
+rewards telling buggy code from fixed code: a model that always says VULNERABLE gets
+every vulnerable version right but no pair. It is also the score used in the DREA paper,
+so our numbers are on the same scale as theirs (Section~\ref{sec:limitations} explains why
+the absolute numbers still differ). We also report \emph{recall}
+(vulnerable versions caught) and the \emph{false-alarm rate} (FPR, patched versions
+called VULNERABLE). To see what each setup changed, we count \emph{fixed} and
+\emph{broken} versions, which a setup turned from wrong to right or from right to wrong
+compared with DREA's round-0 answer, and \emph{new false alarms}, patched versions that
+DREA answered correctly and the setup turned into a false alarm. We test each setup
+against DREA with McNemar's exact test~\cite{mcnemar} on per-version correctness; every setup answers
+the same 160 versions, so a paired test is the right choice. For cost, we report the
+extra API cost over DREA's round 0 at list prices (\$0.26 per million input tokens for
+DeepSeek V3.2) and the cost per extra pair right.
+
+We also measure \emph{lucky hits}: correct VULNERABLE answers given for the wrong reason.
+We use three measures:
+\begin{enumerate}
+  \item A \emph{strict check} marks an answer lucky if its CWE or its root-cause function
+    differs from the benchmark label.
+  \item A \emph{GPT-4.1 judge}, taken from DREA's evaluation code~\cite{drea}, rates the reasoning.
+  \item In a \emph{hand-check}, the four of us read 30 correct VULNERABLE answers (15
+    from DREA and 15 from Verified, each from a different pair, sampled with a fixed
+    random seed of 371).
+\end{enumerate}
+We use three measures because each has a weakness: the strict check depends on the
+labels, the judge can be lenient, and the hand-check is small but tells us which of the
+other two to trust (Section~\ref{sec:results}).

@@ -7,7 +7,11 @@
 \paragraph{Small tuning set, one model, one run.} We tuned on 11 development pairs, so
 some choices may fit those pairs. Every setup was run once with one model (DeepSeek
 V3.2); we do not know how much the numbers would move between runs or with another
-model.
+model. Our DREA baseline gets 19 of 80 test pairs right (24\%), below the 30--42\% the
+DREA paper reports~\cite{drea}, which ran the Explorer as a separate local model and
+scored all 100 pairs; our absolute numbers are therefore not directly comparable with
+theirs. All our setups share the same round-0 answers, so the comparisons between them
+are not affected.
 
 \paragraph{Our method drops real bugs.} Feedback makes the model reconsider correct
 answers too: our method loses 7 real vulnerabilities that DREA caught, and the gated

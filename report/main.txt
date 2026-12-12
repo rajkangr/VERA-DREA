@@ -4,6 +4,10 @@
 \documentclass[twocolumn]{article}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, fit, backgrounds}
 
 \title{VERA-DREA Project Report}
 \author{Saksham Verma, Renan Solak, Tamanna Chandak, Raj Kangriwala}
@@ -12,12 +16,28 @@
 \begin{document}
 \maketitle
 
-% Other sections go here as they are written, one \input line each, e.g.
-% \input{intro_section}
+\begin{abstract}
+LLM agents such as DREA can audit a whole repository for vulnerabilities, but on
+RepoPairBench DREA raises a false alarm on 51 of 80 patched versions: it usually never
+reads the check that the fix added. VERA-DREA keeps DREA unchanged and adds a rule-based
+verifier that checks each claim in DREA's report against the code and sends the failed
+claims back to the model as targeted feedback. On 80 held-out pairs with DeepSeek V3.2,
+this raises pairs answered correctly from 19 to 28 (McNemar $p = 0.016$), turning 22
+false alarms into correct answers with one new false alarm, at \$0.21 extra per pair,
+under a third of the cost of unguided exploration for the same score. The trade-off is
+7 real vulnerabilities lost, and feedback does not reduce lucky hits: the model still
+names the wrong bug as often as before.
+\end{abstract}
+
+\input{intro_section}
+\input{related_work_section}
 \input{method_section}
+\input{verifier_section}
 \input{setup_section}
 \input{results_section}
+\input{discussion_section}
 \input{limitations_section}
 \input{conclusion_section}
+\input{references_section}
 
 \end{document}

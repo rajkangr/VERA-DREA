@@ -1,0 +1,165 @@
+% ===================== Verifier Design (Raj) =====================
+% Covers the TA's checklist #3: key improvement, correctness, and efficiency.
+% Numbers match code/results/*_test.csv, dev reverify.py logs, and results_section.txt.
+% Needs \usepackage{booktabs} and \usepackage{array} (both in main.txt).
+% Merge edits (Saksham, Dec 11): \cite{vera}; json.loads removed from the CWE-502 list
+% (the code accepts safe YAML loaders and ast.literal_eval); the development numbers now
+% match the final dev table in the README (reverify.py, Nov 29); the feedback, example
+% and efficiency paragraphs are shortened where Method and Results already give the
+% same numbers.
+
+\section{Verifier Design}
+\label{sec:verifier}
+
+Baseline DREA terminates after a single Planner--Explorer pass and never checks whether
+its final report matches the repository code. On RepoPairBench, this produces a 63.7\%
+false-alarm rate on patched versions (Section~\ref{sec:results}). The core component of
+VERA-DREA is a deterministic, zero-LLM-cost static verifier (\texttt{core/verifier.py})
+that audits every claim in DREA's structured output against the repository's source code
+and converts concrete failures into targeted follow-up requests for the Explorer
+(Figure~\ref{fig:pipeline}). Rather than relying on a second language model---which adds
+cost and can agree with unsupported revisions---our verifier enforces ground-truth code
+checks locally and reproducibly.
+
+\subsection{Claim Extraction and AST Repository Indexing}
+Before verification begins, \texttt{core/verdict.py} parses DREA's XML report into a
+structured assessment containing the verdict (\texttt{VULNERABLE} or \texttt{SECURE}),
+reported CWE, root-cause location, trigger path (or checked operations for
+\texttt{SECURE} answers), and verbatim code quotes. To avoid penalizing formatting
+differences, quote extraction accepts \texttt{<code\_excerpt>} tags, \texttt{<code>}
+tags, inline backticks, and fenced Markdown blocks, while stripping line-number prefixes,
+HTML entities, and model-added comments.
+
+To check these claims against the codebase, \texttt{core/verifier.py} builds a
+lightweight Python AST index (\texttt{RepoIndex}) over the workspace. It traverses all
+\texttt{.py} files---skipping non-code directories and files larger than 2\,MB---and
+parses each file with Python's \texttt{ast} module, catching \texttt{SyntaxError} so
+legacy or malformed files never interrupt a run. For every repository, \texttt{RepoIndex}
+records function definitions (supporting multiple identically named methods across classes
+or modules), file paths, per-function call graphs, class names, imports, and normalized
+source lines. The index is cached per workspace via \texttt{@lru\_cache}, so repeated
+verification rounds on the same repository incur no re-parsing overhead.
+
+\subsection{Verification Checks, Failure Codes, and Feedback Mapping}
+Following VERA's failure taxonomy~\cite{vera}, the verifier evaluates each
+extracted claim through \texttt{check\_from\_code()}, assigning one of four statuses:
+\texttt{SUPPORTED}, \texttt{CONTRADICTED} (refuted by source code), \texttt{UNRESOLVED}
+(required code evidence is missing from the report), or \texttt{UNCHECKED}.
+Table~\ref{tab:verifier_checks} summarizes the five deterministic checks, their failure
+codes, and how each finding drives the feedback loop.
+
+\begin{table*}[t]
+  \caption{Summary of deterministic checks in \texttt{core/verifier.py}, their VERA
+  failure codes, emitted claim statuses, and resulting feedback or gating actions.}
+  \label{tab:verifier_checks}
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}@{}}
+    \toprule
+    Check & VERA code / label & Status & Trigger and action \\
+    \midrule
+    1. Quote grounding & F1 (evidence integrity) & \texttt{CONTRADICTED} &
+      Most quoted lines absent from target/repo; ask the model to re-quote the actual code. \\
+    2. Root-cause location & F1 \texttt{HALLUCINATED\_SYMBOL} / F2 \texttt{UNGROUNDED\_CLAIM} &
+      \texttt{CONTRADICTED} / \texttt{UNRESOLVED} &
+      Named function missing from the repo (\texttt{CONTRADICTED}) or defined outside the
+      target without quoted code (\texttt{UNRESOLVED}); request helper inspection. \\
+    3. Trigger-path symbols & F1 \texttt{HALLUCINATED\_SYMBOL} / F2 \texttt{UNVERIFIED\_ASSUMPTION} &
+      \texttt{CONTRADICTED} / \texttt{UNRESOLVED} &
+      Non-builtin, non-stdlib symbols in the path or checked operations missing or unquoted;
+      skip \texttt{self.}/object calls; request an Explorer lookup for repo helpers. \\
+    4. Uninspected callees & F5 \texttt{UNINSPECTED\_CALLEE} & \texttt{UNRESOLVED} &
+      Target calls repo helpers that were never quoted (capped at 3); generate concrete
+      Explorer requests to read each callee. \\
+    5. CWE protections & F6 \texttt{PROTECTION\_PRESENT} & \texttt{CONTRADICTED} &
+      On \texttt{VULNERABLE} verdicts, a CWE-specific guard found in the target or a cited
+      helper without a bypass argument; ask the model to check the guard or give a bypass input. \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\paragraph{CWE protection checks (F6).}
+Because false alarms on patched code most often occur when DREA overlooks a newly added
+guard, Check~5 inspects the target function and quoted helpers for general, pair-agnostic
+mitigations across eight common Python CWE classes:
+\begin{itemize}
+  \item \textbf{SQL injection (CWE-89):} parameterized query execution with bound
+    placeholders (e.g., \texttt{?}, \texttt{\%s}, or named parameters).
+  \item \textbf{Command injection (CWE-78/77):} \texttt{subprocess} calls using argument
+    lists without \texttt{shell=True}, or explicit \texttt{shlex.quote} / \texttt{quote}.
+  \item \textbf{Path traversal (CWE-22):} canonicalization (\texttt{os.path.realpath} or
+    \texttt{Path.resolve}) paired with containment checks (\texttt{startswith},
+    \texttt{.parents}, \texttt{commonpath}, \texttt{is\_relative\_to}), or
+    \texttt{safe\_join} / \texttt{send\_from\_directory}.
+  \item \textbf{SSRF (CWE-918):} private, loopback, or link-local IP validation via
+    \texttt{ipaddress}.
+  \item \textbf{Open redirect (CWE-601):} explicit host and scheme validation on redirect
+    targets (e.g., Django's \texttt{url\_has\_allowed\_host\_and\_scheme}).
+  \item \textbf{XSS (CWE-79):} output escaping or HTML sanitization (\texttt{html.escape},
+    \texttt{markupsafe.escape}, \texttt{bleach.clean}, or auto-escaping).
+  \item \textbf{Unsafe deserialization (CWE-502):} safe loaders such as
+    \texttt{yaml.safe\_load} or \texttt{CSafeLoader}, or \texttt{ast.literal\_eval},
+    with no \texttt{pickle} or \texttt{marshal} call in the same code.
+  \item \textbf{Code injection (CWE-94/95):} \texttt{ast.literal\_eval} or \texttt{eval}
+    with built-ins stripped (\texttt{\char`\{'\_\_builtins\_\_': \char`\{\char`\}\char`\}}).
+\end{itemize}
+To avoid suppressing valid bypass analyses, F6 does not fire if the report explicitly
+argues a timing or out-of-band bypass around the detected check.
+
+\paragraph{Targeted feedback.}
+Every \texttt{CONTRADICTED} or \texttt{UNRESOLVED} finding carries a structured
+\texttt{exploration\_request} naming the exact helper or guard to inspect (for example,
+asking the Explorer to read a called sanitizer and verify whether it blocks traversal
+sequences). Section~\ref{sec:method} describes how these requests are sent back to the
+model, when a \texttt{SECURE} answer is reopened, and the optional evidence gate.
+
+\subsection{Correctness, Calibration, and Concrete Examples}
+We validated the verifier's correctness at zero API cost before running any test pairs.
+First, an offline 20-check unit suite (\texttt{smoke\_test.py}) substitutes mocked models
+to confirm that fabricated quotes are caught, grounded reports exit cleanly
+(\texttt{verifier\_clean}), quote and function parsers handle edge cases, and the
+evidence gate blocks contradicted alerts.
+
+Second, we calibrated the verifier strictly on the 11 development pairs using an offline
+replay script (\texttt{reverify.py}) that re-scored saved development logs after each
+change, ensuring zero test-set leakage prior to the November~29 code freeze
+(\texttt{v1-frozen} / \texttt{v1.1-frozen}). Hand-checking verifier flags on the
+development logs uncovered three main sources of error that we fixed before freezing:
+\begin{enumerate}
+  \item \textbf{Reducing noisy symbol flags:} Skipping Python standard-library calls
+    (e.g., \texttt{os.path.normpath}) and object or \texttt{self.} method calls cut noisy
+    F1, F2, and F5 flags on the development logs from 19, 8, and 39 down to 15, 4, and
+    37 (10 fewer false alarms).
+  \item \textbf{Expanding CWE coverage:} Adding F6 checks for CWE-601, CWE-79, CWE-502,
+    and CWE-94/95---and fixing misses in CWE-22 and CWE-78---raised F6 detections on the
+    development set from 0 to 7.
+  \item \textbf{Preventing verifier-induced reversals:} Accepting
+    \texttt{<code\_excerpt>} quotes and refusing to reopen \texttt{SECURE} answers on
+    \texttt{UNRESOLVED} claims eliminated regressions such as the patched \texttt{galaxy}
+    development pair, where a quote-parsing miss had forced a correct \texttt{SECURE}
+    verdict into a false alarm.
+\end{enumerate}
+Over all six tuning changes (Section~\ref{sec:method}), \emph{Filter} on the 11
+development pairs went from 0/11 pairs right to 6/11 (17/22 versions) and
+\emph{Verified + gate} from 1/11 to 6/11, with no answer broken relative to DREA's
+round 0 (3/11 pairs, 13/22 versions). Because we tuned on these pairs, the test results
+in Section~\ref{sec:results} are the real measure.
+
+\paragraph{Concrete test-set behavior.}
+On the held-out test pairs, Check~5 caught the host comparison already present in the
+patched \texttt{validate\_next\_url} of \texttt{flask-multipass} (CVE-2024-45399) and
+turned DREA's false alarm into a correct \texttt{SECURE} answer
+(Section~\ref{sec:results}). Its main blind spot is other languages: \texttt{RepoIndex}
+parses only Python, so claims about C++ kernels in two TensorFlow pairs were marked
+\texttt{CONTRADICTED}, causing 2 of our 8 test regressions
+(Section~\ref{sec:limitations}). Treating non-Python symbols as \texttt{UNCHECKED} would
+remove this failure mode.
+
+\subsection{Efficiency and Cost Control}
+The verifier makes no model calls, so it costs nothing to run, and it caches its index
+per repository: a call takes a median of 0.19\,s on the 40 test versions we timed. Its
+larger effect on cost is indirect. It stops the loop early when it finds nothing to send
+back, it caps uninspected-callee requests at three per pass, and it points the Explorer
+directly at the disputed function or guard. As a result, our method uses 0.37M extra
+Explorer tokens per version against 1.34M for unguided \emph{Explore}, for the same
+28/80 pairs right. Section~\ref{sec:results} (RQ3) gives the full overhead.
